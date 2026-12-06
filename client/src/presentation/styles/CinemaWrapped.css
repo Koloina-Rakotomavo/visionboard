@@ -320,7 +320,7 @@ body:has(.cinema-app) { background: #FFFFFF; }
 .cinema-actor-ties summary { cursor: pointer; }
 .cinema-actor-ties p { margin: 8px 0; }
 
-/* Ciné Wrapped — signature display titles only. */
+/* Ciné Wrapped — signature typography with chapter-specific colours. */
 .cinema-masthead h1,
 .cinema-insight-lead h2,
 .cinema-view-heading h2,
@@ -328,9 +328,18 @@ body:has(.cinema-app) { background: #FFFFFF; }
 .recap-ticket h3 {
   font-family: "Porky's", 'League Spartan', sans-serif;
   font-weight: 700;
-  color: #FF0000;
   letter-spacing: normal;
   line-height: 1.05;
   overflow-wrap: anywhere;
 }
+.cinema-masthead h1 { color: #D71920; }
+.cinema-insight-lead h2, .cinema-view-heading h2 { color: #101013; }
 .cinema-insight-lead h2 > span { font-weight: inherit; }
+.recap-stage--0 h2 { color: #101013; }
+.recap-stage--1 h2 { color: #462080; }
+.recap-stage--2 h2 { color: #101013; }
+.recap-stage--3 h2 { color: #F8E7CC; }
+.recap-stage--4 h2 { color: #163A70; }
+.recap-stage--5 h2 { color: #FFFFFF; }
+.recap-stage--6 h2 { color: #A51D38; }
+.recap-ticket h3 { color: #101013; }
