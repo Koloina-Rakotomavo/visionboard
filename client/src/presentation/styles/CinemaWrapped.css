@@ -343,3 +343,19 @@ body:has(.cinema-app) { background: #FFFFFF; }
 .recap-stage--5 h2 { color: #FFFFFF; }
 .recap-stage--6 h2 { color: #A51D38; }
 .recap-ticket h3 { color: #101013; }
+
+/* Annual poster wall: a visual recap, independent of the detailed library. */
+.cinema-poster-wall { margin: 32px 0 42px; padding: 28px; background: #f7f5ef; border-radius: 18px; }
+.cinema-poster-wall .cinema-view-heading { margin: 0 0 22px; }
+.cinema-poster-wall .cinema-view-heading h2 { color: #A51D38; }
+.cinema-poster-wall .poster-wall-kicker { font-size: .68rem; letter-spacing: .12em; font-weight: 600; margin: 0 0 9px; }
+.poster-wall-grid { display: grid; grid-template-columns: repeat(6,minmax(0,1fr)); gap: 18px 12px; }
+.poster-wall-film { min-width: 0; }
+.poster-wall-film a { display: block; border-radius: 5px; }
+.poster-wall-film .recap-poster { box-shadow: 0 3px 8px #10101320; transition: transform .18s ease; }
+.poster-wall-film a:hover .recap-poster { transform: translateY(-3px); }
+.poster-wall-film .recap-poster > span { font-size: clamp(.7rem,1.3vw,1.1rem); padding: 8px; overflow-wrap: anywhere; }
+.poster-wall-caption { display: block; font-size: .72rem; line-height: 1.35; margin-top: 6px; overflow-wrap: anywhere; }
+.poster-wall-toggle { display: block; margin: 22px auto 0; border: 0; border-radius: 8px; background: #101013; color: #fff; padding: 12px 20px; font-size: .82rem; font-weight: 600; }
+.poster-wall-note { font-size: .65rem; color: #606065; margin: 14px 0 0; }
+@media(max-width: 760px) { .cinema-poster-wall { padding: 18px 14px; } .poster-wall-grid { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 14px 8px; } .poster-wall-caption { font-size: .67rem; } }
