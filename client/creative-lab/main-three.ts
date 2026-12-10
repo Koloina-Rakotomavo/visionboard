@@ -1,7 +1,7 @@
 import { LeafThroughObject, withSoftBasicShadows } from 'leafthrough'
 import * as THREE from 'three'
 import { createEnvelope, ENVELOPE } from './envelope'
-import { demoPages } from './pages'
+import { demoPages } from './pages.ts'
 import './style.css'
 import './three.css'
 
