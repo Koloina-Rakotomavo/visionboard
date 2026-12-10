@@ -1,0 +1,39 @@
+name: Creative Lab checks
+on:
+  push:
+    branches: ['feature/creative-lab']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: client
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Check JavaScript syntax
+        run: |
+          node --check creative-lab/main.js
+          node --check creative-lab/pages.js
+      - name: Unit tests
+        run: node --test creative-lab/pages.test.js
+      - name: Install dependencies
+        run: npm install
+      - name: Build both entry points
+        run: |
+          npm run build
+          test -f dist/index.html
+          test -f dist/creative-lab/index.html
+      - name: Verify GitHub Pages base path
+        run: |
+          npm run build -- --base=/visionboard/
+          test -f dist/creative-lab/index.html
+      - uses: actions/upload-artifact@v4
+        with:
+          name: creative-lab-preview
+          path: client/dist
