@@ -1,28 +1,14 @@
-# Creative Lab / Experiment 001
+# Creative Lab — official LeafThrough Three.js demo
 
-An isolated multi-page Vite entry; it does not change React navigation, APIs, authentication, existing content or database. No user data is used. Sample page graphics are generated locally on Canvas. The camera, desk props and CSS are original, with LeafThroughObject providing page physics. It is not a journal redesign.
+This entry uses the actual upstream scene and envelope code from [LeafThrough](https://github.com/dmtrbrl/leafthrough/tree/dadd401f05590a377dca4442aed67ecbb2cd8ff5/demo), revision `dadd401f05590a377dca4442aed67ecbb2cd8ff5`. It is independent of the existing React application.
 
-## Run locally
-From the repository root:
-```sh
-cd client
-npm install
-npm run dev
-```
-Open http://localhost:5173/creative-lab/ (or the URL/port Vite prints). Drag page corners; try Previous, Next, Top view and Reset. On a device without WebGL the flat view is available.
+- `main-three.ts`: upstream animation, camera framing, magazine interaction and shadow setup.
+- `envelope.ts`: upstream procedural envelope geometry and paper grain.
+- `pages.ts`: upstream twelve-page magazine descriptors; only asset URLs changed.
+- `style.css`, `three.css`: upstream styles.
+- `index.html`: upstream HTML, with return link to Vision Board and external links to the other upstream examples.
+- The previous original six-page experiment remains in `main.js`, `pages.js`, `lab.css` and is reachable at `experiment-001.html` in the Vite dev server only.
 
-## Test
-```sh
-node --test creative-lab/pages.test.js
-node --check creative-lab/main.js
-npm run build
-npm run preview
-```
-In preview open /creative-lab/ and check the original homepage at /. Test mouse, touch on iPhone, keyboard, resize, WebGL-disabled fallback and reduced motion. A build does not verify graphics on real devices.
+The twelve official PNGs and logo are loaded from immutable GitHub raw URLs, not copied into this repository. Internet access is required for them. The original source is MIT licensed; see LICENSE-LEAFTHROUGH.txt and ICON_LICENSE.txt. Before publishing a customized edition, replace the upstream artwork with original or separately licensed assets.
 
-## Dependencies and license
-LeafThrough 0.1.8 (MIT), by Dmytro Barylo: https://github.com/dmtrbrl/leafthrough/blob/main/LICENSE
-Three.js 0.180.0 (MIT): https://github.com/mrdoob/three.js/blob/dev/LICENSE
-See THIRD_PARTY_NOTICES.md. No upstream demo images, mailer meshes or other assets have been copied. Keep upstream license notices in redistributions. The experimental dependency versions are pinned; confirm package resolution in npm when installing.
-
-Reference: https://dmtrbrl.github.io/leafthrough/three.html
+Run: `cd client && npm install && npm run dev` then open http://localhost:5173/creative-lab/. Build: `npm run build`. Open the envelope, wait for the reveal, drag pages, then click Put it back. The official demo deliberately plays the animations even if reduced motion is enabled; this behavior is retained for fidelity and should be revisited before production.

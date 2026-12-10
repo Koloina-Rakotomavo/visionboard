@@ -33,6 +33,10 @@ jobs:
         run: |
           npm run build -- --base=/visionboard/
           test -f dist/creative-lab/index.html
+      - name: Check official demo bundle
+        run: |
+          grep -q 'Open the envelope' dist/creative-lab/index.html
+          grep -q 'Creative Lab' dist/creative-lab/index.html
       - uses: actions/upload-artifact@v4
         with:
           name: creative-lab-preview

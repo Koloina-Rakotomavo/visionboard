@@ -19,7 +19,7 @@
     "react": "^19.2.4",
     "react-dom": "^19.2.4",
     "leafthrough": "0.1.8",
-    "three": "0.180.0"
+    "three": "0.186.1"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.4",
