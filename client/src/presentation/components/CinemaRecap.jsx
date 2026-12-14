@@ -56,7 +56,7 @@ function Directors({ stats }) {
 function Rituals({ stats }) {
   const known = stats.modes.known
   const cinemaShare = known ? Math.round(stats.cinema / known * 100) : null
-  return <div className="recap-rituals"><div><p className="recap-kicker">Ton rituel cinéma</p><h2>Une place.<br />Des émotions.</h2><div className="recap-habit-number"><strong>{cinemaShare === null ? '—' : `${cinemaShare}%`}</strong><span>sur grand écran<br /></span></div></div>
+  return <div className="recap-rituals"><div><p className="recap-kicker">Ton rituel cinéma</p><h2>Une place.<br />Des émotions.</h2><div className="recap-habit-number"><strong>{cinemaShare === null ? '—' : `${cinemaShare}%`}</strong><span>sur grand écran<br /><small>supports connus</small></span></div></div>
     <div className="recap-ticket"><div className="recap-ticket-top"><span>Ton billet récap</span><span>{stats.cinema} séances</span></div><h3>Admit one.<br />Ou plusieurs.</h3><dl><div><dt>Au cinéma</dt><dd>{stats.cinema}</dd></div><div><dt>Accompagnée ou en date</dt><dd>{stats.company.known ? stats.accompanied : '—'}</dd></div><div><dt>En salle premium</dt><dd>{stats.premium.known ? (stats.premium.groups.find(g => g.label === 'Premium')?.count ?? 0) : '—'}</dd></div></dl><div className="recap-ticket-barcode" aria-hidden="true" /></div>
     
   </div>
@@ -67,7 +67,7 @@ function TimeSpent({ stats }) {
   const minutes = time?.minutes ?? stats.minutes
   const known = time?.known ?? stats.knownDurations
   return <div className="recap-time"><div><p className="recap-kicker">Le temps du grand écran</p><h2>{known ? `${time?.estimated ? '≈ ' : ''}${duration(minutes)}` : 'À compléter'}</h2><p className="recap-lede">{known ? <>en salle. Soit <strong>{formatDays(minutes)} journées de 24 h</strong> à regarder d’autres vies.</> : 'Encore des heures de cinéma à vivre.'}</p></div>
-    {stats.longest && <div className="recap-longest"><FilmPoster film={stats.longest} /><div><span>Ta séance renseignée la plus longue</span><h3>{stats.longest.title}</h3><strong>{stats.longest.duration_minutes} min</strong></div></div>}
+    {stats.longest && <div className="recap-longest"><FilmPoster film={stats.longest} /><div><span>Ton film le plus long</span><h3>{stats.longest.title}</h3><strong>{stats.longest.duration_minutes} min</strong></div></div>}
   </div>
 }
 
