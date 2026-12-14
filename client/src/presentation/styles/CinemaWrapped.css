@@ -441,3 +441,13 @@ body:has(.cinema-app) { background: #FFFFFF; }
   .cinema-details-divider { margin-top:45px; }
 }
 @media(prefers-reduced-motion:reduce) { .recap-v2 .recap-scene { animation:none; } }
+
+
+/* Signature Porky's typography: lowercase only, including calendar titles. */
+.cinema-masthead h1,
+.cinema-insight-lead h2,
+.cinema-view-heading h2,
+.recap-stage h2:not(.recap-time h2),
+.recap-ticket h3,
+.recap-player-header strong,
+.cinema-details-divider h2 { text-transform: lowercase; }
