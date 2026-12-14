@@ -33,7 +33,7 @@ export async function downloadRecapCard(stats, edition) {
   const numbers = '"League Spartan", sans-serif'
   const body = 'Poppins, sans-serif'
   line('KOLOINA PRÉSENTE', 108, 155, 32, body, cream, 864, 500)
-  line('Ciné’Wrap', 100, 320, 145, display, cream)
+  line('ciné’wrap', 100, 320, 145, display, cream)
   line(edition, 108, 430, 88, numbers, red)
   ctx.strokeStyle = '#F8E7CC70'
   ctx.setLineDash([12, 12])
@@ -56,7 +56,7 @@ export async function downloadRecapCard(stats, edition) {
     line(value, 108, y, index < 4 ? 100 : 70, numbers, index % 2 === 0 ? cream : '#F7A8A9')
     line(label, 110, y + 45, 28, body, cream, 864, 500)
   })
-  line('Une année. Autant d’histoires.', 108, 1815, 37, display, cream)
+  line('une année. autant d’histoires.', 108, 1815, 37, display, cream)
   line('Sources : mon journal cinéma · TMDb', 110, 1862, 23, body, cream, 864, 400)
   const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'))
   if (!blob) throw new Error('Export PNG impossible')
