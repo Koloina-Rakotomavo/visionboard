@@ -503,3 +503,5 @@ body:has(.cinema-app) { background: #FFFFFF; }
   .recap-v2 .recap-mood .recap-poster-strip { margin-top:22px; }
   .recap-v2 .recap-stage { min-height:0; }
 }
+
+.cinema-masthead h1,.cinema-insight-lead h2,.cinema-view-heading h2,.recap-stage h2:not(.recap-time h2),.recap-ticket h3,.recap-player-header strong,.cinema-details-divider h2 { font-style:normal; }
