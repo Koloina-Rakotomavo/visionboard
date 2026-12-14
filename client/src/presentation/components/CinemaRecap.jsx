@@ -1,6 +1,8 @@
 import { useRef, useState } from 'react'
 import { PersonPortrait } from './CinemaInsights'
 import { formatDays, formatHours } from './cinemaAnalytics'
+import { PersonalPortrait, TopographicArt } from './RecapPersonalArt'
+import { PERSONAL_PHOTOS } from './personalPhotos'
 
 const CHAPTERS = ['Le générique', 'Tes genres', 'Ton acteur', 'Derrière la caméra', 'Tes habitudes', 'Le temps du cinéma', 'Ton affiche']
 const duration = minutes => `${Math.floor(minutes / 60)} h ${String(minutes % 60).padStart(2, '0')}`
@@ -16,10 +18,10 @@ function Chevron({ back = false }) {
   return <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d={back ? 'm15 5-7 7 7 7' : 'm9 5 7 7-7 7'} fill="none" stroke="currentColor" strokeWidth="1.7" /></svg>
 }
 
-function Intro({ stats, edition }) {
-  return <div className="recap-intro">
-    <div className="recap-intro-copy"><p className="recap-kicker">Le récap de Koloina · {edition}</p><h2>La vie.<br />En version<br />cinéma.</h2><p className="recap-intro-stat"><strong>{stats.sessions}</strong> visionnages, autant d’histoires.</p></div>
-    <div className="recap-fan" aria-label="Quelques films de cette sélection">{stats.posters.slice(0, 4).map((film, i) => <FilmPoster film={film} eager className={`recap-fan-${i}`} key={film.id} />)}{!stats.posters.length && <div className="recap-type-art" aria-hidden="true">CINÉ<br />MA.</div>}</div>
+function Intro({ stats, edition, photoIndex }) {
+  return <div className="recap-intro recap-intro--personal">
+    <div className="recap-intro-copy"><p className="recap-kicker">Le récap de Koloina · {edition}</p><h2>Toi.<br />Au premier<br />rôle.</h2><p className="recap-intro-stat"><strong>{stats.sessions}</strong> visionnages. Une histoire qui te ressemble.</p><span className="recap-owner-signature">Koloina / Cinéma</span></div>
+    <div className="recap-owner-art"><PersonalPortrait index={photoIndex} eager /><div className="recap-owner-film-strip">{stats.posters.slice(0, 3).map(film => <FilmPoster film={film} key={film.id} />)}</div><span className="recap-owner-caption">Ta vie en grand écran.</span></div>
   </div>
 }
 
@@ -70,22 +72,29 @@ function TimeSpent({ stats }) {
 }
 
 function Finale({ stats, edition, onCollection }) {
-  return <div className="recap-finale"><div><p className="recap-kicker">Ton affiche · {edition}</p><h2>Le cinéma<br />te va bien.</h2><p className="recap-lede">{stats.filmCount} films distincts. {stats.genres.length} genres explorés.</p><button className="recap-primary" type="button" onClick={onCollection}>Retrouver mes films</button></div><div className="recap-mosaic">{stats.posters.slice(0, 9).map(film => <FilmPoster film={film} key={film.id} />)}</div><p className="recap-footnote">Genres calculés sur {stats.matched} / {stats.sessions} visionnages reconnus par TMDb.</p></div>
+  const time = stats.analytics?.cinemaTime
+  return <div className="recap-finale recap-finale--personal"><div><p className="recap-kicker">Ton affiche · {edition}</p><h2>Le premier rôle,<br />c’est toi.</h2><div className="recap-personal-totals"><div><strong>{stats.filmCount}</strong><span>films distincts</span></div>{time?.known > 0 && <div><strong>{time.estimated ? '≈ ' : ''}{formatHours(time.minutes)}</strong><span>en salle · cette édition</span></div>}</div><p className="recap-lede">{stats.genres.length} genres explorés. Et encore tant d’histoires à vivre.</p><button className="recap-primary" type="button" onClick={onCollection}>Retrouver mes films</button></div><div className="recap-personal-finale-art"><PersonalPortrait index={2} /><span>Koloina<br />{edition}</span></div><p className="recap-footnote">Genres calculés sur {stats.matched} / {stats.sessions} visionnages reconnus par TMDb. Les estimations de durée sont signalées par « ≈ ».</p></div>
 }
 
-export function CinemaRecapChapter({ chapter, stats, edition, onCollection }) {
-  const content = [<Intro stats={stats} edition={edition} />, <Genres stats={stats} />, <Actors stats={stats} />, <Directors stats={stats} />, <Rituals stats={stats} />, <TimeSpent stats={stats} />, <Finale stats={stats} edition={edition} onCollection={onCollection} />]
+export function CinemaRecapChapter({ chapter, stats, edition, onCollection, photoIndex = 0 }) {
+  const content = [<Intro stats={stats} edition={edition} photoIndex={photoIndex} />, <Genres stats={stats} />, <Actors stats={stats} />, <Directors stats={stats} />, <Rituals stats={stats} />, <TimeSpent stats={stats} />, <Finale stats={stats} edition={edition} onCollection={onCollection} />]
   return content[chapter] ?? content[0]
 }
 
 export function CinemaRecap({ stats, edition, onCollection }) {
   const [chapter, setChapter] = useState(0)
+  const [photoIndex, setPhotoIndex] = useState(() => {
+    try { const saved = Number(globalThis.localStorage?.getItem('cinema-recap-photo')); return Number.isInteger(saved) && saved >= 0 && saved < PERSONAL_PHOTOS.length ? saved : 0 } catch { return 0 }
+  })
+  const choosePhoto = index => { setPhotoIndex(index); try { globalThis.localStorage?.setItem('cinema-recap-photo', String(index)) } catch { /* The photo can still change in this session. */ } }
   const touch = useRef(null)
   const change = step => setChapter(current => Math.max(0, Math.min(CHAPTERS.length - 1, current + step)))
-  return <section className="recap-player" aria-label="Ton récap cinéma">
+  return <section className="recap-player recap-player--personal" aria-label="Ton récap cinéma">
+    <details className="recap-photo-picker"><summary>Choisir ma photo d’ouverture</summary><div role="group" aria-label="Photos de Koloina">{PERSONAL_PHOTOS.map((photo, index) => <button key={photo.src} type="button" aria-pressed={photoIndex === index} aria-label={photo.label} onClick={() => choosePhoto(index)}><PersonalPortrait index={index} /></button>)}</div></details>
     <div className="recap-chapters" aria-label="Chapitres du récap">{CHAPTERS.map((name, i) => <button type="button" key={name} onClick={() => setChapter(i)} aria-label={`${i + 1}. ${name}`} aria-current={chapter === i ? 'step' : undefined} className={i <= chapter ? 'recap-step--seen' : ''}><span /></button>)}</div>
     <div className={`recap-stage recap-stage--${chapter}`} onTouchStart={event => { touch.current = [event.touches[0].clientX, event.touches[0].clientY] }} onTouchEnd={event => { if (!touch.current) return; const dx = event.changedTouches[0].clientX - touch.current[0], dy = event.changedTouches[0].clientY - touch.current[1]; if (Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 1.5) change(dx < 0 ? 1 : -1); touch.current = null }} onKeyDown={event => { if (event.target !== event.currentTarget) return; if (event.key === 'ArrowRight') { event.preventDefault(); change(1) } if (event.key === 'ArrowLeft') { event.preventDefault(); change(-1) } }} tabIndex={0} role="group" aria-roledescription="diaporama" aria-label={`${chapter + 1} sur ${CHAPTERS.length} : ${CHAPTERS[chapter]}`}>
-      <div className="recap-scene" key={chapter}><CinemaRecapChapter chapter={chapter} stats={stats} edition={edition} onCollection={onCollection} /></div>
+      <TopographicArt />
+      <div className="recap-scene" key={chapter}><CinemaRecapChapter chapter={chapter} stats={stats} edition={edition} onCollection={onCollection} photoIndex={photoIndex} /></div>
     </div>
     <div className="recap-controls"><span aria-live="polite">{String(chapter + 1).padStart(2, '0')} / {String(CHAPTERS.length).padStart(2, '0')}<span className="recap-chapter-name">{CHAPTERS[chapter]}</span></span><div><button type="button" onClick={() => change(-1)} disabled={chapter === 0} aria-label="Chapitre précédent"><Chevron back /></button><button className="recap-next" type="button" onClick={() => chapter === CHAPTERS.length - 1 ? setChapter(0) : change(1)} aria-label={chapter === CHAPTERS.length - 1 ? 'Revoir le récap' : 'Chapitre suivant'}>{chapter === CHAPTERS.length - 1 ? 'Revoir' : 'Suivant'}<Chevron /></button></div></div>
   </section>

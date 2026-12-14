@@ -359,3 +359,68 @@ body:has(.cinema-app) { background: #FFFFFF; }
 .poster-wall-toggle { display: block; margin: 22px auto 0; border: 0; border-radius: 8px; background: #101013; color: #fff; padding: 12px 20px; font-size: .82rem; font-weight: 600; }
 .poster-wall-note { font-size: .65rem; color: #606065; margin: 14px 0 0; }
 @media(max-width: 760px) { .cinema-poster-wall { padding: 18px 14px; } .poster-wall-grid { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 14px 8px; } .poster-wall-caption { font-size: .67rem; } }
+
+/* Personal edition, inspired by topographic contours. */
+.recap-player--personal .recap-stage{isolation:isolate;border-radius:22px}
+.recap-player--personal .recap-scene{position:relative;z-index:1}
+.recap-topography{position:absolute;inset:0;width:100%;height:100%;opacity:.14;pointer-events:none;z-index:0}
+.recap-player--personal .recap-stage--0{background:#C6F48C;color:#172012}
+.recap-player--personal .recap-stage--1{background:#B5ACFF}
+.recap-player--personal .recap-stage--2{background:#FFD34F}
+.recap-player--personal .recap-stage--3{background:#202F26;color:#FFFFFF}
+.recap-player--personal .recap-stage--4{background:#ABDCD4}
+.recap-player--personal .recap-stage--5{background:#253EE8;color:#FFFFFF}
+.recap-player--personal .recap-stage--6{background:#F7A4BB}
+.recap-photo-picker{margin:20px 0 10px;color:#505158;font-size:.875rem}
+.recap-photo-picker summary{cursor:pointer;padding:10px 0}
+.recap-photo-picker>div{display:flex;flex-wrap:wrap;gap:12px;padding:12px 4px 16px}
+.recap-photo-picker button{background:#FFFFFF;border:3px solid transparent;border-radius:50%;width:64px;height:64px;padding:2px}
+.recap-photo-picker button[aria-pressed=true]{border-color:#253EE8}
+.recap-photo-picker img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.recap-intro--personal{min-height:640px;gap:30px;grid-template-columns:1fr 1fr}
+.recap-intro--personal h2{font-size:clamp(4.5rem,8.3vw,8rem);max-width:8ch}
+.recap-intro--personal .recap-intro-stat{font-size:1rem;max-width:31ch}
+.recap-intro--personal .recap-intro-stat strong{font-size:2.8rem}
+.recap-owner-signature{display:block;margin-top:32px;font-size:.875rem;font-weight:500}
+.recap-owner-art{position:relative;height:500px;padding:8px 12px 48px;transform:rotate(4deg)}
+.recap-owner-art>.personal-portrait{width:100%;height:100%;object-fit:cover;border-radius:45% 45% 8px 8px;border:7px solid #FFFFFF;box-shadow:12px 14px 0 #172012}
+.recap-owner-film-strip{display:flex;position:absolute;right:-5px;bottom:1px;gap:7px;transform:rotate(-9deg)}
+.recap-owner-film-strip .recap-poster{width:73px;box-shadow:0 4px 14px #00000030;border:3px solid #FFFFFF}
+.recap-owner-caption{position:absolute;bottom:15px;left:12px;font-size:.75rem;background:#FFFFFF;color:#101013;padding:8px 10px;transform:rotate(-4deg)}
+.recap-finale--personal{min-height:700px;gap:34px}
+.recap-finale--personal h2{font-size:clamp(3.8rem,6.7vw,6.6rem)}
+.recap-personal-finale-art{position:relative;align-self:stretch;min-height:500px;transform:rotate(3deg)}
+.recap-personal-finale-art>.personal-portrait{width:100%;height:100%;position:absolute;inset:0;object-fit:cover;border:7px solid #FFFFFF;border-radius:10px}
+.recap-personal-finale-art>span{position:absolute;left:22px;bottom:24px;color:#FFFFFF;text-shadow:0 2px 6px #00000099;font-family:'League Spartan',sans-serif;font-size:clamp(2.6rem,4vw,4rem);line-height:.96;letter-spacing:-.04em;max-width:90%;overflow-wrap:anywhere}
+.recap-personal-totals{display:flex;flex-wrap:wrap;gap:24px;margin:30px 0 20px}
+.recap-personal-totals>div{display:grid;gap:8px}
+.recap-personal-totals strong{font-family:'League Spartan',sans-serif;font-size:2.6rem;letter-spacing:-.04em;line-height:1}
+.recap-personal-totals span{font-size:.875rem}
+.recap-player--personal .recap-kicker{font-size:.875rem}
+.recap-player--personal .recap-footnote{font-size:.8125rem;opacity:.85}
+.recap-player--personal .recap-primary{font-size:.9375rem!important;min-height:44px}
+.recap-player--personal .recap-controls>span{font-size:.875rem}
+@media(max-width:760px){
+ .recap-intro--personal{min-height:650px;display:grid;grid-template-columns:1fr;padding:28px 26px 36px;gap:22px}
+ .recap-intro--personal h2{font-size:clamp(3.4rem,14vw,5rem);max-width:none;margin:20px 0 10px}
+ .recap-intro--personal h2 br:first-of-type{display:none}
+ .recap-intro--personal .recap-intro-stat{max-width:none;margin:0;font-size:.9375rem}
+ .recap-intro--personal .recap-intro-stat strong{font-size:2rem}
+ .recap-owner-signature{display:none}
+ .recap-owner-art{width:78%;max-width:330px;height:340px;margin:0 auto;padding:0 8px 28px}
+ .recap-owner-art>.personal-portrait{border-width:5px;box-shadow:8px 9px 0 #172012}
+ .recap-owner-film-strip{right:-23px;bottom:-7px;gap:5px}
+ .recap-owner-film-strip .recap-poster{width:48px;border-width:2px}
+ .recap-owner-caption{bottom:0;left:-12px;font-size:.75rem}
+ .recap-finale--personal{min-height:880px;padding:30px 26px;display:grid;grid-template-columns:1fr;gap:25px}
+ .recap-finale--personal h2{font-size:3.8rem;margin-top:20px}
+ .recap-personal-totals{gap:22px;margin:22px 0 12px}
+ .recap-personal-totals strong{font-size:2.1rem}
+ .recap-personal-totals span{font-size:.8125rem}
+ .recap-personal-finale-art{min-height:370px;width:90%;justify-self:center}
+ .recap-personal-finale-art>span{font-size:2.8rem}
+ .recap-photo-picker button{width:58px;height:58px}
+ .recap-player--personal .recap-footnote{font-size:.75rem}
+ .recap-player--personal .recap-actors{padding-bottom:105px;min-height:690px}
+}
+@media(prefers-reduced-motion:reduce){.recap-player--personal .recap-scene{animation:none}}
