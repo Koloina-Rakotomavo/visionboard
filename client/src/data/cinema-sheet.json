@@ -5211,8 +5211,7 @@
       "letterboxd_url": "https://letterboxd.com/babakoul/film/avengers-doomsday/",
       "date_source": "Letterboxd diary",
       "letterboxd_runtime_minutes": 152,
-      "support_source": "User confirmed",
-      "premium_provisional": true
+      "support_source": "User confirmed"
     },
     {
       "id": "letterboxd-2026-dune-part-three",
@@ -5284,7 +5283,7 @@
     "source": "https://letterboxd.com/babakoul/diary/for/2026/",
     "date": "2026-12-21",
     "notes": [
-      "The nine newly confirmed cinema visits are dated from Letterboxd. Venue not supplied; Avengers premium is provisional. No guessed company or venue for existing records.",
+      "The nine newly confirmed cinema visits are dated from Letterboxd. Venue not supplied; Avengers premium confirmed by user. No guessed company or venue for existing records.",
       "Die My Love and Avatar: Fire and Ash have conflicting year-only spreadsheet dates (2025) versus dated 2026 diary entries; no duplicate sessions created pending clarification.",
       "Christmas film exact title is not confirmed; the series See You at Work Tomorrow! is excluded."
     ],
