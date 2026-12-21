@@ -2271,18 +2271,6 @@
       "duration_minutes": null
     },
     {
-      "id": "sheet-row-196",
-      "title": "Backrooms",
-      "release_year": "2026",
-      "watched_date": "2026",
-      "company": "ensemble",
-      "viewing_mode": "Cinéma",
-      "cinema": "Pathé Amiens",
-      "premium": null,
-      "platform": null,
-      "duration_minutes": 111
-    },
-    {
       "id": "sheet-row-197",
       "title": "Bambi",
       "release_year": "1942",
@@ -4968,18 +4956,6 @@
       "duration_minutes": null
     },
     {
-      "id": "sheet-row-418",
-      "title": "Toy Story 5",
-      "release_year": "2026",
-      "watched_date": "2026",
-      "company": null,
-      "viewing_mode": "Cinéma",
-      "cinema": null,
-      "premium": null,
-      "platform": null,
-      "duration_minutes": 102
-    },
-    {
       "id": "sheet-row-419",
       "title": "Twilight",
       "release_year": "2008",
@@ -5285,7 +5261,8 @@
     "notes": [
       "The nine newly confirmed cinema visits are dated from Letterboxd. Venue not supplied; Avengers premium confirmed by user. No guessed company or venue for existing records.",
       "Die My Love and Avatar: Fire and Ash have conflicting year-only spreadsheet dates (2025) versus dated 2026 diary entries; no duplicate sessions created pending clarification.",
-      "Christmas film exact title is not confirmed; the series See You at Work Tomorrow! is excluded."
+      "Christmas film exact title is not confirmed; the series See You at Work Tomorrow! is excluded.",
+      "Backrooms and Toy Story 5 removed: user confirms neither was watched."
     ],
     "unresolved": [
       {
