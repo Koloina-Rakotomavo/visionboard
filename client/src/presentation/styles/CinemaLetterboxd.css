@@ -58,3 +58,12 @@ body:has(.cinema-app) { background:#14181c; color:var(--lb-white); font-family:A
 .cinema-app .recap-scene::after { content:"my cinema diaries"; display:block; text-align:center; font-size:.72rem; color:var(--lb-muted); padding:0 12px 22px; letter-spacing:.03em; }
 .cinema-app :is(button,a,input,select):focus-visible { outline:2px solid var(--lb-blue); outline-offset:3px; }
 @media(max-width:640px) { .cinema-app .recap-v2 .recap-stage h2 { font-size:clamp(2rem,9vw,3.2rem); } .cinema-app .recap-dialog { border-radius:0; } .cinema-app .recap-scene::after { padding-bottom:16px; } }
+
+/* Letterboxd diary enrichment */
+.cinema-app .lb-stars { display:block;color:#00e054;font-size:1rem;letter-spacing:.04em;margin:6px 0; }
+.cinema-app .lb-rated-grid { display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:20px 0; }
+.cinema-app .lb-rated-grid article { min-width:0; }
+.cinema-app .lb-rated-grid small { display:block;color:var(--lb-muted);font-size:.72rem;overflow-wrap:anywhere; }
+.cinema-app .lb-diary-link { display:block;margin:4px 0; }
+.cinema-app .lb-data-note { color:var(--lb-muted);font-size:.72rem;line-height:1.5; }
+@media(max-width:640px){.cinema-app .lb-rated-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;}}
