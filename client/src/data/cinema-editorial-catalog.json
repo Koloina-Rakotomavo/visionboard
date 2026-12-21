@@ -1,0 +1,221 @@
+{
+  "good vibes only::2026": {
+    "tmdb_id": 1516724,
+    "title": "Good Vibes Only",
+    "poster_url": "https://media.themoviedb.org/t/p/w500/12HNBcAUI8IdRlXfOuhWGqrTqpx.jpg",
+    "genres": [
+      {
+        "id": 35,
+        "name": "Comédie"
+      }
+    ],
+    "directors": [],
+    "runtime": 95,
+    "source": "TMDb public film page; conflicting runtimes omitted in favour of diary estimate"
+  },
+  "other mommy::2026": {
+    "tmdb_id": 1400837,
+    "title": "Other Mommy",
+    "poster_url": "https://media.themoviedb.org/t/p/w500/fGRNCssTRrhYZxNzykGGCoMsAVq.jpg",
+    "genres": [
+      {
+        "id": 27,
+        "name": "Horreur"
+      }
+    ],
+    "directors": [
+      {
+        "id": 1129908,
+        "name": "Rob Savage",
+        "profile_url": null
+      }
+    ],
+    "runtime": 93,
+    "source": "TMDb public film page; conflicting runtimes omitted in favour of diary estimate"
+  },
+  "verity::2026": {
+    "tmdb_id": 1283515,
+    "title": "Verity",
+    "poster_url": "https://media.themoviedb.org/t/p/w500/rmaNMA1seHqpjtnYKzyynFAr1g8.jpg",
+    "genres": [
+      {
+        "id": 9648,
+        "name": "Mystère"
+      },
+      {
+        "id": 53,
+        "name": "Thriller"
+      }
+    ],
+    "directors": [
+      {
+        "id": 22215,
+        "name": "Michael Showalter",
+        "profile_url": "https://image.tmdb.org/t/p/w185/AtX8Eli8Cg8g8HrcRJDBFnplyN0.jpg"
+      }
+    ],
+    "runtime": null,
+    "source": "TMDb public film page; conflicting runtimes omitted in favour of diary estimate"
+  },
+  "la gradiva::2026": {
+    "tmdb_id": 1154730,
+    "title": "La Gradiva",
+    "poster_url": "https://media.themoviedb.org/t/p/w500/y6AkOgTEPM9nTJUOeyvHqlf6Bgp.jpg",
+    "genres": [
+      {
+        "id": 18,
+        "name": "Drame"
+      }
+    ],
+    "directors": [],
+    "runtime": 145,
+    "source": "TMDb public film page; conflicting runtimes omitted in favour of diary estimate"
+  },
+  "the hunger games: sunrise on the reaping::2026": {
+    "tmdb_id": 1300968,
+    "title": "The Hunger Games: Sunrise on the Reaping",
+    "poster_url": "https://media.themoviedb.org/t/p/w500/5ffVOGY3x3Sn3jovzvycJeizpks.jpg",
+    "genres": [
+      {
+        "id": 878,
+        "name": "Science-fiction"
+      },
+      {
+        "id": 28,
+        "name": "Action"
+      },
+      {
+        "id": 12,
+        "name": "Aventure"
+      }
+    ],
+    "directors": [
+      {
+        "id": 10943,
+        "name": "Francis Lawrence",
+        "profile_url": "https://image.tmdb.org/t/p/w185/pyGWo5mAwZ2Koe6leB2RjKd7vmc.jpg"
+      }
+    ],
+    "runtime": 159,
+    "source": "TMDb public film page; conflicting runtimes omitted in favour of diary estimate"
+  },
+  "infirmary::2026": {
+    "tmdb_id": 1610703,
+    "title": "Infirmary",
+    "poster_url": "https://media.themoviedb.org/t/p/w500/bHiAp8WWHgfUrJmRnoiw4URYGcq.jpg",
+    "genres": [
+      {
+        "id": 27,
+        "name": "Horreur"
+      }
+    ],
+    "directors": [
+      {
+        "id": 5945047,
+        "name": "Nicholas Pineda",
+        "profile_url": null
+      }
+    ],
+    "runtime": 85,
+    "source": "TMDb public film page; conflicting runtimes omitted in favour of diary estimate"
+  },
+  "all in blue : le phénomène karmine corp::2026": {
+    "tmdb_id": 1825958,
+    "title": "All In Blue : Le Phénomène Karmine Corp",
+    "poster_url": "https://media.themoviedb.org/t/p/w500/o3tQ5g2Vi8eBM4a6JrKiHBym6sC.jpg",
+    "genres": [
+      {
+        "id": 99,
+        "name": "Documentaire"
+      }
+    ],
+    "directors": [],
+    "runtime": null,
+    "source": "TMDb public film page; conflicting runtimes omitted in favour of diary estimate"
+  },
+  "avengers: doomsday::2026": {
+    "tmdb_id": 1003596,
+    "title": "Avengers: Doomsday",
+    "poster_url": "https://media.themoviedb.org/t/p/w500/jzPwsojjFStf5lR5Nm07w2hH56G.jpg",
+    "genres": [
+      {
+        "id": 878,
+        "name": "Science-fiction"
+      },
+      {
+        "id": 28,
+        "name": "Action"
+      },
+      {
+        "id": 12,
+        "name": "Aventure"
+      }
+    ],
+    "directors": [
+      {
+        "id": 19272,
+        "name": "Joe Russo",
+        "profile_url": "https://image.tmdb.org/t/p/w185/o0OXjFzL10jCy89iAs7UzzSbyoK.jpg"
+      },
+      {
+        "id": 19271,
+        "name": "Anthony Russo",
+        "profile_url": "https://image.tmdb.org/t/p/w185/xbINBnWn28YygYWUJ1aSAw0xPRv.jpg"
+      }
+    ],
+    "runtime": null,
+    "source": "TMDb public film page; conflicting runtimes omitted in favour of diary estimate"
+  },
+  "dune: part three::2026": {
+    "tmdb_id": 1170608,
+    "title": "Dune: Part Three",
+    "poster_url": "https://media.themoviedb.org/t/p/w500/d43fvHQsIMa4kpyhKXw0haEJIvI.jpg",
+    "genres": [
+      {
+        "id": 878,
+        "name": "Science-fiction"
+      },
+      {
+        "id": 12,
+        "name": "Aventure"
+      }
+    ],
+    "directors": [
+      {
+        "id": 137427,
+        "name": "Denis Villeneuve",
+        "profile_url": "https://image.tmdb.org/t/p/w185/xzQYqb4nR8xT7Zdw5itbEL9K3fd.jpg"
+      }
+    ],
+    "runtime": null,
+    "source": "TMDb public film page; conflicting runtimes omitted in favour of diary estimate"
+  },
+  "les ensorceulleuses::2026": {
+    "tmdb_id": 1302904,
+    "title": "Practical Magic 2",
+    "poster_url": "https://media.themoviedb.org/t/p/w500/ogwQOLbCfncjvBhFb5l0OmQH8KC.jpg",
+    "genres": [
+      {
+        "id": 10749,
+        "name": "Romance"
+      },
+      {
+        "id": 14,
+        "name": "Fantastique"
+      },
+      {
+        "id": 35,
+        "name": "Comédie"
+      }
+    ],
+    "directors": [
+      {
+        "id": 1011,
+        "name": "Susanne Bier",
+        "profile_url": null
+      }
+    ],
+    "runtime": 130,
+    "source": "TMDb public film page; conflicting runtimes omitted in favour of diary estimate"
+  }
+}

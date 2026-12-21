@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react'
-import seed from '../../data/cinema-tmdb-featured.json'
+import featured from '../../data/cinema-tmdb-featured.json'
+import diaryCatalog from '../../data/cinema-editorial-catalog.json'
+const seed = { ...featured, ...diaryCatalog }
 import { movieKey } from '../components/cinemaRecap'
 import { resolveMovieMetadata } from '../../infrastructure/api/moviesApi'
 

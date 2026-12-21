@@ -149,7 +149,7 @@ export function CinemaRecapChapter({ chapter, stats, edition, onCollection, phot
   return content[chapter] ?? content[0]
 }
 
-export function CinemaRecap({ stats, edition, onCollection }) {
+export function CinemaRecap({ stats, edition, onCollection, launcherOnly = false }) {
   const [chapter, setChapter] = useState(0)
   const [photoIndex, setPhotoIndex] = useState(() => {
     try { const saved = globalThis.localStorage?.getItem('cinema-recap-photo'); const n = saved === null || saved === undefined ? -1 : Number(saved); return Number.isInteger(n) && n >= -1 && n < PERSONAL_PHOTOS.length ? n : -1 } catch { return -1 }
@@ -172,10 +172,10 @@ export function CinemaRecap({ stats, edition, onCollection }) {
     </div>
     <div className="recap-controls"><span aria-live="polite">{String(chapter + 1).padStart(2, '0')} / {String(CHAPTERS.length).padStart(2, '0')}<span className="recap-chapter-name">{CHAPTERS[chapter]}</span></span><div><button type="button" onClick={() => change(-1)} disabled={chapter === 0} aria-label="Chapitre précédent"><Chevron back /></button><button className="recap-next" type="button" onClick={() => chapter === CHAPTERS.length - 1 ? setChapter(0) : change(1)} aria-label={chapter === CHAPTERS.length - 1 ? 'Revoir le récap' : 'Chapitre suivant'}>{chapter === CHAPTERS.length - 1 ? 'Revoir' : 'Suivant'}<Chevron /></button></div></div>
   </div>
-  return <section className="recap-player recap-v2" aria-label="Mon récap cinéma">
-    <header className="recap-player-header"><div><p>mon récap · {edition}</p></div><button ref={launch} className="recap-launch" type="button" onClick={() => setExpanded(true)}>▶ Mode story</button></header>
-    <details className="recap-photo-picker"><summary>Choisir ma photo d’ouverture</summary><div role="group" aria-label="Photos d’ouverture"><button type="button" className="lb-no-photo" aria-pressed={photoIndex === -1} onClick={() => choosePhoto(-1)}>Sans photo</button>{PERSONAL_PHOTOS.map((photo, index) => <button key={photo.src} type="button" aria-pressed={photoIndex === index} aria-label={photo.label} onClick={() => choosePhoto(index)}><PersonalPortrait index={index} /></button>)}</div></details>
-    {!expanded && player}
+  return <section className={'recap-player recap-v2'+(launcherOnly?' ed-story-launcher':'')} aria-label="Mon récap cinéma">
+    <header className="recap-player-header">{!launcherOnly && <div><p>mon récap · {edition}</p></div>}<button ref={launch} className="recap-launch" type="button" onClick={() => setExpanded(true)}>▶ Mode story</button></header>
+    {(!launcherOnly || expanded) && <details className="recap-photo-picker"><summary>Choisir ma photo d’ouverture</summary><div role="group" aria-label="Photos d’ouverture"><button type="button" className="lb-no-photo" aria-pressed={photoIndex === -1} onClick={() => choosePhoto(-1)}>Sans photo</button>{PERSONAL_PHOTOS.map((photo, index) => <button key={photo.src} type="button" aria-pressed={photoIndex === index} aria-label={photo.label} onClick={() => choosePhoto(index)}><PersonalPortrait index={index} /></button>)} </div></details>}
+    {!expanded && !launcherOnly && player}
     <dialog className="recap-dialog" ref={dialog} onClose={() => { setExpanded(false); launch.current?.focus() }} aria-label="Ciné’Wrap en mode story">
       {expanded && <div className="recap-dialog-inner"><header><span>mon année en films · {edition}</span><button type="button" onClick={close} aria-label="Fermer le mode story">✕</button></header>{player}</div>}
     </dialog>
