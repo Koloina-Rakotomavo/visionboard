@@ -55,7 +55,7 @@ body:has(.cinema-app) { background:#14181c; color:var(--lb-white); font-family:A
 .cinema-app .recap-dialog { background:var(--lb-bg); color:var(--lb-white); border-color:var(--lb-line); border-radius:8px; }
 .cinema-app .recap-dialog::backdrop { background:#000e; }
 .cinema-app .recap-dialog-inner > header { color:var(--lb-muted); }
-.cinema-app .recap-scene::after { content:"my cinema diaries"; display:block; text-align:center; font-size:.72rem; color:var(--lb-muted); padding:0 12px 22px; letter-spacing:.03em; }
+.cinema-app .recap-scene::after { content:"mon journal cinéma"; display:block; text-align:center; font-size:.72rem; color:var(--lb-muted); padding:0 12px 22px; letter-spacing:.03em; }
 .cinema-app :is(button,a,input,select):focus-visible { outline:2px solid var(--lb-blue); outline-offset:3px; }
 @media(max-width:640px) { .cinema-app .recap-v2 .recap-stage h2 { font-size:clamp(2rem,9vw,3.2rem); } .cinema-app .recap-dialog { border-radius:0; } .cinema-app .recap-scene::after { padding-bottom:16px; } }
 

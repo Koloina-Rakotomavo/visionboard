@@ -23,8 +23,8 @@ export async function downloadRecapCard(stats, edition) {
   const display = 'Arial, sans-serif'
   const numbers = 'Arial, sans-serif'
   const body = 'Arial, sans-serif'
-  line('my cinema diaries', 220, 116, 35, body, cream, 750, 600)
-  line('my year in films', 108, 320, 106, display, cream)
+  line('mon journal cinéma', 220, 116, 35, body, cream, 750, 600)
+  line('mon année au cinéma', 108, 320, 106, display, cream)
   line(edition, 108, 430, 88, numbers, red)
   ctx.strokeStyle = '#445566'
   ctx.setLineDash([12, 12])
@@ -47,7 +47,7 @@ export async function downloadRecapCard(stats, edition) {
     line(value, 108, y, index < 4 ? 100 : 70, numbers, index % 2 === 0 ? cream : '#00e054')
     line(label, 110, y + 45, 28, body, cream, 864, 500)
   })
-  line('see you at the movies.', 108, 1815, 37, display, cream)
+  line('à bientôt au cinéma.', 108, 1815, 37, display, cream)
   line('Sources : mon journal cinéma · TMDb', 110, 1862, 23, body, cream, 864, 400)
   const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'))
   if (!blob) throw new Error('Export PNG impossible')
