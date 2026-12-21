@@ -35,12 +35,12 @@ export async function downloadRecapCard(stats, edition) {
   const topActor = stats.analytics?.actors?.ranking?.[0]
   const tied = (stats.analytics?.actors?.leaders?.length ?? 0) > 1
   const rows = [
-    [stats.sessions, 'VISIONNAGES'],
-    [stats.filmCount, 'FILMS DISTINCTS'],
+    [stats.sessions, 'MES VISIONNAGES'],
+    [stats.filmCount, 'MES FILMS'],
     [stats.cinema, 'SÉANCES AU CINÉMA'],
-    [time?.known ? (time.estimated ? '≈ ' : '') + Math.floor(time.minutes / 60) + ' h ' + String(time.minutes % 60).padStart(2, '0') : '—', 'TEMPS EN SALLE'],
-    [topGenre ?? '—', 'GENRE LE PLUS VU'],
-    [topActor ? topActor.name + (tied ? ' (ex æquo)' : '') : '—', 'CASTING LE PLUS VU'],
+    [time?.known ? (time.estimated ? '≈ ' : '') + Math.floor(time.minutes / 60) + ' h ' + String(time.minutes % 60).padStart(2, '0') : '—', 'MON TEMPS EN SALLE'],
+    [topGenre ?? '—', 'MON GENRE LE PLUS VU'],
+    [topActor ? topActor.name + (tied ? ' (ex æquo)' : '') : '—', 'MON CASTING LE PLUS VU'],
   ]
   rows.forEach(([value, label], index) => {
     const y = 625 + index * 190

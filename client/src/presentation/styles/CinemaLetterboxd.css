@@ -75,3 +75,79 @@ body:has(.cinema-app) { background:#14181c; color:var(--lb-white); font-family:A
 .cinema-app .recap-photo-picker .lb-no-photo{font-size:.65rem;line-height:1.2}
 .cinema-app .lb-cover-portrait{grid-column:span 2;overflow:hidden;border-radius:6px;border:1px solid var(--lb-line)}
 .cinema-app .lb-cover-portrait img{width:100%;height:100%;max-height:300px;object-fit:cover}
+
+/* Editorial layout: one continuous canvas, no nested dashboard cards.
+   The earlier styles are kept as a compatibility layer for other views. */
+.cinema-app {
+  --cinema-gutter:clamp(20px,4.2vw,72px);
+  width:100%; max-width:none; margin:0; padding:32px var(--cinema-gutter) 64px;
+  min-height:100dvh; text-align:left; overflow-wrap:break-word;
+  background:linear-gradient(180deg,#1d2730 0,#14181c 440px);
+}
+#root:has(.cinema-app) .vision-nav__scroller{max-width:none;width:100%;margin:0;padding-inline:clamp(20px,4.2vw,72px)}
+.cinema-app .cinema-masthead{margin:0 0 24px;align-items:end}
+.cinema-app .cinema-masthead h1{max-width:none;font-size:clamp(2rem,4.5vw,4.5rem);letter-spacing:-.055em}
+.cinema-app .cinema-switcher{margin:0 0 20px;justify-content:flex-start}
+.cinema-app .recap-player{max-width:none;margin:0;width:100%;padding:0;background:none;border:0;box-shadow:none}
+.cinema-app .recap-player-header{margin:0 0 10px}
+.cinema-app .recap-player-header p{margin:0;font-size:.8rem;letter-spacing:.04em}
+.cinema-app .recap-photo-picker{margin:0 0 8px}
+.cinema-app .recap-v2 .recap-stage,.cinema-app .recap-v2 [class*="recap-stage--"]{
+  border:0;border-radius:0;box-shadow:none;background:transparent;min-height:0;
+}
+.cinema-app .recap-v2 .recap-scene{padding:0}
+.cinema-app .recap-scene::after{display:none}
+.cinema-app .recap-v2 .recap-stage h2{text-align:left;font-size:clamp(2.4rem,5.6vw,5.8rem);max-width:100%;margin:14px 0 22px}
+.cinema-app .recap-v2 :is(.recap-intro,.recap-genres,.recap-actors,.recap-directors,.recap-rituals,.recap-time,.recap-calendar,.recap-mood,.recap-finale){
+  min-height:0;padding:clamp(28px,5vw,76px) 0;gap:clamp(20px,3vw,48px);text-align:left;
+}
+.cinema-app .recap-v2 :is(.recap-intro,.recap-finale,.recap-genres,.recap-actors,.recap-rituals,.recap-time,.recap-mood){grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);align-items:center}
+.cinema-app .recap-v2 .recap-intro h2{font-size:clamp(3rem,7vw,7.2rem);line-height:.98}
+.cinema-app .recap-intro-stat{font-size:1.05rem;max-width:34ch}
+.cinema-app .recap-intro-stat strong{font-size:clamp(3rem,6vw,6rem);display:block;line-height:1;margin:0 0 10px}
+.cinema-app .recap-v2 .recap-fan{grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(6px,1vw,14px)}
+.cinema-app .recap-v2 .recap-genre-posters{gap:10px}
+.cinema-app .recap-v2 .recap-calendar .recap-poster-strip{max-width:none}
+.cinema-app .recap-v2 .recap-month-chart{height:clamp(120px,16vw,240px);margin:30px 0}
+.cinema-app .recap-v2 .recap-mosaic{gap:10px}
+.cinema-app .recap-poster{border:0;border-radius:4px;box-shadow:none}
+.cinema-app .recap-v2 .recap-ticket{border:0;background:none;box-shadow:none;padding:0;max-width:none}
+.cinema-app .lb-habit-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,60px)}
+.cinema-app .lb-habit-metrics>div{display:flex;flex-direction:column;gap:8px;min-width:0}
+.cinema-app .lb-habit-metrics strong{color:var(--lb-green);font-size:clamp(2.8rem,6vw,6rem);line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-.05em}
+.cinema-app .lb-habit-metrics span{color:var(--lb-muted);font-size:clamp(.85rem,1.3vw,1.1rem)}
+.cinema-app .lb-rituals>.lb-data-note{grid-column:1/-1}
+.cinema-app .recap-controls{border-bottom:1px solid var(--lb-line);padding:10px 0 20px}
+.cinema-app .recap-controls button:not(.recap-next){border:0;background:transparent}
+.cinema-app .recap-dialog{width:100%;height:100dvh;max-height:100dvh;max-width:none;inset:0;margin:0;border:0;border-radius:0;padding:max(14px,env(safe-area-inset-top)) var(--cinema-gutter) max(16px,env(safe-area-inset-bottom));background:#14181c}
+.cinema-app .recap-dialog-inner{width:100%;max-width:none;margin:0}
+.cinema-app .recap-dialog .recap-stage{min-height:0}
+.cinema-app :is(.cinema-poster-wall,.cinema-lifetime-actor,.cinema-insight-summary,.cinema-actor-history,.cinema-year-comparison,.cinema-library){background:none;border:0;border-radius:0;box-shadow:none;padding-inline:0;width:100%;max-width:none}
+.cinema-app :is(.cinema-view-heading,.cinema-details-divider){border:0;padding-inline:0}
+.cinema-app .cinema-details-divider{margin:52px 0 16px}
+.cinema-app .cinema-poster-wall{margin:44px 0;padding-block:0}
+.cinema-app .poster-wall-grid,.cinema-app .cinema-film-grid{grid-template-columns:repeat(auto-fill,minmax(min(150px,100%),1fr));gap:20px 12px}
+.cinema-app .cinema-film{min-width:0;background:none;border:0;box-shadow:none;padding:0}
+.cinema-app .cinema-life-takeaway{border:0;padding:0}
+.cinema-app .cinema-metric-rail{border:0;gap:clamp(20px,4vw,60px)}
+.cinema-app .cinema-metric-rail strong{font-size:clamp(2rem,3.8vw,4.2rem)}
+.cinema-app :is(.cinema-insights-note,.cinema-life-takeaway>span,.cinema-calculation-note,.poster-wall-note,.cinema-actor-ties,.cinema-comparison-takeaway){color:var(--lb-muted)}
+.cinema-app .lb-rated-grid{grid-template-columns:repeat(auto-fill,minmax(min(150px,100%),1fr));gap:14px}
+.cinema-app .recap-poster>img{width:100%;height:100%;object-fit:cover}
+@media(max-width:760px){
+ .cinema-app{--cinema-gutter:14px;padding-top:20px}
+ .cinema-app .cinema-masthead{gap:10px;align-items:center}
+ .cinema-app .cinema-masthead h1{font-size:clamp(1.7rem,6.6vw,2.4rem);max-width:none}
+ .cinema-app .cinema-masthead h1::before{display:none}
+ .cinema-app .recap-v2 :is(.recap-intro,.recap-genres,.recap-actors,.recap-rituals,.recap-time,.recap-mood,.recap-finale){display:grid;grid-template-columns:minmax(0,1fr);padding:24px 0;gap:18px}
+ .cinema-app .recap-v2 :is(.recap-directors,.recap-calendar){padding:24px 0}
+ .cinema-app .recap-v2 .recap-stage h2{font-size:clamp(2.1rem,9.5vw,4rem);margin:10px 0 16px}
+ .cinema-app .recap-v2 .recap-intro h2{font-size:clamp(2.9rem,12vw,4.6rem)}
+ .cinema-app .recap-v2 .recap-intro h2 br{display:none}
+ .cinema-app .recap-v2 .recap-actor-art{position:relative;inset:auto;width:auto}
+ .cinema-app .recap-v2 .recap-mosaic{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .cinema-app .poster-wall-grid,.cinema-app .cinema-film-grid,.cinema-app .lb-rated-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 8px}
+ .cinema-app .recap-dialog{padding-inline:14px}
+ .cinema-app .cinema-metric-rail{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .cinema-app .cinema-details-divider{margin-top:32px}
+}

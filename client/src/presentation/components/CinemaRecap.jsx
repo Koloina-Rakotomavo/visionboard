@@ -21,7 +21,7 @@ function Chevron({ back = false }) {
 
 function Intro({ stats, edition, photoIndex }) {
   return <div className="recap-intro">
-    <div className="recap-intro-copy"><p className="recap-kicker">mon journal cinéma · {edition}</p><h2>mon année<br />au cinéma</h2><p className="recap-intro-stat"><strong>{stats.cinema}</strong> séances au cinéma, autant d’histoires.</p><span className="recap-cover-label">{CHAPTERS.length} chapitres</span></div>
+    <div className="recap-intro-copy"><p className="recap-kicker">mon journal cinéma · {edition}</p><h2>mon année<br />au cinéma</h2><p className="recap-intro-stat"><strong>{stats.cinema}</strong> séances au cinéma, autant d’histoires.</p></div>
     <div className="recap-fan" aria-label="Quelques films de cette sélection">{photoIndex >= 0 && <div className="lb-cover-portrait"><PersonalPortrait index={photoIndex} eager /></div>}{stats.posters.slice(0, 6).map((film, i) => <FilmPoster film={film} eager className={`recap-fan-${i}`} key={film.id} />)}{!stats.posters.length && <div className="recap-type-art" aria-hidden="true">CINÉ<br />MA.</div>}</div>
   </div>
 }
@@ -29,7 +29,7 @@ function Intro({ stats, edition, photoIndex }) {
 function Genres({ stats }) {
   const first = stats.genres[0]
   return <div className="recap-genres">
-    <div><p className="recap-kicker">Ton genre le plus vu</p><h2>{first?.name ?? 'Ton prochain univers'}</h2><p className="recap-lede">{first ? `${first.count} visionnage${first.count > 1 ? 's' : ''} avec ce genre. Une vraie tendance dans ta sélection.` : 'Encore des univers à découvrir.'}</p>
+    <div><p className="recap-kicker">Mon genre le plus vu</p><h2>{first?.name ?? 'Mon prochain univers'}</h2><p className="recap-lede">{first ? `${first.count} visionnage${first.count > 1 ? 's' : ''} avec ce genre. Mon genre de prédilection.` : 'Encore des univers à découvrir.'}</p>
       <ol className="recap-genre-ranking">{stats.genres.slice(0, 4).map((genre, i) => <li key={genre.id}><span>{String(i + 1).padStart(2, '0')}</span><div><strong>{genre.name}</strong><div className="recap-genre-track"><span style={{ width: `${genre.count / first.count * 100}%` }} /></div></div><b>{genre.count}</b></li>)}</ol>
     </div>
     <div className="recap-genre-posters">{stats.posters.filter(film => (film.metadata.genres ?? []).some(genre => genre.id === first?.id)).slice(0, 6).map(film => <FilmPoster film={film} key={film.id} />)}</div>
@@ -41,13 +41,13 @@ function Actors({ stats }) {
   const data = stats.analytics?.actors
   const first = data?.ranking[0]
   const films = first ? stats.posters.filter(item => first.filmIds.includes(item.metadata.tmdb_id)).slice(0, 4) : []
-  return <div className="recap-actors"><div><p className="recap-kicker">Le casting qui revient</p><h2>{first?.name ?? (stats.castLoading ? 'Le casting arrive.' : 'À découvrir.')}</h2>{first && <p className="recap-lede"><strong>{first.count} visionnages</strong>, dans {first.filmCount} films distincts de cette sélection.</p>}{data?.leaders.length > 1 && <p className="recap-actor-ties">Ex æquo avec {data.leaders.slice(1, 3).map(person => person.name).join(', ')}{data.leaders.length > 3 ? ` et ${data.leaders.length - 3} autres` : ''}.</p>}<ul className="recap-actor-ranking">{data?.ranking.slice(0, 3).map(person => <li key={person.id}><span>{person.name}</span><strong>{person.count} visionnages</strong></li>)}</ul></div><div className="recap-actor-art">{first && <PersonPortrait person={first} />}<PosterStrip films={films} /></div></div>
+  return <div className="recap-actors"><div><p className="recap-kicker">Mon acteur de l’année</p><h2>{first?.name ?? (stats.castLoading ? 'Le casting arrive.' : 'À découvrir.')}</h2>{first && <p className="recap-lede"><strong>{first.count} visionnages</strong>, dans {first.filmCount} films que j’ai vus.</p>}{data?.leaders.length > 1 && <p className="recap-actor-ties">Ex æquo avec {data.leaders.slice(1, 3).map(person => person.name).join(', ')}{data.leaders.length > 3 ? ` et ${data.leaders.length - 3} autres` : ''}.</p>}<ul className="recap-actor-ranking">{data?.ranking.slice(0, 3).map(person => <li key={person.id}><span>{person.name}</span><strong>{person.count} visionnages</strong></li>)}</ul></div><div className="recap-actor-art">{first && <PersonPortrait person={first} />}<PosterStrip films={films} /></div></div>
 }
 
 function Directors({ stats }) {
   const top = stats.directors.slice(0, 3)
   const tied = top.length > 1 && top[0].count === top[1].count
-  return <div className="recap-directors"><p className="recap-kicker">Derrière tes films</p><h2>{top.length ? (tied ? 'Des regards qui se croisent.' : 'Une signature qui revient.') : 'Les visages derrière les histoires.'}</h2>
+  return <div className="recap-directors"><p className="recap-kicker">Derrière mes films</p><h2>{top.length ? (tied ? 'Des regards qui se croisent.' : 'Une signature qui revient.') : 'Les visages derrière les histoires.'}</h2>
     <div className="recap-director-list">{top.map(person => <div className="recap-director" key={person.id}>{person.profile_url ? <img src={person.profile_url} alt={person.name} loading="lazy" /> : <div className="recap-person-initial" aria-hidden="true">{person.name.slice(0, 1)}</div>}<div><h3>{person.name}</h3><p>{person.count} visionnage{person.count > 1 ? 's' : ''}</p></div></div>)}</div>
     <PosterStrip films={stats.posters.filter(film => (film.metadata.directors ?? []).some(person => top.some(director => director.id === person.id))).slice(0, 6)} />
     {!top.length && <p>À découvrir.</p>}
@@ -56,20 +56,21 @@ function Directors({ stats }) {
 }
 
 function Rituals({ stats }) {
-  const known = stats.modes.known
-  const cinemaShare = known ? Math.round(stats.cinema / known * 100) : null
-  return <div className="recap-rituals"><div><p className="recap-kicker">Ton rituel cinéma</p><h2>Une place.<br />Des émotions.</h2><div className="recap-habit-number"><strong>{cinemaShare === null ? '—' : `${cinemaShare}%`}</strong><span>sur grand écran<br /><small>supports connus</small></span></div></div>
-    <div className="recap-ticket"><div className="recap-ticket-top"><span>Ton billet récap</span><span>{stats.cinema} séances</span></div><h3>Admit one.<br />Ou plusieurs.</h3><dl><div><dt>Au cinéma</dt><dd>{stats.cinema}</dd></div><div><dt>Accompagnée ou en date</dt><dd>{stats.company.known ? stats.accompanied : '—'}</dd></div><div><dt>En salle premium</dt><dd>{stats.premium.known ? (stats.premium.groups.find(g => g.label === 'Premium')?.count ?? 0) : '—'}{stats.films.some(film => film.premium_provisional) ? '*' : ''}</dd></div></dl>{stats.films.some(film => film.premium_provisional) && <p className="lb-data-note">* Avengers : premium à confirmer.</p>}<div className="recap-ticket-barcode" aria-hidden="true" /></div>
-    
-  </div>
+  const cinema = stats.films.filter(film => film.viewing_mode === 'Cinéma')
+  const accompanied = cinema.filter(film => ['Accompagnée','En date'].includes(film.company)).length
+  const solo = cinema.filter(film => film.company === 'Seule').length
+  const premium = cinema.filter(film => film.premium === 'Premium').length
+  const standard = stats.premium.groups.filter(g => g.label !== 'Premium').reduce((n,g) => n + g.count,0)
+  const metrics = [[accompanied,'séances accompagnée'],[solo,'séances seule'],[premium,'séances premium'],[standard,'séances classiques']]
+  return <div className="recap-rituals lb-rituals"><div><p className="recap-kicker">Mes habitudes cinéma</p><h2>{stats.cinema}<br/>séances au cinéma.</h2><p className="recap-lede">Des films, des souvenirs et des moments partagés.</p></div><div className="lb-habit-metrics">{metrics.map(([value,label]) => <div key={label}><strong>{value}</strong><span>{label}</span></div>)}</div>{(accompanied + solo < cinema.length || stats.premium.known < cinema.length) && <p className="lb-data-note">Les informations non renseignées ne sont pas comptées dans ces catégories.</p>}</div>
 }
 
 function TimeSpent({ stats }) {
   const time = stats.analytics?.cinemaTime
   const minutes = time?.minutes ?? stats.minutes
   const known = time?.known ?? stats.knownDurations
-  return <div className="recap-time"><div><p className="recap-kicker">Le temps du grand écran</p><h2>{known ? `${time?.estimated ? '≈ ' : ''}${duration(minutes)}` : 'À compléter'}</h2><p className="recap-lede">{known ? <>en salle. Soit <strong>{formatDays(minutes)} journées de 24 h</strong> à regarder d’autres vies.</> : 'Encore des heures de cinéma à vivre.'}</p></div>
-    {stats.longest && <div className="recap-longest"><FilmPoster film={stats.longest} /><div><span>Ton film le plus long</span><h3>{stats.longest.title}</h3><strong>{stats.longest.duration_minutes} min</strong></div></div>}
+  return <div className="recap-time"><div><p className="recap-kicker">Le temps du grand écran</p><h2>{known ? `${time?.estimated ? '≈ ' : ''}${duration(minutes)}` : 'À compléter'}</h2><p className="recap-lede">{known ? <>passées en salle. Soit <strong>{formatDays(minutes)} journées de 24 h</strong> à regarder d’autres vies.</> : 'Encore des heures de cinéma à vivre.'}</p></div>
+    {stats.longest && <div className="recap-longest"><FilmPoster film={stats.longest} /><div><span>Mon film le plus long</span><h3>{stats.longest.title}</h3><strong>{stats.longest.duration_minutes} min</strong></div></div>}
   </div>
 }
 
@@ -124,7 +125,7 @@ function GenreMood({ stats, genreId, title, caption }) {
 
 function FiveStars({ stats }) {
   const films = stats.films.filter(film => film.viewing_mode === 'Cinéma' && film.letterboxd_rating === 5)
-  return <div className="recap-calendar lb-five-star"><p className="recap-kicker">mon journal cinéma · Letterboxd</p><h2>mes films 5 étoiles</h2><p className="recap-lede">{films.length} films vus en salle et notés 5 étoiles.</p><div className="lb-rated-grid">{films.map(film => <article key={film.id}><a href={film.letterboxd_url} target="_blank" rel="noreferrer"><FilmPoster film={film} /></a><span className="lb-stars" aria-label="5 étoiles sur 5">★★★★★</span><small>{film.title}</small></article>)}</div>{!films.length && <p className="lb-data-note">Aucune note de 5 étoiles renseignée pour cette sélection.</p>}</div>
+  return <div className="recap-calendar lb-five-star"><p className="recap-kicker">mon journal cinéma · Letterboxd</p><h2>mes films 5 étoiles</h2><p className="recap-lede">{films.length} films que j’ai vus en salle et notés 5 étoiles.</p><div className="lb-rated-grid">{films.map(film => <article key={film.id}><a href={film.letterboxd_url} target="_blank" rel="noreferrer"><FilmPoster film={film} /></a><span className="lb-stars" aria-label="5 étoiles sur 5">★★★★★</span><small>{film.title}</small></article>)}</div>{!films.length && <p className="lb-data-note">Aucune note de 5 étoiles renseignée pour cette sélection.</p>}</div>
 }
 
 function Finale({ stats, edition, onCollection }) {
@@ -135,7 +136,7 @@ function Finale({ stats, edition, onCollection }) {
     setFeedback('')
     try {
       await downloadRecapCard(stats, edition)
-      setFeedback('Ton image est prête.')
+      setFeedback('Mon affiche est prête.')
     } catch {
       setFeedback('Impossible de créer l’image. Réessaie.')
     } finally { setExporting(false) }
@@ -171,8 +172,8 @@ export function CinemaRecap({ stats, edition, onCollection }) {
     </div>
     <div className="recap-controls"><span aria-live="polite">{String(chapter + 1).padStart(2, '0')} / {String(CHAPTERS.length).padStart(2, '0')}<span className="recap-chapter-name">{CHAPTERS[chapter]}</span></span><div><button type="button" onClick={() => change(-1)} disabled={chapter === 0} aria-label="Chapitre précédent"><Chevron back /></button><button className="recap-next" type="button" onClick={() => chapter === CHAPTERS.length - 1 ? setChapter(0) : change(1)} aria-label={chapter === CHAPTERS.length - 1 ? 'Revoir le récap' : 'Chapitre suivant'}>{chapter === CHAPTERS.length - 1 ? 'Revoir' : 'Suivant'}<Chevron /></button></div></div>
   </div>
-  return <section className="recap-player recap-v2" aria-label="Ton récap cinéma">
-    <header className="recap-player-header"><div><p>mon année en films</p><strong>mon journal cinéma <span>{edition}</span></strong></div><button ref={launch} className="recap-launch" type="button" onClick={() => setExpanded(true)}>▶ Mode story</button></header>
+  return <section className="recap-player recap-v2" aria-label="Mon récap cinéma">
+    <header className="recap-player-header"><div><p>mon récap · {edition}</p></div><button ref={launch} className="recap-launch" type="button" onClick={() => setExpanded(true)}>▶ Mode story</button></header>
     <details className="recap-photo-picker"><summary>Choisir ma photo d’ouverture</summary><div role="group" aria-label="Photos d’ouverture"><button type="button" className="lb-no-photo" aria-pressed={photoIndex === -1} onClick={() => choosePhoto(-1)}>Sans photo</button>{PERSONAL_PHOTOS.map((photo, index) => <button key={photo.src} type="button" aria-pressed={photoIndex === index} aria-label={photo.label} onClick={() => choosePhoto(index)}><PersonalPortrait index={index} /></button>)}</div></details>
     {!expanded && player}
     <dialog className="recap-dialog" ref={dialog} onClose={() => { setExpanded(false); launch.current?.focus() }} aria-label="Ciné’Wrap en mode story">
