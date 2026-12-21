@@ -1,0 +1,22 @@
+name: Verify Ciné’Wrap
+on:
+  pull_request:
+    paths:
+      - 'client/**'
+      - '.github/workflows/cinema-checks.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm install
+        working-directory: client
+      - run: node --test src/presentation/components/*.test.js
+        working-directory: client
+      - run: npm run build -- --base=/visionboard/
+        working-directory: client

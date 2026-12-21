@@ -360,6 +360,152 @@ body:has(.cinema-app) { background: #FFFFFF; }
 .poster-wall-note { font-size: .65rem; color: #606065; margin: 14px 0 0; }
 @media(max-width: 760px) { .cinema-poster-wall { padding: 18px 14px; } .poster-wall-grid { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 14px 8px; } .poster-wall-caption { font-size: .67rem; } }
 
+
+/* Ciné’Wrap V2 — the film starts before the analytics. */
+.recap-v2 { margin: 24px auto 0; }
+.recap-player-header { display:flex; align-items:center; justify-content:space-between; gap:16px; margin:0 0 16px; }
+.recap-player-header p { margin:0 0 4px; font-size:.62rem; letter-spacing:.18em; color:#626065; font-weight:600; }
+.recap-player-header strong { font-family:"Porky's",'League Spartan',sans-serif; font-size:clamp(1.7rem,3.8vw,2.7rem); color:#D71920; line-height:1.05; }
+.recap-player-header strong span { font-family:'League Spartan',sans-serif; color:#17131A; font-size:.7em; }
+.recap-launch { border:0; background:#17131A; color:#fff; border-radius:999px; padding:13px 20px; font-size:.78rem!important; white-space:nowrap; }
+.recap-v2 .recap-chapters { gap:5px; margin-bottom:10px; }
+.recap-v2 .recap-chapters button span { height:4px; background:#d9d4d4; }
+.recap-v2 .recap-chapters .recap-step--seen span { background:#D71920; }
+.recap-v2 .recap-chapters button[aria-current="step"] span { background:#17131A; }
+.recap-v2 .recap-stage { isolation:isolate; border-radius:20px; box-shadow:0 12px 40px #17131a13; }
+.recap-v2 .recap-stage::before,.recap-v2 .recap-stage::after { content:""; position:absolute; z-index:3; pointer-events:none; left:0; right:0; height:8px; background:repeating-linear-gradient(90deg,transparent 0 12px,currentColor 12px 31px,transparent 31px 43px); opacity:.24; }
+.recap-v2 .recap-stage::before { top:0; }
+.recap-v2 .recap-stage::after { bottom:0; }
+.recap-v2 .recap-scene { animation:wrap-reveal .38s cubic-bezier(.22,.75,.32,1); }
+@keyframes wrap-reveal { from {opacity:0;transform:translateY(12px)} to {opacity:1;transform:translateY(0)} }
+.recap-v2 .recap-stage--0 { color:#F8E7CC; background:#A91625; background-image:radial-gradient(ellipse at 75% 15%,#D71920,transparent 68%),linear-gradient(130deg,#881827,#D71920); }
+.recap-v2 .recap-stage--0 h2 { color:#F8E7CC; }
+.recap-v2 .recap-stage--0 .recap-kicker { letter-spacing:.16em; font-weight:600; }
+.recap-cover-label { display:inline-block; margin-top:26px; border:1px solid currentColor; padding:10px 12px; font-size:.62rem; letter-spacing:.14em; }
+.recap-v2 .recap-fan .recap-poster { box-shadow:0 15px 35px #22080a70; outline:1px solid #F8E7CC60; }
+.recap-v2 .recap-stage--1 { background:#37214D; color:#F8E7CC; }
+.recap-v2 .recap-stage--1 h2 { color:#F8E7CC; }
+.recap-v2 .recap-stage--1 .recap-genre-track { background:#ffffff30; }
+.recap-v2 .recap-stage--1 .recap-genre-track span { background:#F8E7CC; }
+.recap-v2 .recap-stage--2 { background:#F8E7CC; color:#17131A; }
+.recap-v2 .recap-stage--2 h2 { color:#A91625; }
+.recap-v2 .recap-stage--3 { background:#17131A; color:#F8E7CC; }
+.recap-v2 .recap-stage--4 { background:#152B49; color:#F8E7CC; }
+.recap-v2 .recap-stage--4 h2 { color:#F8E7CC; }
+.recap-v2 .recap-ticket { color:#17131A; background:#F8E7CC; }
+.recap-v2 .recap-stage--5 { background:#F7F2E8; color:#17131A; }
+.recap-v2 .recap-stage--5 h2 { color:#D71920; }
+.recap-v2 .recap-stage--5 .recap-poster { box-shadow:7px 10px 0 #A91625; }
+.recap-v2 .recap-stage--6 { background:#FCF9F1; color:#17131A; }
+.recap-v2 .recap-stage--6 h2 { color:#A51D38; }
+.recap-calendar { padding:48px 54px 40px; min-height:580px; }
+.recap-calendar h2 { text-transform:capitalize; font-size:clamp(3.2rem,7vw,6rem); margin:24px 0 12px; }
+.recap-month-chart { display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); gap:9px; height:170px; margin:30px 0 28px; }
+.recap-month-chart > div { display:grid; grid-template-rows:20px 1fr 20px; gap:5px; text-align:center; align-items:end; min-width:0; }
+.recap-month-chart > div > span { display:block; min-height:3px; background:#D71920; border-radius:4px 4px 0 0; align-self:end; }
+.recap-month-chart b,.recap-month-chart small { font-size:.65rem; }
+.recap-v2 .recap-stage--7 { background:#781D35; color:#F8E7CC; }
+.recap-v2 .recap-stage--7 h2 { color:#F8E7CC; }
+.recap-v2 .recap-finale-actions { display:flex; flex-wrap:wrap; gap:8px; }
+.recap-v2 .recap-finale-actions .recap-primary { color:#17131A; background:#F8E7CC; }
+.recap-v2 .recap-finale-actions .recap-secondary { color:#F8E7CC; background:transparent; border:1px solid #F8E7CC; }
+.recap-export-status { min-height:1em; margin:10px 0 0; font-size:.67rem; }
+.recap-v2 .recap-controls button.recap-next { background:#D71920; border-color:#D71920; }
+.recap-dialog { width:min(1100px,calc(100% - 32px)); max-width:none; max-height:calc(100dvh - 32px); margin:auto; padding:16px 24px; border:1px solid #52474b; border-radius:20px; background:#17131A; color:#F8E7CC; overflow:auto; }
+.recap-dialog::backdrop { background:#0b080bea; }
+.recap-dialog-inner > header { display:flex; justify-content:space-between; align-items:center; font-size:.7rem; letter-spacing:.15em; margin-bottom:6px; }
+.recap-dialog-inner > header button { border:1px solid #ffffff50; border-radius:50%; background:transparent; color:#fff; width:40px; height:40px; }
+.recap-dialog .recap-controls > span,.recap-dialog .recap-chapter-name { color:#F8E7CC; }
+.recap-dialog .recap-chapters button[aria-current="step"] span { background:#F8E7CC; }
+.recap-dialog .recap-stage { box-shadow:none; }
+.cinema-details-divider { margin:64px 0 16px; border-top:1px solid #e7e7eb; padding:32px 0 0; }
+.cinema-details-divider span { font-size:.65rem; color:#A91625; font-weight:600; letter-spacing:.18em; }
+.cinema-details-divider h2 { font-family:"Porky's",'League Spartan',sans-serif; font-size:clamp(2rem,4vw,3rem); color:#17131A; margin:9px 0; }
+.cinema-details-divider p { font-size:.82rem; color:#606065; margin:0; }
+@media(max-width:640px) {
+  .recap-player-header { margin-bottom:8px; }
+  .recap-player-header strong { font-size:1.65rem; }
+  .recap-launch { padding:11px 13px; font-size:.69rem!important; }
+  .recap-v2 .recap-stage { border-radius:12px; }
+  .recap-v2 .recap-intro h2 { font-size:clamp(3.1rem,13.3vw,4.7rem); }
+  .recap-v2 .recap-cover-label { margin-top:13px; }
+  .recap-v2 .recap-fan { bottom:8px; }
+  .recap-calendar { min-height:590px; padding:30px 24px; }
+  .recap-calendar h2 { font-size:clamp(2.4rem,11vw,4.1rem); }
+  .recap-month-chart { gap:3px; height:140px; }
+  .recap-month-chart small,.recap-month-chart b { font-size:.55rem; }
+  .recap-v2 .recap-finale h2 { font-size:clamp(3.1rem,13vw,4.3rem); }
+  .recap-v2 .recap-finale .recap-mosaic { margin-top:12px; }
+  .recap-dialog { width:100%; max-height:100dvh; height:100dvh; border:0; border-radius:0; padding: max(12px,env(safe-area-inset-top)) 12px max(12px,env(safe-area-inset-bottom)); }
+  .recap-dialog .recap-stage { min-height:0; }
+  .cinema-details-divider { margin-top:45px; }
+}
+@media(prefers-reduced-motion:reduce) { .recap-v2 .recap-scene { animation:none; } }
+
+
+/* Signature Porky's typography: lowercase only, including calendar titles. */
+.cinema-masthead h1,
+.cinema-insight-lead h2,
+.cinema-view-heading h2,
+.recap-stage h2:not(.recap-time h2),
+.recap-ticket h3,
+.recap-player-header strong,
+.cinema-details-divider h2 { text-transform: lowercase; }
+
+
+/* Poster-first editorial layout: upright covers, minimal copy. */
+.recap-v2 .recap-fan { position:relative; inset:auto; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; height:auto; margin:0; align-content:center; }
+.recap-v2 .recap-fan .recap-poster { position:relative; inset:auto; width:100%; max-width:none; transform:none; }
+.recap-v2 .recap-genre-posters { grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; transform:none; }
+.recap-v2 .recap-genre-posters .recap-poster:first-child { grid-row:auto; }
+.recap-v2 .recap-mosaic { grid-template-columns:repeat(4,minmax(0,1fr)); margin:0; transform:none; gap:7px; max-height:none; overflow:visible; }
+.recap-v2 .recap-mosaic .recap-poster:nth-child(n+9) { display:block; }
+.recap-v2 .recap-ticket,.recap-v2 .recap-longest .recap-poster,.recap-v2 .recap-type-art { transform:none; }
+.recap-v2 .recap-actor-art { position:relative; inset:auto; width:auto; padding:0; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); align-items:center; gap:12px; }
+.recap-v2 .recap-actor-art > img,.recap-v2 .recap-actor-art > .cinema-actor-initial { border-radius:8px; }
+.recap-v2 .recap-actor-art .recap-poster-strip { grid-template-columns:repeat(2,minmax(0,1fr)); margin:0; }
+.recap-v2 .recap-actor-art .recap-poster { position:relative; inset:auto; width:100%; transform:none; box-shadow:none; }
+.recap-poster-strip { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:8px; margin-top:24px; }
+.recap-v2 .recap-stage--7 { background:#F4BBC8; color:#5F1630; }
+.recap-v2 .recap-stage--7 h2 { color:#7B1635; }
+.recap-v2 .recap-stage--8 { background:#193D36; color:#F8E7CC; }
+.recap-v2 .recap-stage--8 h2 { color:#F8E7CC; }
+.recap-v2 .recap-stage--9 { background:#781D35; color:#F8E7CC; }
+.recap-v2 .recap-stage--9 h2 { color:#F8E7CC; }
+.recap-v2 .recap-calendar h2 { text-transform:lowercase; margin:14px 0; }
+.recap-month-result { display:flex; align-items:baseline; gap:10px 24px; flex-wrap:wrap; }
+.recap-month-result strong { font-family:'League Spartan',sans-serif; font-size:clamp(2rem,4vw,3.8rem); line-height:1; text-transform:capitalize; }
+.recap-month-result span { font-size:.85rem; }
+.recap-v2 .recap-month-chart { height:110px; margin:20px 0; }
+.recap-v2 .recap-calendar .recap-poster-strip { max-width:650px; margin:16px 0 0; }
+.recap-mood { min-height:580px; padding:44px 54px; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.15fr); gap:28px; align-items:center; }
+.recap-mood h2 { font-size:clamp(3rem,6.7vw,6rem); line-height:1; text-transform:lowercase; }
+.recap-mood-count { font-family:'League Spartan',sans-serif; display:block; font-size:clamp(4rem,9vw,8rem); line-height:.9; font-weight:800; }
+.recap-mood .recap-lede { margin:8px 0 0; }
+.recap-mood .recap-poster-strip { grid-template-columns:repeat(3,minmax(0,1fr)); margin:0; }
+.cinema-calculation-note,.cinema-insights-note,.cinema-life-takeaway > span,.poster-wall-note { display:none; }
+@media(max-width:640px) {
+  .recap-v2 .recap-intro { display:flex; flex-direction:column; gap:20px; align-items:stretch; min-height:0; }
+  .recap-v2 .recap-intro h2 { max-width:none; }
+  .recap-v2 .recap-fan { gap:7px; }
+  .recap-v2 .recap-genres { min-height:0; }
+  .recap-v2 .recap-genre-posters { display:grid; }
+  .recap-v2 .recap-actors { min-height:0; }
+  .recap-v2 .recap-actor-art { margin-top:15px; }
+  .recap-v2 .recap-actor-ranking { max-width:none; }
+  .recap-v2 .recap-directors { min-height:0; }
+  .recap-v2 .recap-calendar { min-height:0; }
+  .recap-v2 .recap-calendar .recap-poster-strip,.recap-v2 .recap-directors .recap-poster-strip { grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .recap-v2 .recap-finale { min-height:0; }
+  .recap-v2 .recap-mood { display:block; min-height:0; padding:30px 24px; }
+  .recap-v2 .recap-mood h2 { font-size:clamp(2.9rem,12vw,4.5rem); margin:16px 0; }
+  .recap-v2 .recap-mood-count { font-size:4.5rem; }
+  .recap-v2 .recap-mood .recap-poster-strip { margin-top:22px; }
+  .recap-v2 .recap-stage { min-height:0; }
+}
+
+.cinema-masthead h1,.cinema-insight-lead h2,.cinema-view-heading h2,.recap-stage h2:not(.recap-time h2),.recap-ticket h3,.recap-player-header strong,.cinema-details-divider h2 { font-style:normal; }
+
 /* Personal edition, inspired by topographic contours. */
 .recap-player--personal .recap-stage{isolation:isolate;border-radius:22px}
 .recap-player--personal .recap-scene{position:relative;z-index:1}

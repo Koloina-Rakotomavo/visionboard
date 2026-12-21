@@ -1,0 +1,77 @@
+/* Original Letterboxd-inspired theme. No third-party clone code or assets copied.
+   Design reference: https://github.com/viQcinese/letterboxd_layout
+   The existing analytics and responsive layouts remain the source of truth. */
+:root { color-scheme: dark; --lb-bg:#14181c; --lb-card:#202830; --lb-line:#344454; --lb-muted:#a5b2bf; --lb-white:#f4f6f8; --lb-green:#00e054; --lb-blue:#40bcf4; --lb-orange:#ff8000; }
+body:has(.cinema-app) { background:#14181c; color:var(--lb-white); font-family:Arial, Helvetica, sans-serif; }
+#root:has(.cinema-app) .vision-nav { background:#14181cf5; border-color:var(--lb-line); }
+#root:has(.cinema-app) .vision-nav a { background:transparent; color:var(--lb-muted); border-color:transparent; }
+#root:has(.cinema-app) .vision-nav a[aria-current] { color:var(--lb-white); border-bottom:2px solid var(--lb-green); border-radius:0; }
+.cinema-app { --recap-ink:var(--lb-white); --recap-yellow:var(--lb-green); --recap-purple:var(--lb-card); --recap-blue:var(--lb-blue); background:var(--lb-bg); color:var(--lb-white); max-width:1100px; font-family:Arial, Helvetica, sans-serif; }
+.cinema-app h1,.cinema-app h2,.cinema-app h3,.cinema-app strong,.cinema-app b,.cinema-app button,.cinema-app select,.cinema-app input { font-family:Arial, Helvetica, sans-serif; font-style:normal; }
+.cinema-app :is(.cinema-masthead h1,.cinema-insight-lead h2,.cinema-view-heading h2,.cinema-details-divider h2,.recap-stage h2,.recap-ticket h3,.recap-player-header strong) { color:var(--lb-white); font-family:Arial, Helvetica, sans-serif; font-weight:700; font-style:normal; letter-spacing:-.035em; line-height:1.04; text-transform:lowercase; }
+.cinema-app .cinema-masthead h1 { font-size:clamp(2rem,5vw,4rem); }
+.cinema-app .cinema-masthead h1::before { content:""; display:inline-block; width:.28em;height:.28em;border-radius:50%;background:var(--lb-orange);box-shadow:.25em 0 var(--lb-green),.5em 0 var(--lb-blue);margin-right:.85em;vertical-align:.13em; }
+.cinema-app .cinema-masthead p,.cinema-app .cinema-edition,.cinema-app .cinema-view-heading p,.cinema-app .cinema-details-divider p,.cinema-app .cinema-film p,.cinema-app .cinema-result-count,.cinema-app .cinema-muted,.cinema-app .cinema-credits,.cinema-app .cinema-insight-label,.cinema-app .cinema-insight-lead > p,.cinema-app .cinema-metric-rail small,.cinema-app .cinema-actor-winner small,.cinema-app .cinema-actor-year-label small,.cinema-app .cinema-comparison-scroll thead th,.cinema-app .recap-player-header p,.cinema-app .recap-controls > span { color:var(--lb-muted); }
+.cinema-app .cinema-insight-lead > p strong,.cinema-app .cinema-lifetime-actor .cinema-insight-label,.cinema-app .recap-player-header strong span,.cinema-app .recap-chapter-name { color:var(--lb-white); }
+.cinema-app .cinema-switcher { border-color:var(--lb-line); }
+.cinema-app .cinema-switcher button { color:var(--lb-muted); }
+.cinema-app .cinema-switcher button[aria-pressed=true] { color:var(--lb-white); }
+.cinema-app .cinema-switcher button[aria-pressed=true]::after { background:var(--lb-green); }
+.cinema-app :is(input,select) { background:var(--lb-card); color:var(--lb-white); border-color:var(--lb-line); }
+.cinema-app :is(.cinema-view-heading,.cinema-details-divider,.cinema-credits,.cinema-metric-rail,.cinema-actor-years,.cinema-actor-year,.cinema-top-actors,.cinema-comparison-scroll td,.cinema-comparison-scroll th) { border-color:var(--lb-line); }
+.cinema-app .cinema-view-heading h2,.cinema-app .cinema-insight-lead h2 { font-size:clamp(1.7rem,4vw,2.7rem); }
+.cinema-app :is(.cinema-poster-wall,.cinema-lifetime-actor,.cinema-skeleton-grid > div) { background:var(--lb-card); border-radius:6px; color:var(--lb-white); }
+.cinema-app .cinema-poster-wall .cinema-view-heading h2 { color:var(--lb-white); }
+.cinema-app :is(.cinema-details-divider span,.poster-wall-kicker,.cinema-metric-rail strong) { color:var(--lb-green); }
+.cinema-app .cinema-life-takeaway { border-color:var(--lb-green); }
+.cinema-app .cinema-year-track { background:var(--lb-line); }
+.cinema-app .cinema-year-track > span { background:var(--lb-green); }
+.cinema-app :is(.cinema-text-button,.cinema-film a,.cinema-credits a) { color:var(--lb-blue); border-color:var(--lb-line); }
+.cinema-app :is(.poster-wall-toggle,.cinema-explore-search button,.cinema-empty button,.recap-launch,.recap-primary) { background:#087e32; color:#fff; border:1px solid #129b44; border-radius:5px; font-weight:700; }
+.cinema-app .cinema-explore-filters button { background:var(--lb-card); border:1px solid var(--lb-line); color:var(--lb-muted); border-radius:5px; }
+.cinema-app .cinema-explore-filters button[aria-pressed=true] { background:#087e32; color:white; border-color:var(--lb-green); }
+.cinema-app .recap-poster { background:var(--lb-card); color:var(--lb-white); border:1px solid #607080; border-radius:5px; box-shadow:none; outline:none; }
+.cinema-app .recap-poster:hover { outline:2px solid var(--lb-green); outline-offset:0; }
+.cinema-app .recap-poster > span { font-family:Arial, Helvetica, sans-serif; font-size:clamp(.65rem,1.5vw,1.15rem); }
+.cinema-app .poster-wall-film a:hover .recap-poster { transform:none; }
+.cinema-app .recap-v2 .recap-stage,.cinema-app .recap-v2 [class*="recap-stage--"] { background:#080a0c; color:var(--lb-white); border:1px solid var(--lb-line); border-radius:8px; box-shadow:none; }
+.cinema-app .recap-v2 .recap-stage::before,.cinema-app .recap-v2 .recap-stage::after { display:none; }
+.cinema-app .recap-v2 .recap-stage h2 { color:var(--lb-white); font-size:clamp(2rem,5.5vw,4.2rem); font-family:Arial,Helvetica,sans-serif; text-transform:lowercase; line-height:1.02; letter-spacing:-.04em; }
+.cinema-app .recap-v2 :is(.recap-kicker,.recap-lede,.recap-director p,.recap-actor-ties,.recap-cover-label) { color:var(--lb-muted); }
+.cinema-app .recap-v2 .recap-cover-label { border-color:var(--lb-line); }
+.cinema-app .recap-v2 :is(.recap-intro-stat strong,.recap-habit-number strong,.recap-month-result strong,.recap-mood-count,.recap-time h2) { color:var(--lb-green); font-family:Arial,Helvetica,sans-serif; }
+.cinema-app .recap-v2 :is(.recap-fan .recap-poster,.recap-stage--5 .recap-poster,.recap-longest .recap-poster) { box-shadow:none; outline:none; }
+.cinema-app .recap-v2 .recap-genre-track { background:var(--lb-line); }
+.cinema-app .recap-v2 .recap-genre-track span,.cinema-app .recap-v2 .recap-month-chart > div > span { background:var(--lb-green); }
+.cinema-app .recap-v2 .recap-ticket { background:var(--lb-card); color:var(--lb-white); border:1px solid var(--lb-line); box-shadow:none; }
+.cinema-app .recap-v2 .recap-ticket h3 { color:var(--lb-white); }
+.cinema-app .recap-v2 .recap-ticket-barcode { filter:invert(1); }
+.cinema-app .recap-v2 .recap-director img { filter:none; border-radius:50%; width:76px;height:76px; }
+.cinema-app .recap-v2 .recap-finale-actions .recap-primary,.cinema-app .recap-v2 .recap-controls button.recap-next { color:#fff;background:#087e32;border-color:#129b44; }
+.cinema-app .recap-v2 .recap-finale-actions .recap-secondary,.cinema-app .recap-controls button { background:var(--lb-card);border-color:var(--lb-line);color:var(--lb-white);border-radius:5px; }
+.cinema-app .recap-v2 .recap-chapters button span { background:var(--lb-line); }
+.cinema-app .recap-v2 .recap-chapters .recap-step--seen span { background:#078c3b; }
+.cinema-app .recap-v2 .recap-chapters button[aria-current=step] span { background:var(--lb-green); }
+.cinema-app .recap-dialog { background:var(--lb-bg); color:var(--lb-white); border-color:var(--lb-line); border-radius:8px; }
+.cinema-app .recap-dialog::backdrop { background:#000e; }
+.cinema-app .recap-dialog-inner > header { color:var(--lb-muted); }
+.cinema-app .recap-scene::after { content:"mon journal cinéma"; display:block; text-align:center; font-size:.72rem; color:var(--lb-muted); padding:0 12px 22px; letter-spacing:.03em; }
+.cinema-app :is(button,a,input,select):focus-visible { outline:2px solid var(--lb-blue); outline-offset:3px; }
+@media(max-width:640px) { .cinema-app .recap-v2 .recap-stage h2 { font-size:clamp(2rem,9vw,3.2rem); } .cinema-app .recap-dialog { border-radius:0; } .cinema-app .recap-scene::after { padding-bottom:16px; } }
+
+/* Letterboxd diary enrichment */
+.cinema-app .lb-stars { display:block;color:#00e054;font-size:1rem;letter-spacing:.04em;margin:6px 0; }
+.cinema-app .lb-rated-grid { display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:20px 0; }
+.cinema-app .lb-rated-grid article { min-width:0; }
+.cinema-app .lb-rated-grid small { display:block;color:var(--lb-muted);font-size:.72rem;overflow-wrap:anywhere; }
+.cinema-app .lb-diary-link { display:block;margin:4px 0; }
+.cinema-app .lb-data-note { color:var(--lb-muted);font-size:.72rem;line-height:1.5; }
+@media(max-width:640px){.cinema-app .lb-rated-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;}}
+
+/* Preserve optional personal cover selection in the Letterboxd theme. */
+.cinema-app .recap-photo-picker{color:var(--lb-muted)}
+.cinema-app .recap-photo-picker button{background:var(--lb-card);color:var(--lb-white)}
+.cinema-app .recap-photo-picker button[aria-pressed=true]{border-color:var(--lb-green)}
+.cinema-app .recap-photo-picker .lb-no-photo{font-size:.65rem;line-height:1.2}
+.cinema-app .lb-cover-portrait{grid-column:span 2;overflow:hidden;border-radius:6px;border:1px solid var(--lb-line)}
+.cinema-app .lb-cover-portrait img{width:100%;height:100%;max-height:300px;object-fit:cover}
