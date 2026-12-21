@@ -5,20 +5,11 @@ export async function downloadRecapCard(stats, edition) {
   canvas.height = 1920
   const ctx = canvas.getContext('2d')
   if (!ctx) throw new Error('Canvas indisponible')
-  if (document.fonts) {
-    await Promise.allSettled([document.fonts.load('700 110px "Porky\'s"'), document.fonts.load('800 90px "League Spartan"'), document.fonts.load('500 32px Poppins')])
-  }
-  const cream = '#F8E7CC', red = '#D71920', black = '#17131A'
+  const cream = '#f2f4f6', red = '#00e054', black = '#14181c'
   ctx.fillStyle = black
   ctx.fillRect(0, 0, 1080, 1920)
-  ctx.fillStyle = red
-  ctx.fillRect(0, 0, 1080, 28)
-  ctx.fillRect(0, 1892, 1080, 28)
-  for (let y = 55; y < 1860; y += 84) {
-    ctx.fillStyle = cream
-    ctx.fillRect(24, y, 24, 45)
-    ctx.fillRect(1032, y, 24, 45)
-  }
+  const dots = ['#ff8000', '#00e054', '#40bcf4']
+  dots.forEach((color, i) => { ctx.fillStyle = color; ctx.beginPath(); ctx.arc(120 + i * 27, 105, 13, 0, Math.PI * 2); ctx.fill() })
   function line(value, x, y, size, font, color, max = 864, weight = 700) {
     ctx.font = weight + ' ' + size + 'px ' + font
     ctx.fillStyle = color
@@ -29,13 +20,13 @@ export async function downloadRecapCard(stats, edition) {
     }
     ctx.fillText(text, x, y, max)
   }
-  const display = '"Porky\'s", "League Spartan", sans-serif'
-  const numbers = '"League Spartan", sans-serif'
-  const body = 'Poppins, sans-serif'
-  line('KOLOINA PRÉSENTE', 108, 155, 32, body, cream, 864, 500)
-  line('ciné’wrap', 100, 320, 145, display, cream)
+  const display = 'Arial, sans-serif'
+  const numbers = 'Arial, sans-serif'
+  const body = 'Arial, sans-serif'
+  line('my cinema diaries', 220, 116, 35, body, cream, 750, 600)
+  line('my year in films', 108, 320, 106, display, cream)
   line(edition, 108, 430, 88, numbers, red)
-  ctx.strokeStyle = '#F8E7CC70'
+  ctx.strokeStyle = '#445566'
   ctx.setLineDash([12, 12])
   ctx.beginPath(); ctx.moveTo(108, 505); ctx.lineTo(972, 505); ctx.stroke()
   ctx.setLineDash([])
@@ -53,17 +44,17 @@ export async function downloadRecapCard(stats, edition) {
   ]
   rows.forEach(([value, label], index) => {
     const y = 625 + index * 190
-    line(value, 108, y, index < 4 ? 100 : 70, numbers, index % 2 === 0 ? cream : '#F7A8A9')
+    line(value, 108, y, index < 4 ? 100 : 70, numbers, index % 2 === 0 ? cream : '#00e054')
     line(label, 110, y + 45, 28, body, cream, 864, 500)
   })
-  line('une année. autant d’histoires.', 108, 1815, 37, display, cream)
+  line('see you at the movies.', 108, 1815, 37, display, cream)
   line('Sources : mon journal cinéma · TMDb', 110, 1862, 23, body, cream, 864, 400)
   const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'))
   if (!blob) throw new Error('Export PNG impossible')
   const url = URL.createObjectURL(blob)
   const link = document.createElement('a')
   link.href = url
-  link.download = 'cinewrap-' + edition.replace(/[^\w-]/g, '-').toLowerCase() + '.png'
+  link.download = 'my-year-in-films-' + edition.replace(/[^\w-]/g, '-').toLowerCase() + '.png'
   document.body.appendChild(link)
   link.click()
   link.remove()
