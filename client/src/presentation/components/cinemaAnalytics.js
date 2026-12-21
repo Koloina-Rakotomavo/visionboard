@@ -12,7 +12,7 @@ export function timeSummary(records, catalog) {
       confirmedMinutes += record.duration_minutes
       confirmed++
     } else {
-      const runtime = catalog[movieKey(record)]?.runtime
+      const runtime = catalog[movieKey(record)]?.runtime ?? record.letterboxd_runtime_minutes
       if (Number.isFinite(runtime) && runtime > 0) { estimatedMinutes += runtime; estimated++ }
     }
   }
