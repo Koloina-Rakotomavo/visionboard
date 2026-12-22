@@ -217,5 +217,146 @@
     ],
     "runtime": 130,
     "source": "TMDb public film page; conflicting runtimes omitted in favour of diary estimate"
+  },
+  "colony::2026": {
+    "tmdb_id": 1375646,
+    "title": "Colony",
+    "release_date": "2026-05-21",
+    "poster_url": "https://media.themoviedb.org/t/p/w500/9XHBlpDp9c60uNlhMyjMOymsCAn.jpg",
+    "genres": [
+      {
+        "id": 27,
+        "name": "Horreur"
+      },
+      {
+        "id": 28,
+        "name": "Action"
+      },
+      {
+        "id": 878,
+        "name": "Science-Fiction"
+      }
+    ],
+    "directors": [
+      {
+        "id": 939147,
+        "name": "Yeon Sang-ho",
+        "profile_url": "https://image.tmdb.org/t/p/w185/dLP1p4AkU1zwJkDboct58Uub9S7.jpg"
+      }
+    ],
+    "runtime": 123,
+    "backdrop_url": "https://media.themoviedb.org/t/p/w780/84FEpVVbSKYvKXDZJDZXOKBxCEm.jpg"
+  },
+  "spider-man: brand new day::2026": {
+    "tmdb_id": 969681,
+    "title": "Spider-Man : Brand New Day",
+    "release_date": "2026-07-29",
+    "poster_url": "https://media.themoviedb.org/t/p/w500/bjiS5ipwxb9JFy3XRRN4OAilSeX.jpg",
+    "genres": [
+      {
+        "id": 878,
+        "name": "Science-Fiction"
+      },
+      {
+        "id": 28,
+        "name": "Action"
+      },
+      {
+        "id": 12,
+        "name": "Aventure"
+      }
+    ],
+    "directors": [
+      {
+        "id": 1144604,
+        "name": "Destin Daniel Cretton",
+        "profile_url": "https://image.tmdb.org/t/p/w185/wtA2EtkvCyxu4oWECzqAF7G8IZH.jpg"
+      }
+    ],
+    "runtime": 150,
+    "backdrop_url": "https://media.themoviedb.org/t/p/w780/qeQJx07rK2xm8SD2sJxFKhE7gs0.jpg"
+  },
+  "the devil wears prada 2::2026": {
+    "tmdb_id": 1314481,
+    "title": "Le Diable s'habille en Prada 2",
+    "release_date": "2026-04-29",
+    "poster_url": "https://media.themoviedb.org/t/p/w500/fCAURTUx3YfsJ8k9I0UamjSILiR.jpg",
+    "genres": [
+      {
+        "id": 35,
+        "name": "Comédie"
+      },
+      {
+        "id": 18,
+        "name": "Drame"
+      }
+    ],
+    "directors": [
+      {
+        "id": 5065,
+        "name": "David Frankel",
+        "profile_url": "https://image.tmdb.org/t/p/w185/hfIjLMo8Upl6MXhn1YcoDoXeeZn.jpg"
+      }
+    ],
+    "runtime": 119,
+    "backdrop_url": "https://media.themoviedb.org/t/p/w780/dRoFlUbH1l51ACmx5oPCI3jfvZq.jpg"
+  },
+  "the end of oak street::2026": {
+    "tmdb_id": 1101383,
+    "title": "La Fin d'Oak Street",
+    "release_date": "2026-08-12",
+    "poster_url": "https://media.themoviedb.org/t/p/w500/7DmtuAK5gYGlMFA45Oxkl1bEpIC.jpg",
+    "genres": [
+      {
+        "id": 878,
+        "name": "Science-Fiction"
+      },
+      {
+        "id": 9648,
+        "name": "Mystère"
+      },
+      {
+        "id": 53,
+        "name": "Thriller"
+      }
+    ],
+    "directors": [
+      {
+        "id": 558929,
+        "name": "David Robert Mitchell",
+        "profile_url": "https://image.tmdb.org/t/p/w185/i0XKqclsHNO8JAD7yNuuUNOUXG3.jpg"
+      }
+    ],
+    "runtime": 100,
+    "backdrop_url": "https://media.themoviedb.org/t/p/w780/w9AiymbmQGt3jdtsm78HdfKkChy.jpg"
+  },
+  "the odyssey::2026": {
+    "tmdb_id": 1368337,
+    "title": "L'Odyssée",
+    "release_date": "2026-07-15",
+    "poster_url": "https://media.themoviedb.org/t/p/w500/5rhTDKUhPYvpdQIijFIs5VoWsON.jpg",
+    "genres": [
+      {
+        "id": 12,
+        "name": "Aventure"
+      },
+      {
+        "id": 28,
+        "name": "Action"
+      },
+      {
+        "id": 14,
+        "name": "Fantastique"
+      }
+    ],
+    "directors": [
+      {
+        "id": 525,
+        "name": "Christopher Nolan",
+        "profile_url": "https://image.tmdb.org/t/p/w185/xuAIuYSmsUzKlUMBFGVZaWsY3DZ.jpg"
+      }
+    ],
+    "runtime": 173,
+    "backdrop_url": "https://media.themoviedb.org/t/p/w780/CB00q3rBf09v8OC0FVNPlBtwmN.jpg"
   }
 }

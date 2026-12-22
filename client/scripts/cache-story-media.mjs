@@ -14,6 +14,7 @@ for(const f of records){
   for(const id of new Set(cast.movies[String(m.tmdb_id)]??[]))counts.set(id,(counts.get(id)??0)+1)
 }
 for(const [id] of [...counts].sort((a,b)=>b[1]-a[1]).slice(0,30))add(cast.people[String(id)]?.profile_url)
+add('https://media.themoviedb.org/t/p/w500/nbccV2pMoyLTCeg5DQip24Eq0Jp.jpg')
 const out=new URL('../public/story-media/',import.meta.url);await mkdir(out,{recursive:true})
 const manifest={},queue=[...urls];let cursor=0
 async function worker(){

@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { fetchMovieCast } from '../../infrastructure/api/moviesApi'
 
 const EMPTY = { movies: {}, people: {} }
+const verifiedPortraits = {1813: 'https://media.themoviedb.org/t/p/w500/nbccV2pMoyLTCeg5DQip24Eq0Jp.jpg'}
 let dataPromise
 const inFlight = new Map()
 function loadCredits() {
@@ -24,6 +25,7 @@ export function useCinemaCast(catalog) {
       let seed = EMPTY
       try { seed = await loadCredits() } catch { /* The live endpoint can still fill the casts. */ }
       if (cancelled) return
+      seed = {...seed, people: {...seed.people, ...Object.fromEntries(Object.entries(verifiedPortraits).filter(([id])=>seed.people[id]).map(([id,profile_url])=>[id,{...seed.people[id],profile_url}]))}}
       setCredits(current => ({ movies: { ...current.movies, ...seed.movies }, people: { ...current.people, ...seed.people } }))
       const ids = [...new Set(Object.values(catalog).filter(Boolean).map(movie => movie.tmdb_id))].filter(id => !Object.hasOwn(seed.movies, String(id)))
       let cursor = 0
