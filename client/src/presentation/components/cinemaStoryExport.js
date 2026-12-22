@@ -55,9 +55,13 @@ function barChart(ctx,labels,values,x,y,w,h,horizontal=false){
 }
 async function strip(ctx,films,y,{limit=4,rows=1,width=920,labels=false,x=80}={}){
   const shown=films.slice(0,limit);if(!shown.length)return
-  const cols=Math.ceil(shown.length/rows),gap=10,pw=(width-(cols-1)*gap)/cols,ph=pw*1.5,rowGap=labels?62:14
+  const cols=Math.ceil(shown.length/rows),gap=10,rowGap=labels?62:14
+  const actualRows=Math.ceil(shown.length/cols),available=1645-y-28-(actualRows-1)*rowGap-(labels?48:0)
+  const pw=Math.min((width-(cols-1)*gap)/cols,available/(actualRows*1.5)),ph=pw*1.5
+  if(pw<40)return
+  width=cols*pw+(cols-1)*gap
   const imgs=await Promise.all(shown.map(f=>image(f.metadata?.poster_url)))
-  const total=Math.ceil(shown.length/cols)*(ph+rowGap)-rowGap
+  const total=Math.ceil(shown.length/cols)*(ph+rowGap)-rowGap+(labels?48:0)
   ctx.fillStyle='#07090a';ctx.fillRect(x-18,y-28,width+36,total+56)
   ctx.fillStyle='#7d8587';for(let i=x;i<x+width-12;i+=34){ctx.fillRect(i,y-19,17,9);ctx.fillRect(i,y+total+10,17,9)}
   shown.forEach((f,i)=>{
@@ -164,10 +168,7 @@ export async function makeStoryBlob(stats,allStats,edition,chapter,photoUrl){
     const lines=chapter===7?['in the mood','for love']:['place','à l’action']
     txt(ctx,lines[0],80,390,118);txt(ctx,lines[1],80,510,118)
     small(ctx,selected.length+' films vus en salle',80,580)
-    if(feature)await poster(ctx,feature,80,705,410,615)
-    const rest=selected.filter(f=>f.id!==feature?.id)
-    const others=rest.slice(0,2)
-    for(let i=0;i<others.length;i++)await poster(ctx,others[i],550,705+i*327,208,312)
+    await strip(ctx,selected,760,{limit:3,labels:true})
     signature(ctx,edition)
   }else if(chapter===9){
     top(ctx,'mes films 5 étoiles')
