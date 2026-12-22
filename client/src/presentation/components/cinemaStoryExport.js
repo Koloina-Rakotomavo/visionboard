@@ -10,15 +10,33 @@ const FONT='"League Spartan", Arial, sans-serif'
 const monthOf=f=>Number(String(f.watched_date??'').match(/^\d{4}-(\d{2})-\d{2}$/)?.[1]??String(f.watched_date??'').match(/^\d{2}\/(\d{2})\/\d{4}$/)?.[1]??0)
 const titleOf=f=>f?.metadata?.title==='Practical Magic 2'?'Practical Magic 2':f?.title??''
 async function fonts(){try{await document.fonts.load('600 100px "League Spartan"')}catch{}}
-function image(url){
-  if(!url)return Promise.resolve(null)
+const cache=new Map()
+let manifestPromise
+function manifest(){
+  manifestPromise??=fetch(import.meta.env.BASE_URL+'story-media/manifest.json').then(r=>r.ok?r.json():{}).catch(()=>({}))
+  return manifestPromise
+}
+function load(url,timeout=6500){
   return new Promise(resolve=>{
-    const img=new Image(),timer=setTimeout(()=>resolve(null),5000)
-    img.crossOrigin='anonymous'
+    const img=new Image(),timer=setTimeout(()=>resolve(null),timeout)
+    if(!url.startsWith('blob:')&&!url.startsWith('data:'))img.crossOrigin='anonymous'
     img.onload=()=>{clearTimeout(timer);resolve(img)}
     img.onerror=()=>{clearTimeout(timer);resolve(null)}
     img.src=url
   })
+}
+async function image(url){
+  if(!url)return null
+  if(url.startsWith('blob:')||url.startsWith('data:'))return load(url)
+  if(cache.has(url))return cache.get(url)
+  const promise=(async()=>{
+    const files=await manifest(),name=files[url]
+    if(name){const cached=await load(import.meta.env.BASE_URL+'story-media/'+name);if(cached)return cached}
+    const alternate=url.replace('https://image.tmdb.org','https://media.themoviedb.org')
+    for(const candidate of [...new Set([alternate,url])]){const img=await load(candidate);if(img)return img}
+    return null
+  })()
+  cache.set(url,promise);const result=await promise;if(!result)cache.delete(url);return result
 }
 function cover(ctx,img,x,y,w,h){
   if(!img)return
@@ -54,24 +72,24 @@ function barChart(ctx,labels,values,x,y,w,h,horizontal=false){
   ctx.drawImage(c,x,y);chart.destroy()
 }
 async function strip(ctx,films,y,{limit=4,rows=1,width=920,labels=false,x=80}={}){
-  const shown=films.slice(0,limit);if(!shown.length)return
-  const cols=Math.ceil(shown.length/rows),gap=10,rowGap=labels?62:14
-  const actualRows=Math.ceil(shown.length/cols),available=1645-y-28-(actualRows-1)*rowGap-(labels?48:0)
+  const candidates=films.filter(f=>f.metadata?.poster_url).slice(0,Math.max(limit,8))
+  const loaded=(await Promise.all(candidates.map(async f=>({f,img:await image(f.metadata.poster_url)})))).filter(v=>v.img).slice(0,limit)
+  if(!loaded.length)return
+  const cols=Math.ceil(loaded.length/rows),gap=12,rowGap=labels?62:14
+  const actualRows=Math.ceil(loaded.length/cols),available=1645-y-28-(actualRows-1)*rowGap-(labels?48:0)
   const pw=Math.min((width-(cols-1)*gap)/cols,available/(actualRows*1.5)),ph=pw*1.5
   if(pw<40)return
   width=cols*pw+(cols-1)*gap
-  const imgs=await Promise.all(shown.map(f=>image(f.metadata?.poster_url)))
-  const total=Math.ceil(shown.length/cols)*(ph+rowGap)-rowGap+(labels?48:0)
-  ctx.fillStyle='#07090a';ctx.fillRect(x-18,y-28,width+36,total+56)
-  ctx.fillStyle='#7d8587';for(let i=x;i<x+width-12;i+=34){ctx.fillRect(i,y-19,17,9);ctx.fillRect(i,y+total+10,17,9)}
-  shown.forEach((f,i)=>{
+  const total=actualRows*(ph+rowGap)-rowGap+(labels?48:0)
+  ctx.fillStyle='#07090a';ctx.fillRect(x-14,y-23,width+28,total+46)
+  ctx.fillStyle='#888b8b';for(let i=x;i<x+width-12;i+=34){ctx.fillRect(i,y-16,17,8);ctx.fillRect(i,y+total+8,17,8)}
+  loaded.forEach(({f,img},i)=>{
     const xx=x+i%cols*(pw+gap),yy=y+Math.floor(i/cols)*(ph+rowGap)
-    ctx.fillStyle='#273139';ctx.fillRect(xx,yy,pw,ph)
-    if(imgs[i])cover(ctx,imgs[i],xx,yy,pw,ph);else txt(ctx,titleOf(f),xx+8,yy+ph/2,24,MUTED,pw-16,500)
+    cover(ctx,img,xx,yy,pw,ph)
     if(labels){txt(ctx,titleOf(f),xx,yy+ph+26,23,WHITE,pw,500);if(f.letterboxd_rating)txt(ctx,'★'.repeat(Math.floor(f.letterboxd_rating)),xx,yy+ph+48,24,GREEN,pw,500)}
   })
 }
-async function poster(ctx,f,x,y,w,h){const img=await image(f?.metadata?.poster_url);ctx.fillStyle='#273139';ctx.fillRect(x,y,w,h);if(img)cover(ctx,img,x,y,w,h);else txt(ctx,titleOf(f),x+12,y+h/2,32,WHITE,w-24)}
+async function poster(ctx,f,x,y,w,h){const img=await image(f?.metadata?.poster_url);if(img)cover(ctx,img,x,y,w,h);else throw Error('Affiche indisponible pour '+titleOf(f))}
 async function backdrop(ctx,film,photo){
   const img=await image(photo||film?.metadata?.backdrop_url||film?.metadata?.poster_url)
   if(img){ctx.save();if(!photo)ctx.filter='blur(18px)';cover(ctx,img,-35,-35,1150,1990);ctx.restore()}
@@ -112,19 +130,19 @@ export async function makeStoryBlob(stats,allStats,edition,chapter,photoUrl){
     txt(ctx,films.length+' séances',80,1430,82);small(ctx,'@babakoul',80,1650)
   }else if(chapter===1){
     const genres=stats.genres.slice(0,6);top(ctx,'mes genres')
-    txt(ctx,genres[0]?.name??'—',80,455,132)
-    small(ctx,'mon genre le plus vu',80,510)
-    barChart(ctx,genres.map(g=>g.name),genres.map(g=>g.count),80,600,920,570,true)
-    await strip(ctx,posters.filter(f=>f.metadata?.genres?.some(g=>g.id===genres[0]?.id)),1280,{limit:4})
+    txt(ctx,genres[0]?.name??'—',80,390,118)
+    txt(ctx,(genres[0]?.count??0)+' films',80,520,122)
+    barChart(ctx,genres.map(g=>g.name),genres.map(g=>g.count),80,605,920,435,true)
+    await strip(ctx,posters.filter(f=>f.metadata?.genres?.some(g=>g.id===genres[0]?.id)),1150,{limit:4})
     signature(ctx,edition)
   }else if(chapter===2){
     const pic=await image(actor?.profile_url)
-    if(pic){cover(ctx,pic,0,0,1080,1120);gradient(ctx,0,1400,[[0,'#0003'],[.45,'#0000'],[.72,'#14181c'],[1,BG]])}
-    top(ctx,'mon acteur de l’année')
-    const y=pic?1120:530
-    wrapped(ctx,actor?.name??'Casting non renseigné',80,y,112,920,2)
-    small(ctx,actor?actor.count+' visionnages'+(stats.analytics.actors.leaders.length>1?' (ex æquo)':''):'',80,y+210)
-    await strip(ctx,actor?posters.filter(f=>actor.filmIds.includes(f.metadata?.tmdb_id)):[],pic?1400:900,{limit:4})
+    if(pic){cover(ctx,pic,0,0,1080,1120);gradient(ctx,0,1250,[[0,'rgba(0,0,0,.4)'],[.35,'rgba(0,0,0,0)'],[.78,'#14181c'],[1,BG]])}
+    top(ctx,'mon casting de l’année')
+    const y=pic?970:390
+    const bottom=wrapped(ctx,actor?.name??'Casting non renseigné',80,y,124,920,2)
+    small(ctx,actor?actor.count+' films'+(stats.analytics.actors.leaders.length>1?' (ex æquo)':''):'',80,bottom+24)
+    await strip(ctx,actor?posters.filter(f=>actor.filmIds.includes(f.metadata?.tmdb_id)):[],pic?1270:720,{limit:4})
     signature(ctx,edition)
   }else if(chapter===3){
     top(ctx,'derrière la caméra')
@@ -192,4 +210,16 @@ export async function makeStoryBlob(stats,allStats,edition,chapter,photoUrl){
     signature(ctx,edition)
   }
   return blob(cv)
+}
+
+export async function makeSummaryBlob(stats,allStats,edition){
+  await fonts();const [cv,ctx]=canvas()
+  const films=stats.films.filter(f=>f.viewing_mode==='Cinéma'),all=allStats?.films??stats.films,time=stats.analytics?.cinemaTime
+  const recent=[...films].sort((a,b)=>String(b.watched_date).localeCompare(String(a.watched_date)))
+  small(ctx,edition,80,220);txt(ctx,'mon année',80,355,124);txt(ctx,'au cinéma',80,470,124)
+  txt(ctx,films.length,80,765,280);small(ctx,'séances en salle',80,820)
+  stat(ctx,allStats?.filmCount??new Set(all.map(f=>f.title+'::'+f.release_year)).size,'films tous supports',80,1030,420)
+  stat(ctx,time?.known?(time.estimated?'≈ ':'')+formatHours(time.minutes):'—','passées en salle',550,1030,450)
+  await strip(ctx,recent,1190,{limit:4})
+  signature(ctx,edition);return blob(cv)
 }

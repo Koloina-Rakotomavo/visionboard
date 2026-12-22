@@ -75,7 +75,7 @@ export function CinemaEditorial({ stats, allStats = stats, edition, onCollection
   const actorFilms=actor?films.filter(f=>actor.filmIds.includes(f.metadata?.tmdb_id)):[]
   const [exporting,setExporting]=useState(false)
   const [feedback,setFeedback]=useState('')
-  const save=async()=>{setExporting(true);setFeedback('');try{await downloadRecapCard(stats,edition);setFeedback('Mon affiche est prête.')}catch{setFeedback('Export indisponible.')}finally{setExporting(false)}}
+  const save=async()=>{setExporting(true);setFeedback('');try{await downloadRecapCard(stats,edition,allStats);setFeedback('Mon affiche est prête.')}catch{setFeedback('Export indisponible.')}finally{setExporting(false)}}
   return <article className="cinema-editorial">
     <header className="ed-cover">
       <div className="ed-cover-meta"><a href="https://letterboxd.com/babakoul/" target="_blank" rel="noreferrer" className="ed-profile"><img src="https://a.ltrbxd.com/resized/avatar/upload/5/6/5/5/7/2/1/shard/avtr-0-48-0-48-crop.jpg?v=80f10047c5" alt="" width="32" height="32"/><span>@babakoul</span></a><span>édition {edition}</span></div>

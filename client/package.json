@@ -8,7 +8,8 @@
     "build": "vite build",
     "lint": "eslint .",
     "preview": "vite preview",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "prebuild": "node scripts/cache-story-media.mjs"
   },
   "dependencies": {
     "@fullcalendar/daygrid": "^6.1.20",
