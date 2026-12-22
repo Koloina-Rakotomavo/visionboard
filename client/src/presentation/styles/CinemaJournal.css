@@ -105,3 +105,7 @@
 .cj-sequence button{width:100%;text-align:left;text-decoration:none;color:#b1b2b4}
 .cj-sequence button[aria-current=step]{color:#fff;font-weight:700}
 .cj-error,.cj-privacy{max-width:360px;margin:6px auto;text-align:center;font-size:11px;color:#b1b2b4}
+
+.cinema-app .recap-dialog .cj-studio .cj-slide{max-width:none;min-width:540px;min-height:960px;margin:0;border:0;border-radius:0;box-shadow:none}
+.cinema-app .recap-dialog .cj-studio .cj-slide h2{color:#f5f4f0;font-style:normal;text-align:inherit;line-height:.98;letter-spacing:-.045em;margin:0}
+.cinema-app .recap-dialog .cj-studio .cj-memory h2{font-size:25px;line-height:1.12;letter-spacing:-.02em}

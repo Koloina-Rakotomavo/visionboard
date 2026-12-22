@@ -117,7 +117,7 @@ export function CinemaJournal({stats,allStats=stats,edition}){
   const actor=stats.analytics?.actors?.ranking?.[0]
   const urls=useMemo(()=>[...all.map(f=>f.metadata?.poster_url),actor?.profile_url,avatar,photo],[all,actor?.profile_url,photo])
   const art=useArt(urls)
-  useEffect(()=>{const el=holder.current;if(!el)return;const resize=()=>setScale(Math.min(1,el.clientWidth/540));const ro=new ResizeObserver(resize);ro.observe(el);resize();return()=>ro.disconnect()},[])
+  useEffect(()=>{const el=holder.current;if(!el)return;const resize=()=>{if(el.clientWidth>0)setScale(Math.min(1,el.clientWidth/540))};const ro=new ResizeObserver(resize);ro.observe(el);resize();return()=>ro.disconnect()},[])
   useEffect(()=>()=>{for(const u of photoURLs.current)URL.revokeObjectURL(u)},[])
   const update=patch=>setCustom(old=>({...old,[slide.id]:{...old[slide.id],...patch}}))
   const move=step=>{const next=index+step;if(next<0||next>=sequence.length)return;setSequence(old=>{const a=[...old];[a[index],a[next]]=[a[next],a[index]];return a});setIndex(next)}
@@ -131,7 +131,8 @@ export function CinemaJournal({stats,allStats=stats,edition}){
       await document.fonts.ready
       const canvas=await html2canvas(node,{scale:2,width:540,height:960,backgroundColor:'#14181c',useCORS:true,logging:false,onclone:doc=>{
         const target=doc.getElementById('cj-export')
-        target.style.transform='none';target.style.position='absolute';target.style.left='0';target.style.top='0'
+        const parent=target.closest('.cj-scaled'),holder=target.closest('.cj-holder');if(parent)parent.style.transform='none';if(holder){holder.style.width='540px';holder.style.height='960px';holder.style.overflow='visible'}
+        target.style.transform='none';target.style.position='relative';target.style.left='0';target.style.top='0'
         target.querySelectorAll('[data-cj-reveal]').forEach(n=>{n.style.opacity='1';n.style.transform='none'})
       }})
       const blob=await new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(Error('PNG indisponible')),'image/png'))
