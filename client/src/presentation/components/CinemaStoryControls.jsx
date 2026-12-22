@@ -6,6 +6,7 @@ export function RangeControl({label,value,min,max,unit='',onChange}){
 // Crop before blurring; overscan eliminates dark/transparent blur edges.
 export function usePhotoTreatment(source,blur,zoom,x,y,duo){
  const [result,setResult]=useState(null)
+ const key=JSON.stringify([source,blur,zoom,x,y,duo])
  useEffect(()=>{
   if(!source){setResult(null);return}
   let active=true;const img=new Image()
@@ -21,10 +22,10 @@ export function usePhotoTreatment(source,blur,zoom,x,y,duo){
    if(blur&&'filter' in ctx){ctx.filter='blur('+(blur*2)+'px)';ctx.drawImage(img,xx,yy,w,h);ctx.filter='none'}
    else if(blur){tc.drawImage(img,xx*tiny.width/c.width,yy*tiny.height/c.height,w*tiny.width/c.width,h*tiny.height/c.height);ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';ctx.drawImage(tiny,0,0,c.width,c.height)}
    else ctx.drawImage(img,xx,yy,w,h)
-   if(active)setResult(c.toDataURL('image/jpeg',.91))
+   if(active)setResult({key,url:c.toDataURL('image/jpeg',.91)})
   };img.src=source;return()=>{active=false}
  },[source,blur,zoom,x,y,duo])
- return result
+ return result?.key===key?result.url:null
 }
 export function useShadowArt(strength){
  return useMemo(()=>{
