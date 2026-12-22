@@ -4,8 +4,11 @@ import { PersonPortrait } from './CinemaInsights'
 import { formatDays } from './cinemaAnalytics'
 import { PersonalPortrait } from './RecapPersonalArt'
 import { PERSONAL_PHOTOS } from './personalPhotos'
+import { CinemaStoryPreview } from './CinemaStoryPreview'
+import { STORY_TITLES } from './cinemaStoryExport'
+import { MonthlyChart, GenreChart } from './CinemaCharts'
 
-const CHAPTERS = ['mon année au cinéma', 'mes genres', 'mon acteur de l’année', 'derrière la caméra', 'mes habitudes', 'le temps passé au cinéma', 'mon busiest month', 'in the mood for love', 'place à l’action', 'mes films 5 étoiles', 'that’s a wrap']
+const CHAPTERS = STORY_TITLES
 const duration = minutes => `${Math.floor(minutes / 60)} h ${String(minutes % 60).padStart(2, '0')}`
 
 export function FilmPoster({ film, className = '', eager = false }) {
@@ -21,7 +24,7 @@ function Chevron({ back = false }) {
 
 function Intro({ stats, edition, photoIndex }) {
   return <div className="recap-intro">
-    <div className="recap-intro-copy"><p className="recap-kicker">mon journal cinéma · {edition}</p><h2>mon année<br />au cinéma</h2><p className="recap-intro-stat"><strong>{stats.cinema}</strong> séances au cinéma, autant d’histoires.</p></div>
+    <div className="recap-intro-copy"><p className="recap-kicker">mon journal cinéma {edition}</p><h2>mon année<br />au cinéma</h2><p className="recap-intro-stat"><strong>{stats.cinema}</strong> séances au cinéma, autant d’histoires.</p></div>
     <div className="recap-fan" aria-label="Quelques films de cette sélection">{photoIndex >= 0 && <div className="lb-cover-portrait"><PersonalPortrait index={photoIndex} eager /></div>}{stats.posters.slice(0, 6).map((film, i) => <FilmPoster film={film} eager className={`recap-fan-${i}`} key={film.id} />)}{!stats.posters.length && <div className="recap-type-art" aria-hidden="true">CINÉ<br />MA.</div>}</div>
   </div>
 }
@@ -30,7 +33,7 @@ function Genres({ stats }) {
   const first = stats.genres[0]
   return <div className="recap-genres">
     <div><p className="recap-kicker">Mon genre le plus vu</p><h2>{first?.name ?? 'Mon prochain univers'}</h2><p className="recap-lede">{first ? `${first.count} visionnage${first.count > 1 ? 's' : ''} avec ce genre. Mon genre de prédilection.` : 'Encore des univers à découvrir.'}</p>
-      <ol className="recap-genre-ranking">{stats.genres.slice(0, 4).map((genre, i) => <li key={genre.id}><span>{String(i + 1).padStart(2, '0')}</span><div><strong>{genre.name}</strong><div className="recap-genre-track"><span style={{ width: `${genre.count / first.count * 100}%` }} /></div></div><b>{genre.count}</b></li>)}</ol>
+      <GenreChart genres={stats.genres.slice(0,4)}/>
     </div>
     <div className="recap-genre-posters">{stats.posters.filter(film => (film.metadata.genres ?? []).some(genre => genre.id === first?.id)).slice(0, 6).map(film => <FilmPoster film={film} key={film.id} />)}</div>
     
@@ -101,10 +104,10 @@ function Calendar({ stats, edition }) {
   const leaders = months.filter(month => max > 0 && month.count === max)
   const films = stats.posters.filter(film => cinemaFilms.some(session => session.metadata?.tmdb_id === film.metadata.tmdb_id && leaders.some(month => month.month === monthOf(session)))).slice(0, 6)
   return <div className="recap-calendar">
-    <p className="recap-kicker">{edition} · mon année en films</p>
+    <p className="recap-kicker">mon année en films {edition}</p>
     <h2>mon busiest month</h2>
     <div className="recap-month-result"><strong>{leaders.length ? leaders.map(month => month.name).join(' / ') : '—'}</strong><span>{max ? max + ' séance' + (max > 1 ? 's' : '') + (leaders.length > 1 ? ' par mois' : '') : 'Aucune date complète'}</span></div>
-    <div className="recap-month-chart" aria-label="Séances cinéma par mois">{months.map(month => <div key={month.name} aria-label={month.name + ' : ' + month.count}><b>{month.count}</b><span style={{ height: max ? Math.max(2, month.count / max * 100) + '%' : '2%' }} /><small>{month.name.slice(0, 3)}</small></div>)}</div>
+    <MonthlyChart labels={months.map(m=>m.name.slice(0,3))} values={months.map(m=>m.count)}/>
     <PosterStrip films={films} />
     {undated > 0 && <p className="lb-data-note">{undated} séance(s) sans mois précis : classement provisoire.</p>}
   </div>
@@ -125,7 +128,7 @@ function GenreMood({ stats, genreId, title, caption }) {
 
 function FiveStars({ stats }) {
   const films = stats.films.filter(film => film.viewing_mode === 'Cinéma' && film.letterboxd_rating === 5)
-  return <div className="recap-calendar lb-five-star"><p className="recap-kicker">mon journal cinéma · Letterboxd</p><h2>mes films 5 étoiles</h2><p className="recap-lede">{films.length} films que j’ai vus en salle et notés 5 étoiles.</p><div className="lb-rated-grid">{films.map(film => <article key={film.id}><a href={film.letterboxd_url} target="_blank" rel="noreferrer"><FilmPoster film={film} /></a><span className="lb-stars" aria-label="5 étoiles sur 5">★★★★★</span><small>{film.title}</small></article>)}</div>{!films.length && <p className="lb-data-note">Aucune note de 5 étoiles renseignée pour cette sélection.</p>}</div>
+  return <div className="recap-calendar lb-five-star"><p className="recap-kicker">mon journal Letterboxd</p><h2>mes films 5 étoiles</h2><p className="recap-lede">{films.length} films que j’ai vus en salle et notés 5 étoiles.</p><div className="lb-rated-grid">{films.map(film => <article key={film.id}><a href={film.letterboxd_url} target="_blank" rel="noreferrer"><FilmPoster film={film} /></a><span className="lb-stars" aria-label="5 étoiles sur 5">★★★★★</span><small>{film.title}</small></article>)}</div>{!films.length && <p className="lb-data-note">Aucune note de 5 étoiles renseignée pour cette sélection.</p>}</div>
 }
 
 function Finale({ stats, edition, onCollection }) {
@@ -141,15 +144,15 @@ function Finale({ stats, edition, onCollection }) {
       setFeedback('Impossible de créer l’image. Réessaie.')
     } finally { setExporting(false) }
   }
-  return <div className="recap-finale"><div><p className="recap-kicker">mon année en films · {edition}</p><h2>that’s a wrap.</h2><p className="recap-lede">{stats.filmCount} films distincts. {stats.genres.length} genres explorés.</p><div className="recap-finale-actions"><button className="recap-primary" type="button" disabled={exporting} onClick={saveCard}>{exporting ? "Création…" : "Enregistrer mon affiche"}</button><button className="recap-primary recap-secondary" type="button" onClick={onCollection}>Retrouver mes films</button></div><p className="recap-export-status" role="status">{feedback}</p></div><div className="recap-mosaic">{stats.posters.slice(0, 12).map(film => <FilmPoster film={film} key={film.id} />)}</div></div>
+  return <div className="recap-finale"><div><p className="recap-kicker">mon année en films {edition}</p><h2>that’s a wrap.</h2><p className="recap-lede">{stats.filmCount} films distincts. {stats.genres.length} genres explorés.</p><div className="recap-finale-actions"><button className="recap-primary" type="button" disabled={exporting} onClick={saveCard}>{exporting ? "Création…" : "Enregistrer mon affiche"}</button><button className="recap-primary recap-secondary" type="button" onClick={onCollection}>Retrouver mes films</button></div><p className="recap-export-status" role="status">{feedback}</p></div><div className="recap-mosaic">{stats.posters.slice(0, 12).map(film => <FilmPoster film={film} key={film.id} />)}</div></div>
 }
 
-export function CinemaRecapChapter({ chapter, stats, edition, onCollection, photoIndex = -1 }) {
-  const content = [<Intro stats={stats} edition={edition} photoIndex={photoIndex} />, <Genres stats={stats} />, <Actors stats={stats} />, <Directors stats={stats} />, <Rituals stats={stats} />, <TimeSpent stats={stats} />, <Calendar stats={stats} edition={edition} />, <GenreMood stats={stats} genreId={10749} title="in the mood for love" caption="mes films romantiques" />, <GenreMood stats={stats} genreId={28} title="place à l’action" caption="mes films d’action" />, <FiveStars stats={stats} />, <Finale stats={stats} edition={edition} onCollection={onCollection} />]
+export function CinemaRecapChapter({ chapter, stats, allStats = stats, edition, onCollection, photoIndex = -1 }) {
+  const content = [<Intro stats={stats} edition={edition} photoIndex={photoIndex} />, <Genres stats={stats} />, <Actors stats={stats} />, <Directors stats={stats} />, <Rituals stats={stats} />, <TimeSpent stats={stats} />, <Calendar stats={stats} edition={edition} />, <GenreMood stats={stats} genreId={10749} title="in the mood for love" caption="mes films romantiques" />, <GenreMood stats={stats} genreId={28} title="place à l’action" caption="mes films d’action" />, <FiveStars stats={stats} />, <div className="recap-calendar"><h2>mon année en films</h2><p>{allStats.filmCount} films distincts, tous supports confondus.</p><PosterStrip films={allStats.posters.slice(0,6)}/></div>, <Finale stats={stats} edition={edition} onCollection={onCollection} />]
   return content[chapter] ?? content[0]
 }
 
-export function CinemaRecap({ stats, edition, onCollection, launcherOnly = false }) {
+export function CinemaRecap({ stats, allStats = stats, edition, onCollection, launcherOnly = false }) {
   const [chapter, setChapter] = useState(0)
   const [photoIndex, setPhotoIndex] = useState(() => {
     try { const saved = globalThis.localStorage?.getItem('cinema-recap-photo'); const n = saved === null || saved === undefined ? -1 : Number(saved); return Number.isInteger(n) && n >= -1 && n < PERSONAL_PHOTOS.length ? n : -1 } catch { return -1 }
@@ -168,16 +171,16 @@ export function CinemaRecap({ stats, edition, onCollection, launcherOnly = false
   const player = <div className="recap-player-body">
     <div className="recap-chapters" aria-label="Chapitres du récap">{CHAPTERS.map((name, i) => <button type="button" key={name} onClick={() => setChapter(i)} aria-label={`${i + 1}. ${name}`} aria-current={chapter === i ? 'step' : undefined} className={i <= chapter ? 'recap-step--seen' : ''}><span /></button>)}</div>
     <div className={`recap-stage recap-stage--${chapter}`} onTouchStart={event => { touch.current = [event.touches[0].clientX, event.touches[0].clientY] }} onTouchEnd={event => { if (!touch.current) return; const dx = event.changedTouches[0].clientX - touch.current[0], dy = event.changedTouches[0].clientY - touch.current[1]; if (Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 1.5) change(dx < 0 ? 1 : -1); touch.current = null }} onKeyDown={event => { if (event.target !== event.currentTarget) return; if (event.key === 'ArrowRight') { event.preventDefault(); change(1) } if (event.key === 'ArrowLeft') { event.preventDefault(); change(-1) } }} tabIndex={0} role="group" aria-roledescription="diaporama" aria-label={`${chapter + 1} sur ${CHAPTERS.length} : ${CHAPTERS[chapter]}`}>
-      <div className="recap-scene" key={chapter}><CinemaRecapChapter chapter={chapter} stats={stats} edition={edition} onCollection={collection} photoIndex={photoIndex} /></div>
+      <div className="recap-scene" key={chapter}>{expanded ? <CinemaStoryPreview key={chapter+'-'+photoIndex} stats={stats} allStats={allStats} edition={edition} chapter={chapter} photoUrl={photoIndex>=0?PERSONAL_PHOTOS[photoIndex]?.src:null}/> : <CinemaRecapChapter chapter={chapter} stats={stats} allStats={allStats} edition={edition} onCollection={collection} photoIndex={photoIndex} />}</div>
     </div>
     <div className="recap-controls"><span aria-live="polite">{String(chapter + 1).padStart(2, '0')} / {String(CHAPTERS.length).padStart(2, '0')}<span className="recap-chapter-name">{CHAPTERS[chapter]}</span></span><div><button type="button" onClick={() => change(-1)} disabled={chapter === 0} aria-label="Chapitre précédent"><Chevron back /></button><button className="recap-next" type="button" onClick={() => chapter === CHAPTERS.length - 1 ? setChapter(0) : change(1)} aria-label={chapter === CHAPTERS.length - 1 ? 'Revoir le récap' : 'Chapitre suivant'}>{chapter === CHAPTERS.length - 1 ? 'Revoir' : 'Suivant'}<Chevron /></button></div></div>
   </div>
   return <section className={'recap-player recap-v2'+(launcherOnly?' ed-story-launcher':'')} aria-label="Mon récap cinéma">
-    <header className="recap-player-header">{!launcherOnly && <div><p>mon récap · {edition}</p></div>}<button ref={launch} className="recap-launch" type="button" onClick={() => setExpanded(true)}>▶ Mode story</button></header>
-    {(!launcherOnly || expanded) && <details className="recap-photo-picker"><summary>Choisir ma photo d’ouverture</summary><div role="group" aria-label="Photos d’ouverture"><button type="button" className="lb-no-photo" aria-pressed={photoIndex === -1} onClick={() => choosePhoto(-1)}>Sans photo</button>{PERSONAL_PHOTOS.map((photo, index) => <button key={photo.src} type="button" aria-pressed={photoIndex === index} aria-label={photo.label} onClick={() => choosePhoto(index)}><PersonalPortrait index={index} /></button>)} </div></details>}
+    <header className="recap-player-header">{!launcherOnly && <div><p>mon récap {edition}</p></div>}<button ref={launch} className="recap-launch" type="button" onClick={() => setExpanded(true)}>▶ Mode story</button></header>
+
     {!expanded && !launcherOnly && player}
     <dialog className="recap-dialog" ref={dialog} onClose={() => { setExpanded(false); launch.current?.focus() }} aria-label="Ciné’Wrap en mode story">
-      {expanded && <div className="recap-dialog-inner"><header><span>mon année en films · {edition}</span><button type="button" onClick={close} aria-label="Fermer le mode story">✕</button></header>{player}</div>}
+      {expanded && <div className="recap-dialog-inner"><header><span>mon année en films {edition}</span><button type="button" onClick={close} aria-label="Fermer le mode story">✕</button></header><details className="recap-photo-picker"><summary>Choisir ma photo d’ouverture</summary><div role="group" aria-label="Photos d’ouverture"><button type="button" className="lb-no-photo" aria-pressed={photoIndex === -1} onClick={() => choosePhoto(-1)}>Sans photo</button>{PERSONAL_PHOTOS.map((photo, index) => <button key={photo.src} type="button" aria-pressed={photoIndex === index} aria-label={photo.label} onClick={() => choosePhoto(index)}><PersonalPortrait index={index} /></button>)} </div></details>{player}</div>}
     </dialog>
   </section>
 }

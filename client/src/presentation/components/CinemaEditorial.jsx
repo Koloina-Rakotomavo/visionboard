@@ -80,7 +80,7 @@ export function CinemaEditorial({ stats, allStats = stats, edition, onCollection
     <header className="ed-cover">
       <div className="ed-cover-meta"><a href="https://letterboxd.com/babakoul/" target="_blank" rel="noreferrer" className="ed-profile"><img src="https://a.ltrbxd.com/resized/avatar/upload/5/6/5/5/7/2/1/shard/avtr-0-48-0-48-crop.jpg?v=80f10047c5" alt="" width="32" height="32"/><span>@babakoul</span></a><span>édition {edition}</span></div>
       <div className="ed-cover-title"><h1>mon année<br/>au cinéma</h1><span className="ed-edition">{edition}</span></div>
-      <div className="ed-cover-bottom"><p>{films.length} séances en salle en {edition}</p><CinemaRecap stats={stats} edition={edition} onCollection={onCollection} launcherOnly/></div>
+      <div className="ed-cover-bottom"><p>{films.length} séances en salle en {edition}</p><CinemaRecap stats={stats} allStats={allStats} edition={edition} onCollection={onCollection} launcherOnly/></div>
     </header>
     <Reel films={films.slice().reverse()} label="Mes séances, de la plus récente à la plus ancienne" eager details={false}/>
     <nav className="ed-index-nav" aria-label="Sommaire du journal"><a href="#ed-chiffres">en chiffres</a><a href="#ed-films">tous mes films</a><a href="#ed-mois">mon busiest month</a><a href="#ed-favoris">5 étoiles</a><a href="#ed-romance">romance</a><a href="#ed-casting">casting</a></nav>
