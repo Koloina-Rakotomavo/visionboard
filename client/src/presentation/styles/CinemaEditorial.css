@@ -195,3 +195,18 @@
 .cinema-app .recap-dialog .recap-player-body{max-width:720px;margin:auto}
 @media(min-width:761px){.story-export-image{width:min(360px,calc((100dvh - 260px)*9/16));min-width:220px}}
 @media(max-width:760px){.story-export-image{width:min(100%,340px)}.story-export-actions{gap:8px}.story-export-actions a,.story-export-actions button{font-size:.76rem;padding:10px 12px}}
+
+/* Instagram studio: the composition is the image itself. Controls stay outside. */
+.cinema-app .recap-dialog .recap-chapters[hidden],.cinema-app .recap-dialog .recap-controls[hidden],.cinema-app .recap-dialog .recap-photo-picker[hidden]{display:none}
+.story-mode-switch{display:flex;justify-content:center;gap:25px;margin:6px auto 16px}
+.story-mode-switch button{background:none;color:#b1b2b4;border:0;border-bottom:1px solid transparent;padding:8px 0;font-size:.86rem}
+.story-mode-switch button[aria-pressed=true]{color:#f4f3ef;border-color:#f4f3ef}
+.story-film-select{width:min(100%,360px);font-size:.76rem;color:#b1b2b4;display:grid;gap:6px}
+.story-film-select select{width:100%;padding:10px;border:0;border-bottom:1px solid #48545b;background:#14181c;color:#f4f3ef;border-radius:0}
+.story-photo-actions{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;font-size:.78rem}
+.story-photo-actions label{position:relative;cursor:pointer;color:#f4f3ef;text-decoration:underline;text-underline-offset:4px;padding:4px}
+.story-photo-actions input{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer}
+.story-photo-actions button{background:none;border:0;color:#b1b2b4;font-size:.78rem}
+.story-export-image{box-shadow:none;border:0}
+.cinema-app .recap-dialog .recap-dialog-inner>header{letter-spacing:0;font-size:.85rem}
+.story-export-actions a,.story-export-actions button{min-height:44px}
