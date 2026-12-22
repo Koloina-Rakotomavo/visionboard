@@ -19,7 +19,9 @@
     "fabric": "^7.3.1",
     "react": "^19.2.4",
     "react-dom": "^19.2.4",
-    "chart.js": "4.5.1"
+    "chart.js": "4.5.1",
+    "motion": "^12.23.24",
+    "html2canvas": "1.4.1"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.4",

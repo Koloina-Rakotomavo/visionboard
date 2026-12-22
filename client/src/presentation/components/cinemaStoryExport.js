@@ -353,3 +353,6 @@ export async function makeMotionStory(stats,allStats,edition,chapter,photoUrl){
   const [cv,ctx]=canvas();draw(ctx,5000)
   return {blob:await blob(cv),draw,duration:2800}
 }
+
+// Resolve existing local/CORS-safe artwork into a self-contained export image.
+export async function storyImageDataURL(url){const img=await image(url);if(!img)return null;const c=document.createElement('canvas'),s=Math.min(1,1200/Math.max(img.naturalWidth,img.naturalHeight));c.width=Math.max(1,Math.round(img.naturalWidth*s));c.height=Math.max(1,Math.round(img.naturalHeight*s));c.getContext('2d').drawImage(img,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.92)}
