@@ -15,6 +15,7 @@ for(const f of records){
 }
 for(const [id] of [...counts].sort((a,b)=>b[1]-a[1]).slice(0,30))add(cast.people[String(id)]?.profile_url)
 add('https://media.themoviedb.org/t/p/w500/nbccV2pMoyLTCeg5DQip24Eq0Jp.jpg')
+const variants=await json('cinema-poster-variants.json');for(const urls of Object.values(variants))for(const url of urls)add(url)
 const out=new URL('../public/story-media/',import.meta.url);await mkdir(out,{recursive:true})
 const manifest={},queue=[...urls];let cursor=0
 async function worker(){

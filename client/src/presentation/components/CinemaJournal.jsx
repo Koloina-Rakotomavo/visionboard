@@ -4,6 +4,8 @@ import html2canvas from 'html2canvas'
 import { formatHours } from './cinemaAnalytics'
 import { storyImageDataURL } from './cinemaStoryExport'
 import '../styles/CinemaJournal.css'
+import posterVariants from '../../data/cinema-poster-variants.json'
+import { usePhotoTreatment, useShadowArt, RangeControl } from './CinemaStoryControls'
 
 const avatar='https://a.ltrbxd.com/resized/avatar/upload/5/6/5/5/7/2/1/shard/avtr-0-1000-0-1000-crop.jpg?v=80f10047c5'
 const STAT_TITLES={open:'mon année au cinéma',time:'sur grand écran',company:'le cinéma se partage',genres:'mes genres',actor:'les visages qui reviennent',month:'mon busiest month',love:'in the mood for love',action:'place à l’action',best:'mes coups de cœur',all:'mon année en films',end:'that’s a wrap'}
@@ -23,7 +25,7 @@ function useArt(urls){
   useEffect(()=>{
     let active=true
     const list=JSON.parse(key)
-    Promise.all(list.map(async url=>[url,await storyImageDataURL(url).catch(()=>null)])).then(entries=>{if(active)setImages(Object.fromEntries(entries))})
+    list.forEach(url=>{if(images[url])return;storyImageDataURL(url).then(data=>{if(active&&data)setImages(old=>({...old,[url]:data}))}).catch(()=>{})})
     return()=>{active=false}
   },[key])
   return images
@@ -42,7 +44,7 @@ function Reveal({children,delay=0,className=''}) {
   const reduced=useReducedMotion()
   return <motion.div data-cj-reveal className={className} initial={reduced?false:{opacity:0,y:18}} animate={{opacity:1,y:0}} transition={{duration:.48,delay:reduced?0:delay,ease:[.22,.7,.25,1]}}>{children}</motion.div>
 }
-function JournalSlide({slide,film,films,all,stats,allStats,edition,photo,art,placement,layout,caption}){
+function JournalSlide({slide,film,films,all,stats,allStats,edition,photo,art,placement,layout,caption,config={},photoArt,shadowArt}){
   const kind=slide.kind,time=stats.analytics?.cinemaTime
   const best=films.filter(f=>f.letterboxd_rating===5)
   const actor=stats.analytics?.actors?.ranking?.[0]
@@ -53,25 +55,27 @@ function JournalSlide({slide,film,films,all,stats,allStats,edition,photo,art,pla
   const alone=films.filter(f=>f.company==='Seule').length
   const recent=[...films].sort((a,b)=>String(b.watched_date).localeCompare(String(a.watched_date)))
   const mood=films.filter(f=>f.metadata?.genres?.some(g=>Number(g.id)===(kind==='love'?10749:28)))
-  const artPhoto=art[photo]
+  const artPhoto=photoArt??art[photo]
+  const posterStyle={width:(config.posterSize??100)+'%'}
+  const cardStyle={width:Math.round((layout==='duo'?240:274)*(config.posterSize??100)/100)+'px',left:(config.x??0)+'px',top:(config.y??0)+'px'}
   const header=<div className="cj-kicker">{STAT_TITLES[kind]}</div>
   const footer=<footer className="cj-footer"><span>@babakoul</span><span>{edition}</span></footer>
   if(kind==='memory'){
     const poster=art[film?.metadata?.poster_url]
     return <article id="cj-export" className={'cj-slide cj-memory cj-'+layout+' cj-'+placement}>
       {artPhoto&&layout==='photo'&&<img className="cj-photo" src={artPhoto} alt="Mon souvenir"/>}
-      <Reveal className="cj-memory-card">
-        <div className="cj-memory-poster">{poster?<img src={poster} alt={titleOf(film)}/>:<p>{titleOf(film)}</p>}{art[avatar]&&<img className="cj-avatar" src={art[avatar]} alt=""/>}</div>
+      <Reveal className="cj-memory-card"><div className="cj-memory-transform" style={cardStyle}>
+        <div className="cj-memory-poster">{shadowArt&&config.shadow!==false&&<img className="cj-poster-shadow" src={shadowArt} alt=""/>}{poster?<img src={poster} alt={titleOf(film)}/>:<p>{titleOf(film)}</p>}{art[avatar]&&<img className="cj-avatar" src={art[avatar]} alt=""/>}</div>
         <h2>{titleOf(film)}</h2>
         {film?.letterboxd_rating>0&&<div className="cj-stars">{'★'.repeat(Math.floor(film.letterboxd_rating))}{film.letterboxd_rating%1?'½':''}</div>}
         <Brand/>
-      </Reveal>
+      </div></Reveal>
       {artPhoto&&layout==='duo'&&<Reveal delay={.15} className="cj-memory-duo"><img src={artPhoto} alt="Mon souvenir"/></Reveal>}
       {caption&&<p className="cj-memory-caption">{caption}</p>}
       {!artPhoto&&dateLabel(film)&&<p className="cj-memory-date">{dateLabel(film)} {edition}</p>}
     </article>
   }
-  return <article id="cj-export" className={'cj-slide cj-'+kind+(artPhoto?' cj-with-photo':'')}>
+  return <article id="cj-export" className={'cj-slide cj-'+kind+(artPhoto?' cj-with-photo':'')} style={{"--cj-reel-scale":(config.posterSize??100)/100}}>
     {artPhoto&&<img className="cj-stat-photo" src={artPhoto} alt="Mon souvenir"/>}
     {kind==='open'?<>
       <Reveal className="cj-open-title"><p>{edition}</p><h1>mon année<br/>au cinéma</h1></Reveal>
@@ -108,7 +112,10 @@ function JournalSlide({slide,film,films,all,stats,allStats,edition,photo,art,pla
   </article>
 }
 export function CinemaJournal({stats,allStats=stats,edition}){
-  const films=useMemo(()=>stats.films.filter(f=>f.viewing_mode==='Cinéma'),[stats.films]),all=allStats.films
+  const [posterChoices,setPosterChoices]=useState({}),[posterTarget,setPosterTarget]=useState('')
+  const withPoster=f=>posterChoices[f.id]?{...f,metadata:{...f.metadata,poster_url:posterChoices[f.id]}}:f
+  const all=useMemo(()=>allStats.films.map(withPoster),[allStats.films,posterChoices])
+  const films=useMemo(()=>all.filter(f=>f.viewing_mode==='Cinéma'),[all])
   const [sequence,setSequence]=useState(()=>initialSequence(films))
   const [index,setIndex]=useState(0),[custom,setCustom]=useState({}),[add,setAdd]=useState(''),[busy,setBusy]=useState(false),[error,setError]=useState(''),[scale,setScale]=useState(.6)
   const holder=useRef(null),photoURLs=useRef(new Set()),touch=useRef(null)
@@ -116,8 +123,15 @@ export function CinemaJournal({stats,allStats=stats,edition}){
   const slide=sequence[Math.min(index,sequence.length-1)]??makeStat('open'),film=all.find(f=>f.id===slide.filmId)
   const config=custom[slide.id]??{},photo=config.photo,placement=config.placement??'center',layout=config.layout??'photo'
   const actor=stats.analytics?.actors?.ranking?.[0]
-  const urls=useMemo(()=>[...all.map(f=>f.metadata?.poster_url),actor?.profile_url,avatar,photo],[all,actor?.profile_url,photo])
+  const target=slide.kind==='memory'?film:(all.find(f=>f.id===posterTarget)??all[0])
+  const original=allStats.films.find(f=>f.id===target?.id)
+  const choices=[...new Set([original?.metadata?.poster_url,...(posterVariants[original?.metadata?.tmdb_id]??[]),posterChoices[target?.id]].filter(Boolean))]
+  const urls=useMemo(()=>[...all.map(f=>f.metadata?.poster_url),actor?.profile_url,avatar,photo,...(panel==='edit'?choices:[])],[all,actor?.profile_url,photo,panel,choices.join('|')])
   const art=useArt(urls)
+  const photoArt=usePhotoTreatment(art[photo],config.blur??0,config.photoZoom??100,config.photoX??50,config.photoY??50,layout==='duo'&&slide.kind==='memory')
+  const shadowArt=useShadowArt(config.shadowStrength??45)
+  const setPoster=url=>{if(target)setPosterChoices(old=>({...old,[target.id]:url}))}
+  const uploadPoster=e=>{const f=e.target.files?.[0];if(f&&f.type.startsWith('image/')){const u=URL.createObjectURL(f);photoURLs.current.add(u);setPoster(u)}e.target.value=''}
   useEffect(()=>{const el=holder.current;if(!el)return;const resize=()=>{if(el.clientWidth>0)setScale(Math.min(1,el.clientWidth/540))};const ro=new ResizeObserver(resize);ro.observe(el);resize();return()=>ro.disconnect()},[])
   useEffect(()=>()=>{for(const u of photoURLs.current)URL.revokeObjectURL(u)},[])
   const update=patch=>setCustom(old=>({...old,[slide.id]:{...old[slide.id],...patch}}))
@@ -126,6 +140,8 @@ export function CinemaJournal({stats,allStats=stats,edition}){
   const addSlide=()=>{if(!add)return;const f=all.find(x=>x.id===add),next=f?{id:'memory-'+f.id+'-'+Date.now(),kind:'memory',filmId:f.id}:{id:'stat-'+add+'-'+Date.now(),kind:add};setSequence(old=>[...old.slice(0,index+1),next,...old.slice(index+1)]);setIndex(index+1);setAdd('')}
   const upload=e=>{const f=e.target.files?.[0];if(f&&f.type.startsWith('image/')){const u=URL.createObjectURL(f);photoURLs.current.add(u);update({photo:u})}e.target.value=''}
   const exportPNG=async(share=false)=>{
+    if(photo&&!photoArt){setError('La photo est encore en cours de préparation.');return}
+    if(slide.kind==='memory'&&film?.metadata?.poster_url&&!art[film.metadata.poster_url]){setError('L’affiche est encore en cours de chargement.');return}
     setBusy(true);setError('')
     try{
       const node=document.getElementById('cj-export');if(!node)throw Error('Story indisponible')
@@ -148,13 +164,20 @@ export function CinemaJournal({stats,allStats=stats,edition}){
     <div className="cj-progress" aria-label="Progression du journal">{sequence.map((s,i)=><button key={s.id} type="button" className={i===index?'active':i<index?'seen':''} onClick={()=>setIndex(i)} aria-label={(i+1)+'. '+label(s)} aria-current={i===index?'step':undefined}/>)}</div>
     <div className="cj-navigator"><span className="cj-position">{String(index+1).padStart(2,'0')}<em> / {String(sequence.length).padStart(2,'0')}</em></span><span className="cj-chapter-label">{label(slide)}</span><button type="button" onClick={()=>setImmersive(v=>!v)} aria-label={immersive?'Quitter l’aperçu immersif':'Aperçu immersif'} aria-pressed={immersive}><Icon name="expand"/></button></div>
     <div ref={holder} className="cj-holder" style={{height:960*scale}} tabIndex={0} aria-label="Aperçu de la story" onKeyDown={e=>{if(e.key==='ArrowRight'){e.preventDefault();go(1)}if(e.key==='ArrowLeft'){e.preventDefault();go(-1)}}} onTouchStart={e=>{touch.current={x:e.touches[0].clientX,y:e.touches[0].clientY}}} onTouchEnd={e=>{if(!touch.current)return;const dx=e.changedTouches[0].clientX-touch.current.x,dy=e.changedTouches[0].clientY-touch.current.y;touch.current=null;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.5)go(dx<0?1:-1)}}>
-      <div className="cj-scaled" style={{transform:'scale('+scale+')'}}><JournalSlide key={slide.id+'-'+replay} slide={slide} film={film} films={films} all={all} stats={stats} allStats={allStats} edition={edition} photo={photo} art={art} placement={placement} layout={layout} caption={config.caption}/></div>
+      <div className="cj-scaled" style={{transform:'scale('+scale+')'}}><JournalSlide key={slide.id+'-'+replay} slide={slide} film={film} films={films} all={all} stats={stats} allStats={allStats} edition={edition} photo={photo} art={art} placement={placement} layout={layout} caption={config.caption} config={config} photoArt={photoArt} shadowArt={shadowArt}/></div>
       <button className="cj-hit cj-hit-prev" type="button" onClick={()=>go(-1)} disabled={index===0} aria-label="Story précédente"/><button className="cj-hit cj-hit-next" type="button" onClick={()=>go(1)} disabled={index===sequence.length-1} aria-label="Story suivante"/>
     </div>
     <div className="cj-transport"><button type="button" onClick={()=>go(-1)} disabled={index===0} aria-label="Précédente">‹</button><button type="button" onClick={()=>setReplay(n=>n+1)} aria-label="Rejouer"><Icon name="replay"/></button><button type="button" onClick={()=>go(1)} disabled={index===sequence.length-1} aria-label="Suivante">›</button></div>
     <div className="cj-toolbar"><button type="button" onClick={()=>togglePanel('edit')} aria-pressed={panel==='edit'}><Icon name="edit"/><span>Modifier</span></button><button type="button" onClick={()=>togglePanel('order')} aria-pressed={panel==='order'}><Icon name="list"/><span>Mon récit</span></button><button className="cj-download" type="button" onClick={()=>exportPNG(false)} disabled={busy}><Icon name="download"/><span>{busy?'Export…':'Enregistrer'}</span></button><button type="button" onClick={()=>exportPNG(true)} disabled={busy}><Icon name="share"/><span>Partager</span></button></div>
     <p className="cj-error" role="status">{error}</p>
     {panel==='edit'&&<section className="cj-edit"><header><b>Personnaliser</b><button type="button" onClick={()=>setPanel(null)}>Fermer</button></header><label>Ajouter ma photo<input type="file" accept="image/*" onChange={upload}/></label>{photo&&<button type="button" onClick={()=>update({photo:null})}>Retirer la photo</button>}
+    <div className="cj-control-group"><h3>Affiches</h3>{slide.kind!=='memory'&&<label>Film<select value={target?.id??''} onChange={e=>setPosterTarget(e.target.value)}>{all.map(f=><option key={f.id} value={f.id}>{titleOf(f)}</option>)}</select></label>}
+    <div className="cj-poster-picker">{choices.map((u,i)=><button type="button" key={u} aria-pressed={target?.metadata?.poster_url===u} onClick={()=>setPoster(u)} aria-label={'Choisir l’affiche '+(i+1)}>{art[u]?<img src={art[u]} alt={'Variante '+(i+1)}/>:<span>Affiche {i+1}</span>}</button>)}</div>
+    <div className="cj-upload-row"><label>Importer une affiche<input type="file" accept="image/*" onChange={uploadPoster}/></label><button type="button" onClick={()=>setPoster(null)}>Originale</button>{original?.metadata?.tmdb_id&&<a href={'https://www.themoviedb.org/movie/'+original.metadata.tmdb_id+'/images/posters'} target="_blank" rel="noreferrer">Autres affiches ↗</a>}</div>
+    <RangeControl label="Taille des affiches" value={config.posterSize??100} min={35} max={slide.kind==='memory'?150:100} unit="%" onChange={v=>update({posterSize:v})}/>
+    {slide.kind==='memory'&&<><RangeControl label="Position horizontale" value={config.x??0} min={-200} max={200} unit=" px" onChange={v=>update({x:v})}/><RangeControl label="Position verticale" value={config.y??0} min={-180} max={260} unit=" px" onChange={v=>update({y:v})}/><label className="cj-toggle"><input type="checkbox" checked={config.shadow!==false} onChange={e=>update({shadow:e.target.checked})}/> Ombre de l’affiche</label>{config.shadow!==false&&<RangeControl label="Intensité de l’ombre" value={config.shadowStrength??45} min={0} max={100} unit="%" onChange={v=>update({shadowStrength:v})}/>}</>}
+    <button type="button" onClick={()=>update({posterSize:100,x:0,y:0,shadow:true,shadowStrength:45})}>Réinitialiser la composition</button></div>
+    {photo&&<div className="cj-control-group"><h3>Photo</h3><RangeControl label="Flou" value={config.blur??0} min={0} max={50} unit=" px" onChange={v=>update({blur:v})}/><RangeControl label="Zoom" value={config.photoZoom??100} min={100} max={250} unit="%" onChange={v=>update({photoZoom:v})}/><RangeControl label="Cadrage horizontal" value={config.photoX??50} min={0} max={100} unit="%" onChange={v=>update({photoX:v})}/><RangeControl label="Cadrage vertical" value={config.photoY??50} min={0} max={100} unit="%" onChange={v=>update({photoY:v})}/><button type="button" onClick={()=>update({blur:0,photoZoom:100,photoX:50,photoY:50})}>Réinitialiser la photo</button></div>}
     {slide.kind==='memory'&&<><label>Composition<select value={layout} onChange={e=>update({layout:e.target.value})}><option value="photo">Photo en fond</option><option value="duo">Affiche et souvenir séparés</option></select></label><label>Position de l’affiche<select value={placement} onChange={e=>update({placement:e.target.value})}><option value="left">Gauche</option><option value="center">Centre</option><option value="right">Droite</option></select></label></>}
     <label>Mon souvenir<input value={config.caption??''} maxLength={100} onChange={e=>update({caption:e.target.value})} placeholder="Un mot, un moment…"/></label></section>}
     {panel==='order'&&<section className="cj-edit"><header><b>Le fil de mon année</b><button type="button" onClick={()=>setPanel(null)}>Fermer</button></header><div className="cj-order-actions"><button type="button" onClick={()=>move(-1)} disabled={index===0}>Remonter</button><button type="button" onClick={()=>move(1)} disabled={index===sequence.length-1}>Descendre</button><button type="button" onClick={remove} disabled={sequence.length<=1}>Retirer</button></div><ol className="cj-sequence">{sequence.map((s,i)=><li key={s.id}><button type="button" aria-current={i===index?'step':undefined} onClick={()=>setIndex(i)}><span>{String(i+1).padStart(2,'0')}</span>{label(s)}</button></li>)}</ol><label>Insérer après cette story<select value={add} onChange={e=>setAdd(e.target.value)}><option value="">Choisir…</option><optgroup label="Souvenirs de films">{all.map(f=><option key={f.id} value={f.id}>{titleOf(f)}</option>)}</optgroup><optgroup label="Transitions">{Object.entries(STAT_TITLES).map(([k,v])=><option key={k} value={k}>{v}</option>)}</optgroup></select></label><button type="button" onClick={addSlide} disabled={!add}>Ajouter</button></section>}
