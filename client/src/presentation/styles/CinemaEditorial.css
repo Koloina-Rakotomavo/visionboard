@@ -210,3 +210,11 @@
 .story-export-image{box-shadow:none;border:0}
 .cinema-app .recap-dialog .recap-dialog-inner>header{letter-spacing:0;font-size:.85rem}
 .story-export-actions a,.story-export-actions button{min-height:44px}
+
+/* Motion preview uses the same scene as its downloadable PNG. */
+.motion-compare{display:flex;align-items:center;justify-content:center;gap:22px;width:100%;margin:0 auto 2px}
+.motion-compare button{background:none;color:#b1b2b4;border:0;border-bottom:1px solid transparent;padding:8px 0;font-size:.8rem}
+.motion-compare button[aria-pressed=true]{color:#f4f3ef;border-color:#00e054}
+.story-export-image canvas{width:100%;height:100%;display:block;object-fit:contain}
+.story-export-image{width:min(100%,360px,calc((100dvh - 270px)*9/16));min-width:min(100%,210px)}
+@media(max-width:760px){.story-export-image{width:min(100%,340px,calc((100dvh - 260px)*9/16));min-width:min(100%,200px)}}

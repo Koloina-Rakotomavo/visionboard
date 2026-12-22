@@ -223,3 +223,133 @@ export async function makeSummaryBlob(stats,allStats,edition){
   await strip(ctx,recent,1190,{limit:4})
   signature(ctx,edition);return blob(cv)
 }
+
+// Original motion compositions informed by the public Wrapped 2026 design study.
+// The same scene produces the animated preview and the final, chrome-free PNG.
+const MOTION_COLORS=['#00e054','#40bcf4','#ff8000']
+const clamp01=n=>Math.max(0,Math.min(1,n))
+const ease=n=>1-Math.pow(1-clamp01(n),3)
+function enter(ctx,t,delay,paint,dy=50){
+  const p=ease((t-delay)/650);if(p<=0)return
+  ctx.save();ctx.globalAlpha=p;ctx.translate(0,dy*(1-p));paint(p);ctx.restore()
+}
+function ribbon(ctx,accent,variant){
+  ctx.save();ctx.strokeStyle=accent;ctx.lineWidth=2;ctx.globalAlpha=.30
+  if(variant%3===0){
+    for(let i=0;i<15;i++){ctx.beginPath();ctx.ellipse(1080,-95,120+i*36,170+i*43,-.44,0,Math.PI*2);ctx.stroke()}
+  }else if(variant%3===1){
+    for(let i=0;i<14;i++){ctx.beginPath();ctx.moveTo(-100,150+i*20);ctx.bezierCurveTo(340,-100+i*25,620,470+i*17,1200,110+i*23);ctx.stroke()}
+  }else{
+    for(let i=0;i<12;i++){ctx.beginPath();ctx.moveTo(820+i*19,0);ctx.lineTo(1080,370+i*24);ctx.stroke()}
+  }
+  ctx.restore()
+}
+function lineRule(ctx,y){ctx.fillStyle='#41474c';ctx.fillRect(76,y,928,2)}
+function motionLabel(ctx,label){txt(ctx,label,76,238,44,WHITE,928,500)}
+function motionFooter(ctx,edition){lineRule(ctx,1634);small(ctx,'@babakoul',76,1696);small(ctx,edition,1004,1696,380,'right')}
+function posterRow(ctx,items,y,t,delay=900,limit=4,maxHeight=440){
+  const visible=items.filter(v=>v.img).slice(0,limit);if(!visible.length)return
+  const gap=12,w=Math.min((928-gap*(visible.length-1))/visible.length,maxHeight/1.5),h=w*1.5
+  const x=76
+  visible.forEach(({img},i)=>enter(ctx,t,delay+i*115,p=>{
+    const xx=x+i*(w+gap);ctx.save();ctx.translate(xx+w/2,y+h/2);ctx.scale(.86+.14*p,.86+.14*p);cover(ctx,img,-w/2,-h/2,w,h);ctx.restore()
+  },42))
+}
+function rank(ctx,items,y,t,accent,step=142){
+  items.slice(0,5).forEach((item,i)=>enter(ctx,t,330+i*115,()=>{
+    lineRule(ctx,y+i*step)
+    txt(ctx,String(i+1).padStart(2,'0'),76,y+i*step+91,37,MUTED,66,400)
+    txt(ctx,item.name,172,y+i*step+92,76,WHITE,680,600)
+    txt(ctx,item.count,1004,y+i*step+91,62,WHITE,112,600,'right')
+    if(i===0){ctx.fillStyle=accent;ctx.fillRect(76,y+i*step+step-5,928,5)}
+  }))
+}
+function count(ctx,t,value,label,y=720){
+  const n=Math.round(value*ease((t-180)/1850))
+  txt(ctx,n,540,y,420,WHITE,928,700,'center')
+  enter(ctx,t,900,()=>txt(ctx,label,540,y+105,58,WHITE,928,500,'center'),24)
+}
+function headline(ctx,t,lines,y=440,size=126){
+  lines.forEach((s,i)=>enter(ctx,t,100+i*120,()=>txt(ctx,s,76,y+i*size*.94,size,WHITE,928,700)))
+}
+export async function makeMotionStory(stats,allStats,edition,chapter,photoUrl){
+  await fonts()
+  const films=stats.films.filter(f=>f.viewing_mode==='Cinéma'),all=allStats?.films??films
+  const recent=[...films].sort((a,b)=>String(b.watched_date).localeCompare(String(a.watched_date)))
+  const actor=stats.analytics?.actors?.ranking?.[0],time=stats.analytics?.cinemaTime
+  const genres=stats.genres.slice(0,5),best=films.filter(f=>f.letterboxd_rating===5)
+  const months=Array(12).fill(0);films.forEach(f=>{const m=monthOf(f);if(m>=1&&m<=12)months[m-1]++})
+  const peak=Math.max(0,...months),peaks=months.flatMap((v,i)=>v===peak&&v>0?[i]:[])
+  const chosen=chapter===1?films.filter(f=>f.metadata?.genres?.some(g=>g.id===genres[0]?.id)):
+    chapter===2?films.filter(f=>actor?.filmIds?.includes(f.metadata?.tmdb_id)):
+    chapter===3?films.filter(f=>f.metadata?.directors?.some(d=>stats.directors.slice(0,5).some(a=>a.id===d.id))):
+    chapter===6?recent.filter(f=>peaks.includes(monthOf(f)-1)):
+    chapter===7||chapter===8?recent.filter(f=>f.metadata?.genres?.some(g=>Number(g.id)===(chapter===7?10749:28))):
+    chapter===9?best:chapter===10?all:recent
+  const items=await Promise.all(chosen.filter(f=>f.metadata?.poster_url).slice(0,8).map(async f=>({f,img:await image(f.metadata.poster_url)})))
+  const feature=items.find(v=>v.img)?.f
+  const [portrait,background]=await Promise.all([chapter===2?image(actor?.profile_url):null,[0,7,8,11].includes(chapter)?image(photoUrl||feature?.metadata?.backdrop_url||feature?.metadata?.poster_url):null])
+  const accent=MOTION_COLORS[chapter%3]
+  function draw(ctx,t=5000){
+    ctx.save();ctx.fillStyle=BG;ctx.fillRect(0,0,1080,1920)
+    if(background&&[0,7,8,11].includes(chapter)){
+      ctx.save();ctx.globalAlpha=.44;cover(ctx,background,0,0,1080,1920);ctx.restore()
+      gradient(ctx,0,1920,[[0,'rgba(20,24,28,.32)'],[.47,'rgba(20,24,28,.7)'],[1,BG]])
+    }
+    ribbon(ctx,accent,chapter)
+    motionLabel(ctx,STORY_TITLES[chapter])
+    if(chapter===0){
+      count(ctx,t,films.length,'séances en salle',795)
+      posterRow(ctx,items,1080,t,1150,4,430)
+    }else if(chapter===1){
+      rank(ctx,genres,340,t,accent,146)
+      posterRow(ctx,items,1165,t,1000,4,395)
+    }else if(chapter===2){
+      if(portrait)enter(ctx,t,80,p=>{ctx.save();ctx.globalAlpha*=p;cover(ctx,portrait,76,300,928,720);ctx.restore()},24)
+      const nameY=portrait?1175:600
+      const names=actor?.name?.split(' ')??['Casting non renseigné']
+      const first=names.length>1?names.slice(0,-1).join(' '):names[0],last=names.length>1?names.at(-1):''
+      headline(ctx,t,[first,...(last?[last]:[])],nameY,115)
+      enter(ctx,t,760,()=>small(ctx,actor?actor.count+' visionnages'+(stats.analytics.actors.leaders.length>1?' (ex æquo)':''):'',76,nameY+(last?170:65)))
+      posterRow(ctx,items,portrait?1390:950,t,950,4,portrait?205:550)
+    }else if(chapter===3){
+      rank(ctx,stats.directors,340,t,accent,150);posterRow(ctx,items,1160,t,1000,4,415)
+    }else if(chapter===4){
+      const a=films.filter(f=>['Accompagnée','En date'].includes(f.company)).length,s=films.filter(f=>f.company==='Seule').length,p=films.filter(f=>f.premium==='Premium').length,n=films.filter(f=>f.premium==='Standard').length
+      count(ctx,t,a,'séances accompagnée',750)
+      ;[[s,'seule'],[p,'premium'],[n,'classiques']].forEach(([v,l],i)=>enter(ctx,t,970+i*120,()=>{txt(ctx,v,76+i*310,1070,125,WHITE,290);small(ctx,l,76+i*310,1128,290)}))
+      posterRow(ctx,items,1260,t,1250,4,295)
+    }else if(chapter===5){
+      const minutes=Math.round((time?.minutes??0)*ease((t-120)/1900))
+      enter(ctx,t,80,()=>txt(ctx,time?.known?(time.estimated?'≈ ':'')+formatHours(minutes):'—',76,800,230,WHITE,928,700))
+      enter(ctx,t,850,()=>{txt(ctx,'sur grand écran',76,925,92);if(time?.missing)small(ctx,time.missing+' durée(s) non renseignée(s)',76,995)})
+      posterRow(ctx,items,1170,t,1150,4,390)
+    }else if(chapter===6){
+      headline(ctx,t,[peaks.map(i=>FULL[i]).join(' et ')||'—'],455,134)
+      enter(ctx,t,500,()=>txt(ctx,peak+' séances'+(peaks.length>1?' par mois':''),76,570,75))
+      const base=1045,barW=56,gap=22
+      months.forEach((v,i)=>enter(ctx,t,500+i*65,p=>{const x=76+i*(barW+gap),h=peak?360*v/peak*p:0;ctx.fillStyle=peaks.includes(i)?accent:'#65717a';if(v)ctx.fillRect(x,base-h,barW,h);txt(ctx,MONTHS[i],x+barW/2,1092,24,MUTED,barW+10,400,'center');txt(ctx,v,x+barW/2,base-h-15,28,WHITE,60,500,'center')},0))
+      posterRow(ctx,items,1200,t,1150,4,375)
+    }else if(chapter===7||chapter===8){
+      headline(ctx,t,chapter===7?['in the mood','for love']:['place','à l’action'],445,142)
+      enter(ctx,t,750,()=>txt(ctx,chosen.length+' films vus en salle',76,780,68))
+      posterRow(ctx,items,925,t,950,3,640)
+    }else if(chapter===9){
+      enter(ctx,t,100,()=>txt(ctx,'★★★★★',540,520,142,GREEN,928,500,'center','Arial, sans-serif'))
+      enter(ctx,t,350,()=>txt(ctx,best.length+' films',540,695,150,WHITE,928,700,'center'))
+      posterRow(ctx,items.slice(0,3),805,t,700,3,350)
+      posterRow(ctx,items.slice(3,6),1190,t,1050,3,350)
+    }else if(chapter===10){
+      count(ctx,t,allStats?.filmCount??all.length,'films, tous supports confondus',750)
+      enter(ctx,t,1050,()=>{txt(ctx,films.length,76,1090,118);small(ctx,'au cinéma',76,1140);txt(ctx,all.filter(f=>f.viewing_mode!=='Cinéma'&&f.viewing_mode!=='Non renseigné').length,555,1090,118);small(ctx,'hors cinéma',555,1140)})
+      posterRow(ctx,items,1260,t,1300,4,300)
+    }else{
+      posterRow(ctx,items,360,t,180,4,430)
+      headline(ctx,t,['that’s','a wrap'],1110,184)
+      enter(ctx,t,950,()=>small(ctx,'à bientôt au cinéma',76,1430))
+    }
+    motionFooter(ctx,edition);ctx.restore()
+  }
+  const [cv,ctx]=canvas();draw(ctx,5000)
+  return {blob:await blob(cv),draw,duration:2800}
+}
