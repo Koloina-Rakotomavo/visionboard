@@ -26,3 +26,7 @@ Layouts CSS Grid/Flexbox isolés du site global. Contrôles hors de la zone expo
 ## Contrôle avant mise en production
 
 Vérifier la couverture à 320/375/390 px et sur bureau, aucun débordement horizontal global. Tester les stories avec et sans photo, avec affiche originale et variante, note ou absence de note, texte long, flou à 0 et maximum, ombre désactivée et active, exports réels et navigation tactile. Vérifier la lisibilité et la composition des PNG hors du lecteur. Contrôler que les anciennes vues et statistiques n'ont pas régressé.
+
+## Données Letterboxd dans les stories
+
+Les notes réelles (jamais une note moyenne du public), le nom de la réalisation et le commentaire diary ont des interrupteurs indépendants. Par défaut, note visible si disponible, réalisation et commentaire masqués. Les commentaires publics importés sont conservés sans réécriture; un extrait éditable sert à la story et le texte intégral reste consultable. Ne pas injecter de texte de commentaire dans le HTML brut. Le mode « Un film » utilise le même éditeur CSS que « Mon journal ». Ne jamais confondre un commentaire personnel avec une légende inventée.

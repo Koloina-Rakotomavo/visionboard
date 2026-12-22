@@ -202,3 +202,20 @@
 .cj-memory-poster>img.cj-poster-shadow:first-child{position:absolute;z-index:-1;left:-16.667%;top:-9.03%;width:133.33%;height:122.22%;max-width:none!important;object-fit:fill;border-radius:0!important;pointer-events:none}
 .cj-slide:not(.cj-memory) :is(.cj-reel,.cj-best-grid){width:var(--cj-reel-width,100%)}
 .cj-positioning{touch-action:none!important}.cj-positioning .cj-hit{display:none}.cj-positioning .cj-memory-transform{cursor:grab;touch-action:none}.cj-positioning .cj-memory-transform:active{cursor:grabbing}.cj-positioning .cj-memory-transform img{user-select:none;-webkit-user-drag:none}.cj-drag-hint{font-size:12px;color:#b1b2b4;margin:8px 0}
+
+/* Optional real diary details, not a second dashboard. */
+.cj-memory .cj-film-director{font:400 15px/1.2 Arial,sans-serif;color:#e3e3e0;text-align:center;text-shadow:0 1px 5px #000;max-width:100%}
+.cj-memory .cj-diary-review{font:400 16px/1.32 Arial,sans-serif;white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%;text-align:left;color:#f5f4f0;text-shadow:0 1px 4px #000;margin-top:8px}
+.cj-memory.cj-with-review{padding-top:83px;gap:12px}
+.cj-memory.cj-with-review .cj-memory-transform{gap:7px}
+.cj-memory.cj-with-review .cj-memory-duo{height:170px;width:230px}
+.cj-memory.cj-with-review .cj-memory-poster{min-height:0}
+.cj-memory.cj-with-review .cj-memory-caption{bottom:42px}
+.cj-diary-controls textarea,.cj-single-film select{width:100%;box-sizing:border-box;background:#1a1e21;color:#f5f4f0;border:0;border-bottom:1px solid #4b5357;padding:10px;font:inherit;resize:vertical}
+.cj-diary-controls .cj-toggle{padding:7px 0;align-items:flex-start}
+.cj-diary-controls a{color:#d1d3d4;font-size:12px;text-underline-offset:3px}
+.cj-full-review p{white-space:pre-wrap;color:#d1d3d4;font-size:12px;line-height:1.55}
+.cj-full-review small{color:#a6adb0}
+.cj-single-film{display:grid;gap:6px;color:#b1b2b4;font-size:12px;margin:6px auto 12px;max-width:395px}
+.cj-single-mode .cj-toolbar{grid-template-columns:repeat(3,minmax(0,1fr))}
+.cj-transport button[hidden]{display:none}
