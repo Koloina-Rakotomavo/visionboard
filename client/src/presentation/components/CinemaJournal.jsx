@@ -12,7 +12,7 @@ import { usePhotoTreatment, useShadowArt, RangeControl } from './CinemaStoryCont
 import { storyDetails, reviewExcerpt } from './cinemaDiaryDetails'
 
 const avatar='https://a.ltrbxd.com/resized/avatar/upload/5/6/5/5/7/2/1/shard/avtr-0-1000-0-1000-crop.jpg?v=80f10047c5'
-const STAT_TITLES={profile:'les brouillons de baba',cinemaIntro:'un petit récap',photoPosters:'j’ai passé mon année au cinéma',awards:'the baba awards',award:'un prix',pathe:'rentabilité Pathé',open:'mon année au cinéma',time:'sur grand écran',company:'le cinéma se partage',genres:'mes genres',actor:'les visages qui reviennent',month:'mon busiest month',love:'in the mood for love',action:'place à l’action',best:'mes coups de cœur',all:'mon année en films',end:'that’s a wrap'}
+const STAT_TITLES={profile:'les brouillons de baba',cinemaIntro:'un petit récap',photoPosters:'j’ai passé mon année au cinéma',awards:'the baba awards',award:'un prix',pathe:'rentabilité Pathé',open:'mon année au cinéma',time:'sur grand écran',sessions:'18 séances',company:'le cinéma se partage',genres:'mes genres',actor:'les visages qui reviennent',month:'mon busiest month',love:'in the mood for love',action:'place à l’action',best:'mes coups de cœur',all:'mon année en films',end:'that’s a wrap'}
 const months=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre']
 const dateMonth=f=>Number(String(f.watched_date??'').match(/^\d{4}-(\d{2})-\d{2}$/)?.[1]??String(f.watched_date??'').match(/^\d{2}\/(\d{2})\/\d{4}$/)?.[1]??0)
 function dateLabel(f){const d=String(f?.watched_date??'');const m=d.match(/^(\d{4})-(\d{2})-(\d{2})$/);return m?Number(m[3])+' '+months[Number(m[2])-1]:''}
@@ -21,7 +21,7 @@ const makeStat=kind=>({id:'stat-'+kind,kind})
 function initialSequence(films){
   const film=needle=>films.find(f=>f.title.toLowerCase().includes(needle))
   const memory=needle=>{const f=film(needle);return f?{id:'memory-'+f.id,kind:'memory',filmId:f.id}:null}
-  return [makeStat('profile'),makeStat('cinemaIntro'),makeStat('photoPosters'),makeStat('time'),makeStat('open'),makeStat('awards'),makeStat('award'),memory('the drama'),memory('spider-man'),makeStat('genres'),memory('other mommy'),makeStat('love'),memory('hunger games'),makeStat('best'),makeStat('month'),makeStat('company'),memory('avengers'),makeStat('actor'),makeStat('all'),makeStat('end'),makeStat('pathe')].filter(Boolean)
+  return [makeStat('profile'),makeStat('cinemaIntro'),makeStat('photoPosters'),makeStat('time'),makeStat('sessions'),makeStat('open'),makeStat('awards'),makeStat('award'),memory('the drama'),memory('spider-man'),makeStat('genres'),memory('other mommy'),makeStat('love'),memory('hunger games'),makeStat('best'),makeStat('month'),makeStat('company'),memory('avengers'),makeStat('actor'),makeStat('all'),makeStat('end'),makeStat('pathe')].filter(Boolean)
 }
 function useArt(urls){
   const [images,setImages]=useState({})
@@ -142,7 +142,7 @@ function JournalSlide({slide,film,films,all,stats,allStats,edition,photo,art,pla
       <Reveal delay={.15} className="cj-open-number"><div style={{display:'grid',gap:12,width:'100%'}}><strong style={{fontSize:155}}>{films.length}</strong><span style={{fontSize:24}}>séances en salle</span><div style={{display:'grid',gridTemplateColumns:'1fr 1.3fr',gap:16,marginTop:30}}><div><strong style={{fontSize:62,display:'block'}}>{allStats?.filmCount??all.length}</strong><p style={{fontSize:18,marginTop:10}}>films vus</p></div><div><strong style={{fontSize:48,display:'block',whiteSpace:'nowrap'}}>{time?.known?(time.estimated?'≈ ':'')+formatHours(time.minutes):'—'}</strong><p style={{fontSize:18,marginTop:10}}>passées en salle</p></div></div></div></Reveal>
       <Reveal delay={.28} className="cj-open-art">{!artPhoto&&<Reel films={recent} art={art} limit={4}/>}</Reveal>
     </>:kind==='time'?<>
-      <div style={{position:'absolute',inset:'92px 38px 80px',display:'flex',flexDirection:'column',justifyContent:'space-between',gap:26}}>
+      <div style={{position:'absolute',inset:'200px 38px 110px',display:'flex',flexDirection:'column',justifyContent:'space-between',gap:45}}>
         <div style={{display:'flex',flexDirection:'column',gap:12}}>
           <p style={{fontSize:26,lineHeight:1,fontWeight:500,letterSpacing:'-.025em'}}>concrètement, c’est</p>
           <div style={{display:'flex',alignItems:'baseline',gap:8,whiteSpace:'nowrap'}}>
@@ -152,19 +152,22 @@ function JournalSlide({slide,film,films,all,stats,allStats,edition,photo,art,pla
           <p style={{fontSize:46,fontWeight:650,lineHeight:.95,letterSpacing:'-.045em'}}>au cinéma only…</p>
           {time?.known&&<p style={{fontSize:23,lineHeight:1.18,fontWeight:500,color:'#bfc2c2',marginTop:8,letterSpacing:'-.015em'}}>soit <b style={{color:'#f5f4f0',fontWeight:650}}>{new Intl.NumberFormat('fr-FR',{maximumFractionDigits:1}).format(time.minutes/1440)} {time.minutes/1440>=2?'jours':'jour'}</b> non-stop<br/>ou <b style={{color:'#f5f4f0',fontWeight:650}}>{new Intl.NumberFormat('fr-FR',{maximumFractionDigits:1}).format(time.minutes/2100)} {time.minutes/2100>=2?'semaines':'semaine'} de taf</b>.</p>}
         </div>
-        <div style={{display:'flex',flexDirection:'column',gap:22}}>
+        {!artPhoto&&<div style={{width:'100%',flexShrink:0}}><Reel films={['Good Vibes Only','Michael','Other Mommy','Infirmary'].map(title=>films.find(f=>f.title.toLowerCase()===title.toLowerCase())).filter(Boolean)} art={art} limit={4}/></div>}
+      </div>
+    </>:kind==='sessions'?<>
+      <div style={{position:'absolute',inset:'150px 38px 150px',display:'flex',flexDirection:'column',justifyContent:'center',gap:50}}>
+        <div style={{display:'flex',flexDirection:'column',gap:55}}>
           <div style={{display:'flex',flexDirection:'column',gap:10}}>
             <p style={{fontSize:24,fontWeight:500,lineHeight:1}}>tout ça, en</p>
             <div style={{display:'flex',alignItems:'baseline',gap:16,whiteSpace:'nowrap'}}>
-              <strong style={{fontSize:151,fontWeight:750,lineHeight:.79,letterSpacing:'-.075em'}}>{String(films.length).padStart(2,'0')}</strong>
-              <p style={{fontSize:51,fontWeight:700,lineHeight:.95,letterSpacing:'-.045em'}}>séances !</p>
+              <strong style={{fontSize:180,fontWeight:750,lineHeight:.79,letterSpacing:'-.075em'}}>{String(films.length).padStart(2,'0')}</strong>
+              <p style={{fontSize:52,fontWeight:700,lineHeight:.95,letterSpacing:'-.045em'}}>séances !</p>
             </div>
           </div>
           <div style={{display:'grid',gridTemplateColumns:'repeat(3,minmax(0,1fr))',columnGap:12}}>
             {[[films.filter(f=>['accompagnée','accompagnee','en date','ensemble'].includes(String(f.company).trim().toLowerCase())).length,'accompagnées'],[films.filter(f=>['seule','seul','solo'].includes(String(f.company).trim().toLowerCase())).length,'en solo'],[films.filter(f=>f.premium===true||['oui','true','premium','yes'].includes(String(f.premium).trim().toLowerCase())).length,'en salle premium']].map(([value,label])=><div key={label} style={{display:'flex',flexDirection:'column',gap:7}}><strong style={{fontSize:60,lineHeight:.86,fontWeight:700,letterSpacing:'-.045em',fontVariantNumeric:'tabular-nums'}}>{String(value).padStart(2,'0')}</strong><span style={{fontSize:18,lineHeight:1.05,color:'#bfc2c2',fontWeight:500}}>{label}</span></div>)}
           </div>
         </div>
-        {!artPhoto&&<div style={{width:'100%',flexShrink:0}}><Reel films={['Good Vibes Only','Michael','Other Mommy','Infirmary'].map(title=>films.find(f=>f.title.toLowerCase()===title.toLowerCase())).filter(Boolean)} art={art} limit={4}/></div>}
       </div>
     </>:kind==='company'?<>
       <Reveal className="cj-company-copy"><h2>le cinéma<br/>se partage</h2><strong>{accompanied}</strong><p>séances accompagnée</p></Reveal>
@@ -191,7 +194,7 @@ function JournalSlide({slide,film,films,all,stats,allStats,edition,photo,art,pla
       <Reveal delay={.18} className="cj-all-split"><div><strong>{films.length}</strong><p>au cinéma</p></div><div><strong>{all.filter(f=>f.viewing_mode!=='Cinéma'&&f.viewing_mode!=='Non renseigné').length}</strong><p>hors cinéma</p></div></Reveal>
       <Reveal delay={.25} className="cj-all-art"><Reel films={all.filter(f=>f.viewing_mode!=='Cinéma')} art={art} limit={3}/></Reveal>
     </>:<Reveal className="cj-end-copy"><h2>that’s<br/>a wrap</h2><p>à bientôt au cinéma</p></Reveal>}
-    {caption&&<p className="cj-custom-caption">{caption}</p>}{kind!=='time'&&footer}
+    {caption&&<p className="cj-custom-caption">{caption}</p>}{!['time','sessions'].includes(kind)&&footer}
   </article>
 }
 export function CinemaJournal({stats,allStats=stats,edition,singleFilm=false}){
