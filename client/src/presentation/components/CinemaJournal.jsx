@@ -159,7 +159,7 @@ function JournalSlide({slide,film,films,all,stats,allStats,edition,photo,art,pla
             <strong style={{fontSize:time?.minutes>=6000?82:104,fontWeight:750,lineHeight:.86,letterSpacing:'-.065em'}}>{time?.known?formatHours(time.minutes):'—'}</strong>
           </div>
           <p style={{fontSize:46,fontWeight:650,lineHeight:.95,letterSpacing:'-.045em'}}>au cinéma only…</p>
-          <p style={{fontSize:27,lineHeight:1.15,fontWeight:500,marginTop:16,letterSpacing:'-.025em'}}>soit un jour de taf 😤</p>
+          <p style={{fontSize:27,lineHeight:1.15,fontWeight:500,marginTop:16,letterSpacing:'-.025em'}}>soit une semaine de travail 😤</p>
         </div>
         {!artPhoto&&<div style={{width:270,alignSelf:'center',display:'grid',gridTemplateColumns:'repeat(3,minmax(0,1fr))',gap:5,flexShrink:0}}>
           {['Good Vibes Only','Michael','Other Mommy','Infirmary','The Drama','The Odyssey','Obsession','The Devil Wears Prada 2','Spider-Man: Brand New Day',...recent.map(f=>f.title)].filter((title,i,list)=>list.findIndex(t=>t.toLowerCase()===title.toLowerCase())===i).map(title=>films.find(f=>f.title.toLowerCase()===title.toLowerCase())).filter(f=>f&&art[f.metadata?.poster_url]).slice(0,9).map(f=><Poster key={f.id} film={f} art={art}/>)}
