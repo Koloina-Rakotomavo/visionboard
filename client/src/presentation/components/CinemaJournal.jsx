@@ -9,7 +9,7 @@ import { usePhotoTreatment, useShadowArt, RangeControl } from './CinemaStoryCont
 import { storyDetails, reviewExcerpt } from './cinemaDiaryDetails'
 
 const avatar='https://a.ltrbxd.com/resized/avatar/upload/5/6/5/5/7/2/1/shard/avtr-0-1000-0-1000-crop.jpg?v=80f10047c5'
-const STAT_TITLES={open:'mon année au cinéma',time:'sur grand écran',company:'le cinéma se partage',genres:'mes genres',actor:'les visages qui reviennent',month:'mon busiest month',love:'in the mood for love',action:'place à l’action',best:'mes coups de cœur',all:'mon année en films',end:'that’s a wrap'}
+const STAT_TITLES={profile:'les brouillons de baba',cinemaIntro:'un petit récap',awards:'the baba awards',award:'un prix',pathe:'rentabilité Pathé',open:'mon année au cinéma',time:'sur grand écran',company:'le cinéma se partage',genres:'mes genres',actor:'les visages qui reviennent',month:'mon busiest month',love:'in the mood for love',action:'place à l’action',best:'mes coups de cœur',all:'mon année en films',end:'that’s a wrap'}
 const months=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre']
 const dateMonth=f=>Number(String(f.watched_date??'').match(/^\d{4}-(\d{2})-\d{2}$/)?.[1]??String(f.watched_date??'').match(/^\d{2}\/(\d{2})\/\d{4}$/)?.[1]??0)
 function dateLabel(f){const d=String(f?.watched_date??'');const m=d.match(/^(\d{4})-(\d{2})-(\d{2})$/);return m?Number(m[3])+' '+months[Number(m[2])-1]:''}
@@ -18,7 +18,7 @@ const makeStat=kind=>({id:'stat-'+kind,kind})
 function initialSequence(films){
   const film=needle=>films.find(f=>f.title.toLowerCase().includes(needle))
   const memory=needle=>{const f=film(needle);return f?{id:'memory-'+f.id,kind:'memory',filmId:f.id}:null}
-  return [makeStat('open'),memory('the drama'),memory('spider-man'),makeStat('time'),makeStat('genres'),memory('other mommy'),makeStat('love'),memory('hunger games'),makeStat('best'),makeStat('month'),makeStat('company'),memory('avengers'),makeStat('actor'),makeStat('all'),makeStat('end')].filter(Boolean)
+  return [makeStat('profile'),makeStat('cinemaIntro'),makeStat('open'),makeStat('awards'),makeStat('award'),memory('the drama'),memory('spider-man'),makeStat('time'),makeStat('genres'),memory('other mommy'),makeStat('love'),memory('hunger games'),makeStat('best'),makeStat('month'),makeStat('company'),memory('avengers'),makeStat('actor'),makeStat('all'),makeStat('end'),makeStat('pathe')].filter(Boolean)
 }
 function useArt(urls){
   const [images,setImages]=useState({})
@@ -62,6 +62,43 @@ function JournalSlide({slide,film,films,all,stats,allStats,edition,photo,art,pla
   const cardStyle={width:Math.round((review?(layout==='duo'?175:220):(layout==='duo'?240:274))*(config.posterSize??100)/100)+'px',left:(config.x??0)+'px',top:(config.y??0)+'px'}
   const header=<div className="cj-kicker">{STAT_TITLES[kind]}</div>
   const footer=<footer className="cj-footer"><span>@babakoul</span><span>{edition}</span></footer>
+  const editorial=['profile','cinemaIntro','awards','award','pathe'].includes(kind)
+  if(editorial){
+    const awardFilm=all.find(f=>f.id===config.awardFilmId)
+    const panel={borderRadius:18,overflow:'hidden',width:'100%'}
+    const note={fontFamily:'Arial, sans-serif',fontSize:18,lineHeight:1.4,whiteSpace:'pre-line',fontWeight:400}
+    const title={fontSize:76,lineHeight:.9,letterSpacing:'-.055em'}
+    const money=String(config.subscription??'').trim(),tickets=String(config.ticketTotal??'').trim()
+    const parse=v=>Number(v.replace(',','.'))
+    const valid=money!==''&&tickets!==''&&Number.isFinite(parse(money))&&Number.isFinite(parse(tickets))&&parse(money)>=0&&parse(tickets)>=0
+    const saved=valid?parse(tickets)-parse(money):null
+    const euro=n=>new Intl.NumberFormat('fr-FR',{style:'currency',currency:'EUR'}).format(n)
+    return <article id={exportId} className={'cj-slide cj-editorial-special cj-'+kind} style={{display:'flex',flexDirection:'column',justifyContent:'center',gap:24,background:'#14181c'}}>
+      {kind==='profile'?<>
+        <p style={{...note,alignSelf:'flex-end',maxWidth:350}}>{config.introText??'comme le dit ma bio, j’avais besoin de vivre un peu pour avoir des histoires à raconter'}</p>
+        {art[photo]?<img src={art[photo]} alt="Mon profil Instagram" style={{...panel,maxHeight:390,objectFit:'contain'}}/>:<div style={{...panel,background:'#fff',color:'#14181c',padding:22,fontFamily:'Arial, sans-serif'}}><p style={{fontWeight:700,fontSize:26}}>babakoul.png</p><p style={{fontSize:19,marginTop:20,fontWeight:700}}>les brouillons de baba</p><p style={{fontSize:16,marginTop:18}}>chaque artiste a besoin de vivre pour avoir une histoire à raconter</p></div>}
+        <p style={{...note,maxWidth:350}}>{config.caption??'et comme je veux les raconter joliment, ça prend du temps…'}</p>
+      </>:kind==='cinemaIntro'?<>
+        <p style={{...note,maxWidth:380}}>{config.introText??'parmi les choses que j’ai apprécié faire cette année : regarder des films au cinéma (ou non) !!'}</p>
+        {art[photo]?<img src={art[photo]} alt="Mon journal Letterboxd" style={{...panel,maxHeight:500,objectFit:'contain'}}/>:<div style={{...panel,background:'#1d252c',padding:16,display:'grid',gap:14}}><span style={{fontSize:16,color:'#a6afb6'}}>mon journal Letterboxd</span><Reel films={recent} art={art} limit={4}/></div>}
+        <p style={{...note,textAlign:'right'}}>{config.caption??'donc je voulais vous faire un p’tit récap ;)'}</p>
+      </>:kind==='awards'?<>
+        <div><p style={{color:'#bfc2c2',fontSize:23,marginBottom:15}}>{edition}</p><h1 style={title}>the baba<br/>awards</h1><p style={{fontSize:25,marginTop:12}}>mon année au cinéma</p></div>
+        <div style={{...panel,height:400,background:'#1c2024',display:'flex',alignItems:'center',justifyContent:'center'}}>
+          <svg width="250" height="340" viewBox="0 0 250 340" aria-hidden="true"><defs><linearGradient id={exportId+'-gold'} x1="0" x2="1" y1="0" y2="0"><stop stopColor="#95621c"/><stop offset=".38" stopColor="#ffe5a0"/><stop offset=".72" stopColor="#cf983b"/><stop offset="1" stopColor="#986622"/></linearGradient></defs><g fill={'url(#'+exportId+'-gold)'}><path d="M66 35h118v46c0 52-22 81-49 90v68h38v17H77v-17h38v-68c-27-9-49-38-49-90z"/><path d="M66 51H35v33c0 39 22 59 51 59v-16c-20-4-34-18-34-43V67h14zm118 0h31v33c0 39-22 59-51 59v-16c20-4 34-18 34-43V67h-14z"/><rect x="57" y="256" width="136" height="22" rx="8"/><rect x="43" y="280" width="164" height="28" rx="8"/></g><path fill="#fff0c1" d="m125 72 8 19 21 2-16 14 5 21-18-11-18 11 5-21-16-14 21-2z"/></svg>
+        </div>
+        <p style={{...note,textAlign:'center'}}>{config.caption??'jury : moi  ·  critères : mes émotions'}</p>{footer}
+      </>:kind==='award'?<>
+        <p style={{fontSize:20,color:'#c7b17e'}}>the baba awards · {edition}</p><h1 style={{...title,fontSize:58}}>{config.awardTitle??'mon film préféré'}</h1>
+        {art[photo]?<img src={art[photo]} alt="Mon souvenir" style={{...panel,maxHeight:460,objectFit:'cover'}}/>:awardFilm&&art[awardFilm.metadata?.poster_url]?<img src={art[awardFilm.metadata.poster_url]} alt={titleOf(awardFilm)} style={{...panel,alignSelf:'center',width:248,height:372,objectFit:'cover'}}/>:<div style={{...panel,padding:40,textAlign:'center',background:'#22282c'}}>Choisir mon film dans Modifier</div>}
+        {awardFilm&&<h2 style={{fontSize:38}}>{titleOf(awardFilm)}</h2>}{config.caption&&<p style={note}>{config.caption}</p>}{footer}
+      </>:<>
+        <p style={{fontSize:20,color:'#bfc2c2'}}>la question de départ</p><h1 style={{...title,fontSize:61}}>mon abonnement cinéma était-il rentable ?</h1>
+        {valid?<><div style={{...panel,padding:24,background:'#20272b',display:'grid',gap:15}}><p>abonnement : {euro(parse(money))}</p><p>places sans abonnement : {euro(parse(tickets))}</p></div><strong style={{fontSize:84,color:saved>=0?'#00e054':'#f5f4f0'}}>{euro(Math.abs(saved))}</strong><p>{saved>0?'économisés':saved<0?'de plus dépensés':'à l’équilibre'}</p></>:<p style={note}>renseigner les deux montants dans Modifier pour afficher le résultat.</p>}
+        <p style={note}>{config.caption??'j’allais presque oublier la question de départ mdr'}</p>{footer}
+      </>}
+    </article>
+  }
   if(kind==='memory'){
     const poster=art[film?.metadata?.poster_url]
     return <article id={exportId} className={'cj-slide cj-memory cj-'+layout+' cj-'+placement+(review?' cj-with-review':'')}>
@@ -131,7 +168,7 @@ export function CinemaJournal({stats,allStats=stats,edition,singleFilm=false}){
   const details=storyDetails(film)
   const config=custom[slide.id]??{},photo=config.photo,placement=config.placement??'center',layout=config.layout??'photo'
   const actor=stats.analytics?.actors?.ranking?.[0]
-  const target=slide.kind==='memory'?film:(all.find(f=>f.id===posterTarget)??all[0])
+  const target=slide.kind==='memory'?film:slide.kind==='award'?all.find(f=>f.id===config.awardFilmId):(all.find(f=>f.id===posterTarget)??all[0])
   const original=allStats.films.find(f=>f.id===target?.id)
   const choices=[...new Set([original?.metadata?.poster_url,...(posterVariants[original?.metadata?.tmdb_id]??[]),posterChoices[target?.id]].filter(Boolean))]
   const urls=useMemo(()=>[...all.map(f=>f.metadata?.poster_url),actor?.profile_url,avatar,photo,...(panel==='edit'?choices:[])],[all,actor?.profile_url,photo,panel,choices.join('|')])
@@ -148,7 +185,7 @@ export function CinemaJournal({stats,allStats=stats,edition,singleFilm=false}){
   const addSlide=()=>{if(!add)return;const f=all.find(x=>x.id===add),next=f?{id:'memory-'+f.id+'-'+Date.now(),kind:'memory',filmId:f.id}:{id:'stat-'+add+'-'+Date.now(),kind:add};setSequence(old=>[...old.slice(0,index+1),next,...old.slice(index+1)]);setIndex(index+1);setAdd('')}
   const upload=e=>{const f=e.target.files?.[0];if(f&&f.type.startsWith('image/')){const u=URL.createObjectURL(f);photoURLs.current.add(u);update({photo:u})}e.target.value=''}
   const exportPNG=async(share=false)=>{
-    if(photo&&!photoArt){setError('La photo est encore en cours de préparation.');return}
+    if(photo&&!art[photo]){setError('La photo est encore en cours de préparation.');return}
     if(slide.kind==='memory'&&film?.metadata?.poster_url&&!art[film.metadata.poster_url]){setError('L’affiche est encore en cours de chargement.');return}
     setBusy(true);setError('')
     try{
@@ -178,7 +215,10 @@ export function CinemaJournal({stats,allStats=stats,edition,singleFilm=false}){
     <div className="cj-transport"><button hidden={singleFilm} type="button" onClick={()=>go(-1)} disabled={index===0} aria-label="Précédente">‹</button><button type="button" onClick={()=>setReplay(n=>n+1)} aria-label="Rejouer"><Icon name="replay"/></button><button hidden={singleFilm} type="button" onClick={()=>go(1)} disabled={index===sequence.length-1} aria-label="Suivante">›</button></div>
     <div className="cj-toolbar"><button type="button" onClick={()=>togglePanel('edit')} aria-pressed={panel==='edit'}><Icon name="edit"/><span>Modifier</span></button>{!singleFilm&&<button type="button" onClick={()=>togglePanel('order')} aria-pressed={panel==='order'}><Icon name="list"/><span>Mon récit</span></button>}<button className="cj-download" type="button" onClick={()=>exportPNG(false)} disabled={busy}><Icon name="download"/><span>{busy?'Export…':'Enregistrer'}</span></button><button type="button" onClick={()=>exportPNG(true)} disabled={busy}><Icon name="share"/><span>Partager</span></button></div>
     <p className="cj-error" role="status">{error}</p>
-    {panel==='edit'&&<section className="cj-edit"><header><b>Personnaliser</b><button type="button" onClick={()=>setPanel(null)}>Fermer</button></header><label>Ajouter ma photo<input type="file" accept="image/*" onChange={upload}/></label>{photo&&<button type="button" onClick={()=>update({photo:null})}>Retirer la photo</button>}
+    {panel==='edit'&&<section className="cj-edit"><header><b>Personnaliser</b><button type="button" onClick={()=>setPanel(null)}>Fermer</button></header><label>{['profile','cinemaIntro'].includes(slide.kind)?'Importer ma capture d’écran':'Ajouter ma photo'}<input type="file" accept="image/*" onChange={upload}/></label>{photo&&<button type="button" onClick={()=>update({photo:null})}>Retirer la photo</button>}
+    {['profile','cinemaIntro'].includes(slide.kind)&&<label>Texte d’introduction<textarea rows={4} maxLength={240} value={config.introText??(slide.kind==='profile'?'comme le dit ma bio, j’avais besoin de vivre un peu pour avoir des histoires à raconter':'parmi les choses que j’ai apprécié faire cette année : regarder des films au cinéma (ou non) !!')} onChange={e=>update({introText:e.target.value})}/></label>}
+    {slide.kind==='award'&&<><label>Catégorie du prix<input value={config.awardTitle??'mon film préféré'} maxLength={70} onChange={e=>update({awardTitle:e.target.value})}/></label><label>Film récompensé<select value={config.awardFilmId??''} onChange={e=>update({awardFilmId:e.target.value})}><option value="">Choisir un film…</option>{all.map(f=><option key={f.id} value={f.id}>{titleOf(f)}</option>)}</select></label></>}
+    {slide.kind==='pathe'&&<><label>Coût total de mon abonnement (€)<input type="number" min="0" step=".01" value={config.subscription??''} onChange={e=>update({subscription:e.target.value})}/></label><label>Prix des mêmes places sans abonnement (€)<input type="number" min="0" step=".01" value={config.ticketTotal??''} onChange={e=>update({ticketTotal:e.target.value})}/></label></>}
     {slide.kind==='memory'&&<div className="cj-control-group cj-diary-controls"><h3>Mon journal Letterboxd</h3>
       <label className="cj-toggle"><input type="checkbox" checked={config.showRating!==false&&details.rating>0} disabled={!(details.rating>0)} onChange={e=>update({showRating:e.target.checked})}/><span>Ma note{details.rating>0?' ('+details.rating+'/5)':' — non noté'}</span></label>
       <label className="cj-toggle"><input type="checkbox" checked={!!config.showDirector&&details.directors.length>0} disabled={!details.directors.length} onChange={e=>update({showDirector:e.target.checked})}/><span>Réalisation{details.directors.length?' — '+details.directors.join(' et '):' — non renseignée'}</span></label>
@@ -186,15 +226,15 @@ export function CinemaJournal({stats,allStats=stats,edition,singleFilm=false}){
       {config.showReview&&<><label>Texte à afficher<textarea rows={5} maxLength={420} value={config.reviewText??reviewExcerpt(details.review)} onChange={e=>update({reviewText:e.target.value})} placeholder="Écris ton commentaire…"/></label>{details.review&&<><button type="button" onClick={()=>update({reviewText:reviewExcerpt(details.review)})}>Reprendre mon commentaire</button>{details.review.length>260&&<details className="cj-full-review"><summary>Commentaire original complet</summary><p>{details.review}</p><small>Choisis un extrait pour que la story reste lisible.</small></details>}</>}</>}
       {details.url&&<a href={details.url} target="_blank" rel="noreferrer">Voir mon entrée Letterboxd ↗</a>}
     </div>}
-    <div className="cj-control-group"><h3>Affiches</h3>{slide.kind!=='memory'&&<label>Film<select value={target?.id??''} onChange={e=>setPosterTarget(e.target.value)}>{all.map(f=><option key={f.id} value={f.id}>{titleOf(f)}</option>)}</select></label>}
+    {!['profile','cinemaIntro','awards','pathe'].includes(slide.kind)&&<div className="cj-control-group"><h3>Affiches</h3>{slide.kind!=='memory'&&slide.kind!=='award'&&<label>Film<select value={target?.id??''} onChange={e=>setPosterTarget(e.target.value)}>{all.map(f=><option key={f.id} value={f.id}>{titleOf(f)}</option>)}</select></label>}
     <div className="cj-poster-picker">{choices.map((u,i)=><button type="button" key={u} aria-pressed={target?.metadata?.poster_url===u} onClick={()=>setPoster(u)} aria-label={'Choisir l’affiche '+(i+1)}>{art[u]?<img src={art[u]} alt={'Variante '+(i+1)}/>:<span>Affiche {i+1}</span>}</button>)}</div>
     <div className="cj-upload-row"><label>Importer une affiche<input type="file" accept="image/*" onChange={uploadPoster}/></label><button type="button" onClick={()=>setPoster(null)}>Originale</button>{original?.metadata?.tmdb_id&&<a href={'https://www.themoviedb.org/movie/'+original.metadata.tmdb_id+'/images/posters'} target="_blank" rel="noreferrer">Autres affiches ↗</a>}</div>
     <RangeControl label="Taille des affiches" value={config.posterSize??100} min={35} max={slide.kind==='memory'?150:100} unit="%" onChange={v=>update({posterSize:v})}/>
     {slide.kind==='memory'&&<><p className="cj-drag-hint">Glisse l’affiche directement sur l’aperçu ou ajuste sa position ici.</p><RangeControl label="Position horizontale" value={config.x??0} min={-200} max={200} unit=" px" onChange={v=>update({x:v})}/><RangeControl label="Position verticale" value={config.y??0} min={-180} max={260} unit=" px" onChange={v=>update({y:v})}/><label className="cj-toggle"><input type="checkbox" checked={config.shadow!==false} onChange={e=>update({shadow:e.target.checked})}/> Ombre de l’affiche</label>{config.shadow!==false&&<RangeControl label="Intensité de l’ombre" value={config.shadowStrength??45} min={0} max={100} unit="%" onChange={v=>update({shadowStrength:v})}/>}</>}
-    <button type="button" onClick={()=>update({posterSize:100,x:0,y:0,shadow:true,shadowStrength:45})}>Réinitialiser la composition</button></div>
-    {photo&&<div className="cj-control-group"><h3>Photo</h3><RangeControl label="Flou" value={config.blur??0} min={0} max={50} unit=" px" onChange={v=>update({blur:v})}/><RangeControl label="Zoom" value={config.photoZoom??100} min={100} max={250} unit="%" onChange={v=>update({photoZoom:v})}/><RangeControl label="Cadrage horizontal" value={config.photoX??50} min={0} max={100} unit="%" onChange={v=>update({photoX:v})}/><RangeControl label="Cadrage vertical" value={config.photoY??50} min={0} max={100} unit="%" onChange={v=>update({photoY:v})}/><button type="button" onClick={()=>update({blur:0,photoZoom:100,photoX:50,photoY:50})}>Réinitialiser la photo</button></div>}
+    <button type="button" onClick={()=>update({posterSize:100,x:0,y:0,shadow:true,shadowStrength:45})}>Réinitialiser la composition</button></div>}
+    {photo&&!['profile','cinemaIntro','awards','award','pathe'].includes(slide.kind)&&<div className="cj-control-group"><h3>Photo</h3><RangeControl label="Flou" value={config.blur??0} min={0} max={50} unit=" px" onChange={v=>update({blur:v})}/><RangeControl label="Zoom" value={config.photoZoom??100} min={100} max={250} unit="%" onChange={v=>update({photoZoom:v})}/><RangeControl label="Cadrage horizontal" value={config.photoX??50} min={0} max={100} unit="%" onChange={v=>update({photoX:v})}/><RangeControl label="Cadrage vertical" value={config.photoY??50} min={0} max={100} unit="%" onChange={v=>update({photoY:v})}/><button type="button" onClick={()=>update({blur:0,photoZoom:100,photoX:50,photoY:50})}>Réinitialiser la photo</button></div>}
     {slide.kind==='memory'&&<><label>Composition<select value={layout} onChange={e=>update({layout:e.target.value})}><option value="photo">Photo en fond</option><option value="duo">Affiche et souvenir séparés</option></select></label><label>Position de l’affiche<select value={placement} onChange={e=>update({placement:e.target.value})}><option value="left">Gauche</option><option value="center">Centre</option><option value="right">Droite</option></select></label></>}
-    <label>Mon souvenir<input value={config.caption??''} maxLength={100} onChange={e=>update({caption:e.target.value})} placeholder="Un mot, un moment…"/></label></section>}
+    <label>Mon souvenir<input value={config.caption??''} maxLength={160} onChange={e=>update({caption:e.target.value})} placeholder="Un mot, un moment…"/></label></section>}
     {panel==='order'&&<section className="cj-edit"><header><b>Le fil de mon année</b><button type="button" onClick={()=>setPanel(null)}>Fermer</button></header><div className="cj-order-actions"><button type="button" onClick={()=>move(-1)} disabled={index===0}>Remonter</button><button type="button" onClick={()=>move(1)} disabled={index===sequence.length-1}>Descendre</button><button type="button" onClick={remove} disabled={sequence.length<=1}>Retirer</button></div><ol className="cj-sequence">{sequence.map((s,i)=><li key={s.id}><button type="button" aria-current={i===index?'step':undefined} onClick={()=>setIndex(i)}><span>{String(i+1).padStart(2,'0')}</span>{label(s)}</button></li>)}</ol><label>Insérer après cette story<select value={add} onChange={e=>setAdd(e.target.value)}><option value="">Choisir…</option><optgroup label="Souvenirs de films">{all.map(f=><option key={f.id} value={f.id}>{titleOf(f)}</option>)}</optgroup><optgroup label="Transitions">{Object.entries(STAT_TITLES).map(([k,v])=><option key={k} value={k}>{v}</option>)}</optgroup></select></label><button type="button" onClick={addSlide} disabled={!add}>Ajouter</button></section>}
     <p className="cj-privacy">Les photos et les modifications restent dans cette session. Aucun envoi vers GitHub.</p>
   </div>
