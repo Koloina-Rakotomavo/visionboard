@@ -148,7 +148,7 @@ function JournalSlide({slide,film,films,all,stats,allStats,edition,photo,art,pla
       <Reveal delay={.15} className="cj-open-number"><div style={{display:'grid',gap:12,width:'100%'}}><strong style={{fontSize:155}}>{films.length}</strong><span style={{fontSize:24}}>séances en salle</span><div style={{display:'grid',gridTemplateColumns:'1fr 1.3fr',gap:16,marginTop:30}}><div><strong style={{fontSize:62,display:'block'}}>{allStats?.filmCount??all.length}</strong><p style={{fontSize:18,marginTop:10}}>films vus</p></div><div><strong style={{fontSize:48,display:'block',whiteSpace:'nowrap'}}>{time?.known?(time.estimated?'≈ ':'')+formatHours(time.minutes):'—'}</strong><p style={{fontSize:18,marginTop:10}}>passées en salle</p></div></div></div></Reveal>
       <Reveal delay={.28} className="cj-open-art">{!artPhoto&&<Reel films={recent} art={art} limit={4}/>}</Reveal>
     </>:kind==='time'?<>
-      <div style={{position:'absolute',inset:'200px 38px 110px',display:'flex',flexDirection:'column',justifyContent:'space-between',gap:45}}>
+      <div style={{position:'absolute',inset:'120px 38px 76px',display:'flex',flexDirection:'column',justifyContent:'center',gap:37}}>
         <div style={{display:'flex',flexDirection:'column',gap:12}}>
           <p style={{fontSize:26,lineHeight:1,fontWeight:500,letterSpacing:'-.025em'}}>concrètement, c’est</p>
           <div style={{display:'flex',alignItems:'baseline',gap:8,whiteSpace:'nowrap'}}>
@@ -158,7 +158,9 @@ function JournalSlide({slide,film,films,all,stats,allStats,edition,photo,art,pla
           <p style={{fontSize:46,fontWeight:650,lineHeight:.95,letterSpacing:'-.045em'}}>au cinéma only…</p>
           <p style={{fontSize:27,lineHeight:1.15,fontWeight:500,marginTop:16,letterSpacing:'-.025em'}}>soit un jour de taf 😤</p>
         </div>
-        {!artPhoto&&<div style={{width:'84%',alignSelf:'center',flexShrink:0}}><Reel films={['Good Vibes Only','Michael','Other Mommy','Infirmary'].map(title=>films.find(f=>f.title.toLowerCase()===title.toLowerCase())).filter(Boolean)} art={art} limit={4}/></div>}
+        {!artPhoto&&<div style={{width:270,alignSelf:'center',display:'grid',gridTemplateColumns:'repeat(3,minmax(0,1fr))',gap:5,flexShrink:0}}>
+          {['Good Vibes Only','Michael','Other Mommy','Infirmary','The Drama','The Odyssey','Obsession','The Devil Wears Prada 2','Spider-Man: Brand New Day',...recent.map(f=>f.title)].filter((title,i,list)=>list.findIndex(t=>t.toLowerCase()===title.toLowerCase())===i).map(title=>films.find(f=>f.title.toLowerCase()===title.toLowerCase())).filter(f=>f&&art[f.metadata?.poster_url]).slice(0,9).map(f=><Poster key={f.id} film={f} art={art}/>)}
+        </div>
       </div>
     </>:kind==='sessions'?<>
       <div style={{position:'absolute',inset:'85px 38px 90px',display:'flex',flexDirection:'column',alignItems:'center',justifyContent:'center',gap:0}}>
