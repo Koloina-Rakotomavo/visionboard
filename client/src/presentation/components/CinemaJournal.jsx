@@ -21,7 +21,7 @@ const makeStat=kind=>({id:'stat-'+kind,kind})
 function initialSequence(films){
   const film=needle=>films.find(f=>f.title.toLowerCase().includes(needle))
   const memory=needle=>{const f=film(needle);return f?{id:'memory-'+f.id,kind:'memory',filmId:f.id}:null}
-  return [makeStat('profile'),makeStat('cinemaIntro'),makeStat('photoPosters'),makeStat('open'),makeStat('awards'),makeStat('award'),memory('the drama'),memory('spider-man'),makeStat('time'),makeStat('genres'),memory('other mommy'),makeStat('love'),memory('hunger games'),makeStat('best'),makeStat('month'),makeStat('company'),memory('avengers'),makeStat('actor'),makeStat('all'),makeStat('end'),makeStat('pathe')].filter(Boolean)
+  return [makeStat('profile'),makeStat('cinemaIntro'),makeStat('photoPosters'),makeStat('time'),makeStat('open'),makeStat('awards'),makeStat('award'),memory('the drama'),memory('spider-man'),makeStat('genres'),memory('other mommy'),makeStat('love'),memory('hunger games'),makeStat('best'),makeStat('month'),makeStat('company'),memory('avengers'),makeStat('actor'),makeStat('all'),makeStat('end'),makeStat('pathe')].filter(Boolean)
 }
 function useArt(urls){
   const [images,setImages]=useState({})
@@ -142,7 +142,15 @@ function JournalSlide({slide,film,films,all,stats,allStats,edition,photo,art,pla
       <Reveal delay={.15} className="cj-open-number"><div style={{display:'grid',gap:12,width:'100%'}}><strong style={{fontSize:155}}>{films.length}</strong><span style={{fontSize:24}}>séances en salle</span><div style={{display:'grid',gridTemplateColumns:'1fr 1.3fr',gap:16,marginTop:30}}><div><strong style={{fontSize:62,display:'block'}}>{allStats?.filmCount??all.length}</strong><p style={{fontSize:18,marginTop:10}}>films vus</p></div><div><strong style={{fontSize:48,display:'block',whiteSpace:'nowrap'}}>{time?.known?(time.estimated?'≈ ':'')+formatHours(time.minutes):'—'}</strong><p style={{fontSize:18,marginTop:10}}>passées en salle</p></div></div></div></Reveal>
       <Reveal delay={.28} className="cj-open-art">{!artPhoto&&<Reel films={recent} art={art} limit={4}/>}</Reveal>
     </>:kind==='time'?<>
-      <Reveal className="cj-time-copy"><p>cette année, j’ai passé</p><strong>{time?.known?(time.estimated?'≈ ':'')+formatHours(time.minutes):'—'}</strong><h2>devant le<br/>grand écran.</h2></Reveal>
+      <div style={{display:'flex',flexDirection:'column',justifyContent:'center',gap:34,minHeight:0}}>
+        <p style={{fontFamily:'inherit',fontSize:24,lineHeight:1.25,fontWeight:500,letterSpacing:'-.015em'}}>concrètement, c’est{time?.known&&!time.estimated?' exactement':''}</p>
+        <div style={{display:'flex',flexDirection:'column',gap:16}}>
+          <strong style={{fontSize:Math.floor((time?.minutes??0)/60)>=100?155:190,fontWeight:700,lineHeight:.85,letterSpacing:'-.07em',whiteSpace:'nowrap'}}>{time?.known?Math.floor(time.minutes/60)+' h':'—'}</strong>
+          {time?.known&&time.minutes%60!==0&&<p style={{fontSize:47,fontWeight:650,letterSpacing:'-.045em'}}>et {time.minutes%60} min</p>}
+        </div>
+        <p style={{fontSize:39,fontWeight:650,lineHeight:1,letterSpacing:'-.035em'}}>au cinéma only…</p>
+        {time?.known&&time.estimated&&<p style={{fontSize:18,color:'#bfc2c2'}}>durée estimée</p>}
+      </div>
     </>:kind==='company'?<>
       <Reveal className="cj-company-copy"><h2>le cinéma<br/>se partage</h2><strong>{accompanied}</strong><p>séances accompagnée</p></Reveal>
       <Reveal delay={.2} className="cj-company-solo"><strong>{alone}</strong><p>séances en solo</p></Reveal>
@@ -168,7 +176,7 @@ function JournalSlide({slide,film,films,all,stats,allStats,edition,photo,art,pla
       <Reveal delay={.18} className="cj-all-split"><div><strong>{films.length}</strong><p>au cinéma</p></div><div><strong>{all.filter(f=>f.viewing_mode!=='Cinéma'&&f.viewing_mode!=='Non renseigné').length}</strong><p>hors cinéma</p></div></Reveal>
       <Reveal delay={.25} className="cj-all-art"><Reel films={all.filter(f=>f.viewing_mode!=='Cinéma')} art={art} limit={3}/></Reveal>
     </>:<Reveal className="cj-end-copy"><h2>that’s<br/>a wrap</h2><p>à bientôt au cinéma</p></Reveal>}
-    {caption&&<p className="cj-custom-caption">{caption}</p>}{footer}
+    {caption&&<p className="cj-custom-caption">{caption}</p>}{kind!=='time'&&footer}
   </article>
 }
 export function CinemaJournal({stats,allStats=stats,edition,singleFilm=false}){
