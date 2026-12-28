@@ -142,15 +142,15 @@ function JournalSlide({slide,film,films,all,stats,allStats,edition,photo,art,pla
       <Reveal delay={.15} className="cj-open-number"><div style={{display:'grid',gap:12,width:'100%'}}><strong style={{fontSize:155}}>{films.length}</strong><span style={{fontSize:24}}>séances en salle</span><div style={{display:'grid',gridTemplateColumns:'1fr 1.3fr',gap:16,marginTop:30}}><div><strong style={{fontSize:62,display:'block'}}>{allStats?.filmCount??all.length}</strong><p style={{fontSize:18,marginTop:10}}>films vus</p></div><div><strong style={{fontSize:48,display:'block',whiteSpace:'nowrap'}}>{time?.known?(time.estimated?'≈ ':'')+formatHours(time.minutes):'—'}</strong><p style={{fontSize:18,marginTop:10}}>passées en salle</p></div></div></div></Reveal>
       <Reveal delay={.28} className="cj-open-art">{!artPhoto&&<Reel films={recent} art={art} limit={4}/>}</Reveal>
     </>:kind==='time'?<>
-      <div style={{display:'flex',flexDirection:'column',justifyContent:'center',gap:34,minHeight:0}}>
-        <p style={{fontFamily:'inherit',fontSize:24,lineHeight:1.25,fontWeight:500,letterSpacing:'-.015em'}}>concrètement, c’est</p>
-        <div style={{display:'flex',flexDirection:'column',gap:16}}>
-          <strong style={{fontSize:Math.floor((time?.minutes??0)/60)>=100?120:150,fontWeight:700,lineHeight:.85,letterSpacing:'-.07em',whiteSpace:'nowrap'}}>{time?.known?(time.estimated?'≈ ':'')+Math.floor(time.minutes/60)+' h':'—'}</strong>
-          {time?.known&&time.minutes%60!==0&&<p style={{fontSize:47,fontWeight:650,letterSpacing:'-.045em'}}>et {time.minutes%60} min</p>}
-        </div>
-        <p style={{fontSize:39,fontWeight:650,lineHeight:1,letterSpacing:'-.035em'}}>au cinéma only…</p>
-        
+      <svg aria-hidden="true" viewBox="0 0 145 315" width="145" height="315" style={{position:'absolute',top:0,right:0,pointerEvents:'none',opacity:.42}}>
+        {Array.from({length:12},(_,i)=><path key={i} d={`M ${12+i*9} -8 Q ${70+i*5} ${75+i*8} ${150-i*1.1} ${180+i*12}`} fill="none" stroke="#a7631c" strokeWidth="1"/>)}
+      </svg>
+      <p style={{position:'absolute',left:38,top:102,fontSize:25,lineHeight:1.2,fontWeight:500,letterSpacing:'-.015em'}}>concrètement, c’est</p>
+      <div style={{position:'absolute',left:38,right:38,top:320,display:'flex',flexDirection:'column',gap:22}}>
+        <strong style={{fontSize:time?.minutes>=6000?86:104,fontWeight:700,lineHeight:.92,letterSpacing:'-.055em',whiteSpace:'nowrap',display:'block'}}>{time?.known?(time.estimated?'≈ ':'')+formatHours(time.minutes):'—'}</strong>
+        <p style={{fontSize:44,fontWeight:650,lineHeight:1,letterSpacing:'-.035em'}}>au cinéma only…</p>
       </div>
+      {!artPhoto&&<div style={{position:'absolute',left:38,right:38,top:585}}><Reel films={recent} art={art} limit={4}/></div>}
     </>:kind==='company'?<>
       <Reveal className="cj-company-copy"><h2>le cinéma<br/>se partage</h2><strong>{accompanied}</strong><p>séances accompagnée</p></Reveal>
       <Reveal delay={.2} className="cj-company-solo"><strong>{alone}</strong><p>séances en solo</p></Reveal>
