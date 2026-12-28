@@ -46,10 +46,10 @@ function Reel({films,art,limit=4}){
   return <div className="cj-reel" style={{gridTemplateColumns:'repeat('+shown.length+', minmax(0,1fr))',borderRadius:10,overflow:'hidden'}}>{shown.map(f=><Poster key={f.id} film={f} art={art}/>)}</div>
 }
 function Brand(){return <div className="cj-brand"><span className="cj-brand-mark"><i/><i/><i/></span><b>Letterboxd</b></div>}
-function StoryBrand({art}){return <div style={{position:'absolute',top:25,left:38,zIndex:20,pointerEvents:'none',display:'flex',flexDirection:'column',alignItems:'flex-start',gap:6}}>
-  <span className="cj-brand-mark" aria-label="Letterboxd"><i/><i/><i/></span>
-  <div style={{display:'flex',alignItems:'center',gap:6}}><img src={art[avatar]??avatar} alt="" style={{display:'block',width:23,height:23,objectFit:'cover',borderRadius:'50%'}}/><span style={{fontSize:15,lineHeight:1,fontWeight:500,color:'#f5f4f0'}}>@babakoul</span></div>
-</div>}
+function StoryBrand({art}){return <>
+  <span className="cj-brand-mark" aria-label="Letterboxd" style={{position:'absolute',top:34,left:38,zIndex:20,pointerEvents:'none'}}><i/><i/><i/></span>
+  <div style={{position:'absolute',top:29,left:'50%',transform:'translateX(-50%)',zIndex:20,pointerEvents:'none',display:'flex',alignItems:'center',gap:6}}><img src={art[avatar]??avatar} alt="" style={{display:'block',width:23,height:23,objectFit:'cover',borderRadius:'50%'}}/><span style={{fontSize:15,lineHeight:1,fontWeight:500,color:'#f5f4f0'}}>@babakoul</span></div>
+</>}
 function Reveal({children,delay=0,className=''}) {
   const reduced=useReducedMotion()
   return <motion.div data-cj-reveal className={className} initial={reduced?false:{opacity:0,y:18}} animate={{opacity:1,y:0}} transition={{duration:.48,delay:reduced?0:delay,ease:[.22,.7,.25,1]}}>{children}</motion.div>
