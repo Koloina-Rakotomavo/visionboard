@@ -149,9 +149,22 @@ function JournalSlide({slide,film,films,all,stats,allStats,edition,photo,art,pla
       <div style={{position:'absolute',left:38,right:38,top:320,display:'flex',flexDirection:'column',gap:22}}>
         <strong style={{fontSize:time?.minutes>=6000?86:104,fontWeight:700,lineHeight:.92,letterSpacing:'-.055em',whiteSpace:'nowrap',display:'block'}}>{time?.known?(time.estimated?'≈ ':'')+formatHours(time.minutes):'—'}</strong>
         <p style={{fontSize:44,fontWeight:650,lineHeight:1,letterSpacing:'-.035em'}}>au cinéma only…</p>
-        {time?.known&&<p style={{fontSize:24,lineHeight:1.15,fontWeight:500,color:'#bfc2c2',letterSpacing:'-.015em'}}>{Math.abs(time.minutes-2129)<60?<>soit l’équivalent d’un jour et demi<br/>ou d’une semaine de taf</>:<>soit environ {new Intl.NumberFormat('fr-FR',{maximumFractionDigits:1}).format(time.minutes/1440)} jour(s)<br/>ou {new Intl.NumberFormat('fr-FR',{maximumFractionDigits:1}).format(time.minutes/2100)} semaine(s) de taf</>}</p>}
+        {time?.known&&<div style={{display:'grid',gap:12,marginTop:1}}>
+          <p style={{fontSize:19,lineHeight:1,fontWeight:500,color:'#bfc2c2',letterSpacing:'.015em'}}>soit l’équivalent de…</p>
+          <div style={{display:'grid',gridTemplateColumns:'1fr 30px 1fr',alignItems:'center',columnGap:12}}>
+            <div style={{display:'flex',flexDirection:'column',gap:6}}>
+              <strong style={{fontSize:42,lineHeight:.95,fontWeight:650,letterSpacing:'-.045em',color:'#f5f4f0'}}>{new Intl.NumberFormat('fr-FR',{maximumFractionDigits:1}).format(time.minutes/1440)} {time.minutes/1440>=2?'jours':'jour'}</strong>
+              <p style={{fontSize:17,lineHeight:1.1,color:'#bfc2c2',fontWeight:500}}>non-stop</p>
+            </div>
+            <span style={{fontSize:19,color:'#bfc2c2',textAlign:'center'}}>ou</span>
+            <div style={{display:'flex',flexDirection:'column',gap:6}}>
+              <strong style={{fontSize:42,lineHeight:.95,fontWeight:650,letterSpacing:'-.045em',color:'#f5f4f0'}}>{new Intl.NumberFormat('fr-FR',{maximumFractionDigits:1}).format(time.minutes/2100)} {time.minutes/2100>=2?'semaines':'semaine'}</strong>
+              <p style={{fontSize:17,lineHeight:1.1,color:'#bfc2c2',fontWeight:500}}>de taf</p>
+            </div>
+          </div>
+        </div>}
       </div>
-      {!artPhoto&&<div style={{position:'absolute',left:38,right:38,top:585}}><Reel films={recent} art={art} limit={4}/></div>}
+      {!artPhoto&&<div style={{position:'absolute',left:38,right:38,top:650}}><Reel films={recent} art={art} limit={4}/></div>}
     </>:kind==='company'?<>
       <Reveal className="cj-company-copy"><h2>le cinéma<br/>se partage</h2><strong>{accompanied}</strong><p>séances accompagnée</p></Reveal>
       <Reveal delay={.2} className="cj-company-solo"><strong>{alone}</strong><p>séances en solo</p></Reveal>
