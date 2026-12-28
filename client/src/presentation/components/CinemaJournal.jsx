@@ -7,6 +7,7 @@ import '../styles/CinemaJournal.css'
 import { babakoulProfileCapture } from './babakoulProfileCapture'
 import { cinemaMemories } from './cinemaMemories'
 import { cinemaMemoriesExtra } from './cinemaMemoriesExtra'
+import { cinemaSoloMemories } from './cinemaSoloMemories'
 import posterVariants from '../../data/cinema-poster-variants.json'
 import { usePhotoTreatment, useShadowArt, RangeControl } from './CinemaStoryControls'
 import { storyDetails, reviewExcerpt } from './cinemaDiaryDetails'
@@ -159,18 +160,21 @@ function JournalSlide({slide,film,films,all,stats,allStats,edition,photo,art,pla
         {!artPhoto&&<div style={{width:'100%',flexShrink:0}}><Reel films={['Good Vibes Only','Michael','Other Mommy','Infirmary'].map(title=>films.find(f=>f.title.toLowerCase()===title.toLowerCase())).filter(Boolean)} art={art} limit={4}/></div>}
       </div>
     </>:kind==='sessions'?<>
-      <div style={{position:'absolute',inset:'150px 38px 150px',display:'flex',flexDirection:'column',justifyContent:'center',gap:50}}>
-        <div style={{display:'flex',flexDirection:'column',gap:55}}>
+      <div style={{position:'absolute',inset:'155px 38px 100px',display:'flex',flexDirection:'column',justifyContent:'space-between',gap:35}}>
+        <div style={{display:'flex',flexDirection:'column',gap:34}}>
           <div style={{display:'flex',flexDirection:'column',gap:10}}>
             <p style={{fontSize:24,fontWeight:500,lineHeight:1}}>tout ça, en</p>
             <div style={{display:'flex',alignItems:'baseline',gap:16,whiteSpace:'nowrap'}}>
-              <strong style={{fontSize:180,fontWeight:750,lineHeight:.79,letterSpacing:'-.075em'}}>{String(films.length).padStart(2,'0')}</strong>
+              <strong style={{fontSize:165,fontWeight:750,lineHeight:.79,letterSpacing:'-.075em'}}>{String(films.length).padStart(2,'0')}</strong>
               <p style={{fontSize:52,fontWeight:700,lineHeight:.95,letterSpacing:'-.045em'}}>séances !</p>
             </div>
           </div>
           <div style={{display:'grid',gridTemplateColumns:'repeat(3,minmax(0,1fr))',columnGap:12}}>
             {[[films.filter(f=>['accompagnée','accompagnee','en date','ensemble'].includes(String(f.company).trim().toLowerCase())).length,'accompagnées'],[films.filter(f=>['seule','seul','solo'].includes(String(f.company).trim().toLowerCase())).length,'en solo'],[films.filter(f=>f.premium===true||['oui','true','premium','yes'].includes(String(f.premium).trim().toLowerCase())).length,'en salle premium']].map(([value,label])=><div key={label} style={{display:'flex',flexDirection:'column',gap:7}}><strong style={{fontSize:60,lineHeight:.86,fontWeight:700,letterSpacing:'-.045em',fontVariantNumeric:'tabular-nums'}}>{String(value).padStart(2,'0')}</strong><span style={{fontSize:18,lineHeight:1.05,color:'#bfc2c2',fontWeight:500}}>{label}</span></div>)}
           </div>
+        </div>
+        <div style={{display:'grid',gridTemplateColumns:'1.55fr 1fr 1fr',gap:7,width:'100%',height:216,flexShrink:0}}>
+          {[...cinemaSoloMemories,cinemaMemories[3]].map((item,i)=><div key={item.alt} style={{overflow:'hidden',borderRadius:8,background:'#252e34'}}><img src={item.src} alt={item.alt} style={{display:'block',width:'100%',height:'100%',objectFit:'cover',objectPosition:i===0?'center 45%':'center'}}/></div>)}
         </div>
       </div>
     </>:kind==='company'?<>
