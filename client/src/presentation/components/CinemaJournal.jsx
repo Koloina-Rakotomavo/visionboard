@@ -33,12 +33,12 @@ function useArt(urls){
 }
 function Poster({film,art,className=''}){
   const url=art[film?.metadata?.poster_url]
-  return url?<img className={'cj-poster '+className} src={url} alt={titleOf(film)}/>:null
+  return url?<img className={'cj-poster '+className} style={{borderRadius:7}} src={url} alt={titleOf(film)}/>:null
 }
 function Reel({films,art,limit=4}){
   const shown=films.filter(f=>art[f.metadata?.poster_url]).slice(0,limit)
   if(!shown.length)return null
-  return <div className="cj-reel" style={{gridTemplateColumns:'repeat('+shown.length+', minmax(0,1fr))'}}>{shown.map(f=><Poster key={f.id} film={f} art={art}/>)}</div>
+  return <div className="cj-reel" style={{gridTemplateColumns:'repeat('+shown.length+', minmax(0,1fr))',borderRadius:10,overflow:'hidden'}}>{shown.map(f=><Poster key={f.id} film={f} art={art}/>)}</div>
 }
 function Brand(){return <div className="cj-brand"><span className="cj-brand-mark"><i/><i/><i/></span><b>Letterboxd</b></div>}
 function Reveal({children,delay=0,className=''}) {
@@ -120,8 +120,8 @@ function JournalSlide({slide,film,films,all,stats,allStats,edition,photo,art,pla
     {artPhoto&&<img className="cj-stat-photo" src={artPhoto} alt="Mon souvenir"/>}
     {kind==='open'?<>
       <Reveal className="cj-open-title"><p>{edition}</p><h1>mon année<br/>au cinéma</h1></Reveal>
-      <Reveal delay={.15} className="cj-open-number"><strong>{films.length}</strong><span>séances</span></Reveal>
-      <Reveal delay={.28} className="cj-open-art">{!artPhoto&&<Reel films={recent} art={art} limit={3}/>}</Reveal>
+      <Reveal delay={.15} className="cj-open-number"><div style={{display:'grid',gap:12,width:'100%'}}><strong style={{fontSize:155}}>{films.length}</strong><span style={{fontSize:24}}>séances en salle</span><div style={{display:'grid',gridTemplateColumns:'1fr 1.3fr',gap:16,marginTop:30}}><div><strong style={{fontSize:62,display:'block'}}>{allStats?.filmCount??all.length}</strong><p style={{fontSize:18,marginTop:10}}>films vus</p></div><div><strong style={{fontSize:48,display:'block',whiteSpace:'nowrap'}}>{time?.known?(time.estimated?'≈ ':'')+formatHours(time.minutes):'—'}</strong><p style={{fontSize:18,marginTop:10}}>passées en salle</p></div></div></div></Reveal>
+      <Reveal delay={.28} className="cj-open-art">{!artPhoto&&<Reel films={recent} art={art} limit={4}/>}</Reveal>
     </>:kind==='time'?<>
       <Reveal className="cj-time-copy"><p>cette année, j’ai passé</p><strong>{time?.known?(time.estimated?'≈ ':'')+formatHours(time.minutes):'—'}</strong><h2>devant le<br/>grand écran.</h2></Reveal>
     </>:kind==='company'?<>
@@ -185,7 +185,7 @@ export function CinemaJournal({stats,allStats=stats,edition,singleFilm=false}){
   const addSlide=()=>{if(!add)return;const f=all.find(x=>x.id===add),next=f?{id:'memory-'+f.id+'-'+Date.now(),kind:'memory',filmId:f.id}:{id:'stat-'+add+'-'+Date.now(),kind:add};setSequence(old=>[...old.slice(0,index+1),next,...old.slice(index+1)]);setIndex(index+1);setAdd('')}
   const upload=e=>{const f=e.target.files?.[0];if(f&&f.type.startsWith('image/')){const u=URL.createObjectURL(f);photoURLs.current.add(u);update({photo:u})}e.target.value=''}
   const exportPNG=async(share=false)=>{
-    if(photo&&!art[photo]){setError('La photo est encore en cours de préparation.');return}
+    if(photo&&(!art[photo]||(!['profile','cinemaIntro','awards','award','pathe'].includes(slide.kind)&&!photoArt))){setError('La photo est encore en cours de préparation.');return}
     if(slide.kind==='memory'&&film?.metadata?.poster_url&&!art[film.metadata.poster_url]){setError('L’affiche est encore en cours de chargement.');return}
     setBusy(true);setError('')
     try{
@@ -234,7 +234,7 @@ export function CinemaJournal({stats,allStats=stats,edition,singleFilm=false}){
     <button type="button" onClick={()=>update({posterSize:100,x:0,y:0,shadow:true,shadowStrength:45})}>Réinitialiser la composition</button></div>}
     {photo&&!['profile','cinemaIntro','awards','award','pathe'].includes(slide.kind)&&<div className="cj-control-group"><h3>Photo</h3><RangeControl label="Flou" value={config.blur??0} min={0} max={50} unit=" px" onChange={v=>update({blur:v})}/><RangeControl label="Zoom" value={config.photoZoom??100} min={100} max={250} unit="%" onChange={v=>update({photoZoom:v})}/><RangeControl label="Cadrage horizontal" value={config.photoX??50} min={0} max={100} unit="%" onChange={v=>update({photoX:v})}/><RangeControl label="Cadrage vertical" value={config.photoY??50} min={0} max={100} unit="%" onChange={v=>update({photoY:v})}/><button type="button" onClick={()=>update({blur:0,photoZoom:100,photoX:50,photoY:50})}>Réinitialiser la photo</button></div>}
     {slide.kind==='memory'&&<><label>Composition<select value={layout} onChange={e=>update({layout:e.target.value})}><option value="photo">Photo en fond</option><option value="duo">Affiche et souvenir séparés</option></select></label><label>Position de l’affiche<select value={placement} onChange={e=>update({placement:e.target.value})}><option value="left">Gauche</option><option value="center">Centre</option><option value="right">Droite</option></select></label></>}
-    <label>Mon souvenir<input value={config.caption??''} maxLength={160} onChange={e=>update({caption:e.target.value})} placeholder="Un mot, un moment…"/></label></section>}
+    <label>Mon souvenir<input value={config.caption??({profile:'et comme je veux les raconter joliment, ça prend du temps…',cinemaIntro:'donc je voulais vous faire un p’tit récap ;)',awards:'jury : moi  ·  critères : mes émotions',pathe:'j’allais presque oublier la question de départ mdr'}[slide.kind]??'')} maxLength={160} onChange={e=>update({caption:e.target.value})} placeholder="Un mot, un moment…"/></label></section>}
     {panel==='order'&&<section className="cj-edit"><header><b>Le fil de mon année</b><button type="button" onClick={()=>setPanel(null)}>Fermer</button></header><div className="cj-order-actions"><button type="button" onClick={()=>move(-1)} disabled={index===0}>Remonter</button><button type="button" onClick={()=>move(1)} disabled={index===sequence.length-1}>Descendre</button><button type="button" onClick={remove} disabled={sequence.length<=1}>Retirer</button></div><ol className="cj-sequence">{sequence.map((s,i)=><li key={s.id}><button type="button" aria-current={i===index?'step':undefined} onClick={()=>setIndex(i)}><span>{String(i+1).padStart(2,'0')}</span>{label(s)}</button></li>)}</ol><label>Insérer après cette story<select value={add} onChange={e=>setAdd(e.target.value)}><option value="">Choisir…</option><optgroup label="Souvenirs de films">{all.map(f=><option key={f.id} value={f.id}>{titleOf(f)}</option>)}</optgroup><optgroup label="Transitions">{Object.entries(STAT_TITLES).map(([k,v])=><option key={k} value={k}>{v}</option>)}</optgroup></select></label><button type="button" onClick={addSlide} disabled={!add}>Ajouter</button></section>}
     <p className="cj-privacy">Les photos et les modifications restent dans cette session. Aucun envoi vers GitHub.</p>
   </div>
