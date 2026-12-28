@@ -66,10 +66,16 @@ function JournalSlide({slide,film,films,all,stats,allStats,edition,photo,art,pla
   const header=<div className="cj-kicker">{STAT_TITLES[kind]}</div>
   const footer=<footer className="cj-footer"><span>@babakoul</span><span>{edition}</span></footer>
   if(kind==='photoPosters'){
-    return <article id={exportId} className="cj-slide cj-photo-posters" style={{display:'flex',flexDirection:'column',justifyContent:'flex-start',padding:'66px 38px 80px',gap:22,background:'#14181c'}}>
-      <div><p style={{fontSize:21,color:'#bfc2c2',marginBottom:15}}>{edition}</p><h1 style={{fontSize:59,lineHeight:.92,letterSpacing:'-.055em'}}>j’ai passé mon<br/>année au cinéma</h1></div>
-      <div style={{width:464,maxWidth:'100%',alignSelf:'center',display:'grid',gridTemplateColumns:'repeat(3,minmax(0,1fr))',gap:12}}>
-        {[...cinemaMemories.slice(0,2),...cinemaMemoriesExtra].map((item,i)=><div key={i} style={{width:'100%',gridColumn:i===3?'1 / -1':undefined,aspectRatio:i===3?'4 / 3':'2 / 3',borderRadius:9,overflow:'hidden',position:'relative',background:'#0a0c0e'}}><img src={item.src} alt={item.alt} style={{display:'block',width:'100%',height:'100%',objectFit:i===3?'contain':'cover',objectPosition:i===0?'center 60%':'center'}}/></div>)}
+    const portraits=[...cinemaMemories.slice(0,2),cinemaMemoriesExtra[0]]
+    const landscape=cinemaMemoriesExtra[1]
+    const perforations=()=> <div aria-hidden="true" style={{display:'flex',justifyContent:'space-between',padding:'0 4px'}}>{Array.from({length:15},(_,i)=><span key={i} style={{display:'block',width:10,height:9,background:'#535d64'}}/>)}</div>
+    return <article id={exportId} className="cj-slide cj-photo-posters" style={{display:'flex',flexDirection:'column',justifyContent:'flex-start',padding:'60px 38px 80px',gap:20,background:'#14181c'}}>
+      <div style={{flexShrink:0}}><p style={{fontSize:21,color:'#bfc2c2',marginBottom:15}}>{edition}</p><h1 style={{fontSize:59,lineHeight:.92,letterSpacing:'-.055em'}}>j’ai passé mon<br/>année au cinéma</h1></div>
+      <div style={{width:464,maxWidth:'100%',alignSelf:'center',aspectRatio:'4 / 3',borderRadius:10,overflow:'hidden',flexShrink:0,background:'#0a0c0e'}}><img src={landscape.src} alt={landscape.alt} style={{display:'block',width:'100%',height:'100%',objectFit:'contain'}}/></div>
+      <div style={{width:464,maxWidth:'100%',alignSelf:'center',background:'#080a0c',padding:'9px 10px',display:'flex',flexDirection:'column',gap:8,flexShrink:0,borderRadius:6,overflow:'hidden'}}>
+        {perforations()}
+        <div style={{display:'grid',gridTemplateColumns:'repeat(3,minmax(0,1fr))',gap:7}}>{portraits.map((item,i)=><div key={i} style={{aspectRatio:'2 / 3',overflow:'hidden',borderRadius:4,background:'#252e34'}}><img src={item.src} alt={item.alt} style={{display:'block',width:'100%',height:'100%',objectFit:'cover',objectPosition:i===0?'center 60%':'center'}}/></div>)}</div>
+        {perforations()}
       </div>
       {caption&&<p style={{fontSize:17,textAlign:'center',lineHeight:1.15}}>{caption}</p>}{footer}
     </article>
