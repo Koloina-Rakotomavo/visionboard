@@ -143,13 +143,13 @@ function JournalSlide({slide,film,films,all,stats,allStats,edition,photo,art,pla
       <Reveal delay={.28} className="cj-open-art">{!artPhoto&&<Reel films={recent} art={art} limit={4}/>}</Reveal>
     </>:kind==='time'?<>
       <div style={{display:'flex',flexDirection:'column',justifyContent:'center',gap:34,minHeight:0}}>
-        <p style={{fontFamily:'inherit',fontSize:24,lineHeight:1.25,fontWeight:500,letterSpacing:'-.015em'}}>concrètement, c’est{time?.known&&!time.estimated?' exactement':''}</p>
+        <p style={{fontFamily:'inherit',fontSize:24,lineHeight:1.25,fontWeight:500,letterSpacing:'-.015em'}}>concrètement, c’est</p>
         <div style={{display:'flex',flexDirection:'column',gap:16}}>
-          <strong style={{fontSize:Math.floor((time?.minutes??0)/60)>=100?155:190,fontWeight:700,lineHeight:.85,letterSpacing:'-.07em',whiteSpace:'nowrap'}}>{time?.known?Math.floor(time.minutes/60)+' h':'—'}</strong>
+          <strong style={{fontSize:Math.floor((time?.minutes??0)/60)>=100?120:150,fontWeight:700,lineHeight:.85,letterSpacing:'-.07em',whiteSpace:'nowrap'}}>{time?.known?(time.estimated?'≈ ':'')+Math.floor(time.minutes/60)+' h':'—'}</strong>
           {time?.known&&time.minutes%60!==0&&<p style={{fontSize:47,fontWeight:650,letterSpacing:'-.045em'}}>et {time.minutes%60} min</p>}
         </div>
         <p style={{fontSize:39,fontWeight:650,lineHeight:1,letterSpacing:'-.035em'}}>au cinéma only…</p>
-        {time?.known&&time.estimated&&<p style={{fontSize:18,color:'#bfc2c2'}}>durée estimée</p>}
+        
       </div>
     </>:kind==='company'?<>
       <Reveal className="cj-company-copy"><h2>le cinéma<br/>se partage</h2><strong>{accompanied}</strong><p>séances accompagnée</p></Reveal>
