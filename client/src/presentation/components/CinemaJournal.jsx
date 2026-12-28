@@ -164,7 +164,7 @@ function JournalSlide({slide,film,films,all,stats,allStats,edition,photo,art,pla
           </div>
         </div>}
       </div>
-      {!artPhoto&&<div style={{position:'absolute',left:38,right:38,top:650}}><Reel films={recent} art={art} limit={4}/></div>}
+      {!artPhoto&&<div style={{position:'absolute',left:38,right:38,top:650}}><Reel films={['Good Vibes Only','Michael','Other Mommy','Infirmary'].map(title=>films.find(f=>f.title.toLowerCase()===title.toLowerCase())).filter(Boolean)} art={art} limit={4}/></div>}
     </>:kind==='company'?<>
       <Reveal className="cj-company-copy"><h2>le cinéma<br/>se partage</h2><strong>{accompanied}</strong><p>séances accompagnée</p></Reveal>
       <Reveal delay={.2} className="cj-company-solo"><strong>{alone}</strong><p>séances en solo</p></Reveal>
