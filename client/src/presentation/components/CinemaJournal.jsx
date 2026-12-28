@@ -68,8 +68,8 @@ function JournalSlide({slide,film,films,all,stats,allStats,edition,photo,art,pla
   if(kind==='photoPosters'){
     return <article id={exportId} className="cj-slide cj-photo-posters" style={{display:'flex',flexDirection:'column',justifyContent:'flex-start',padding:'66px 38px 80px',gap:22,background:'#14181c'}}>
       <div><p style={{fontSize:21,color:'#bfc2c2',marginBottom:15}}>{edition}</p><h1 style={{fontSize:59,lineHeight:.92,letterSpacing:'-.055em'}}>j’ai passé mon<br/>année au cinéma</h1></div>
-      <div style={{width:420,maxWidth:'100%',alignSelf:'center',display:'grid',gridTemplateColumns:'repeat(2,minmax(0,1fr))',gap:12}}>
-        {[cinemaMemories[0],cinemaMemories[1],...cinemaMemoriesExtra].map((item,i)=><div key={i} style={{width:'100%',aspectRatio:'2 / 3',borderRadius:9,overflow:'hidden',position:'relative',background:'#0a0c0e',boxShadow:'0 4px 12px rgba(0,0,0,.24)',display:'flex',alignItems:'center',justifyContent:'center'}}><img src={item.src} alt={item.alt} style={{display:'block',width:'100%',height:'100%',objectFit:i===3?'contain':'cover',objectPosition:i===0?'center 60%':'center',borderRadius:i===3?6:0}}/></div>)}
+      <div style={{width:464,maxWidth:'100%',alignSelf:'center',display:'grid',gridTemplateColumns:'repeat(3,minmax(0,1fr))',gap:12}}>
+        {[...cinemaMemories.slice(0,2),...cinemaMemoriesExtra].map((item,i)=><div key={i} style={{width:'100%',gridColumn:i===3?'1 / -1':undefined,aspectRatio:i===3?'4 / 3':'2 / 3',borderRadius:9,overflow:'hidden',position:'relative',background:'#0a0c0e'}}><img src={item.src} alt={item.alt} style={{display:'block',width:'100%',height:'100%',objectFit:i===3?'contain':'cover',objectPosition:i===0?'center 60%':'center'}}/></div>)}
       </div>
       {caption&&<p style={{fontSize:17,textAlign:'center',lineHeight:1.15}}>{caption}</p>}{footer}
     </article>
