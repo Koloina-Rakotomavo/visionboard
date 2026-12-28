@@ -142,26 +142,32 @@ function JournalSlide({slide,film,films,all,stats,allStats,edition,photo,art,pla
       <Reveal delay={.15} className="cj-open-number"><div style={{display:'grid',gap:12,width:'100%'}}><strong style={{fontSize:155}}>{films.length}</strong><span style={{fontSize:24}}>séances en salle</span><div style={{display:'grid',gridTemplateColumns:'1fr 1.3fr',gap:16,marginTop:30}}><div><strong style={{fontSize:62,display:'block'}}>{allStats?.filmCount??all.length}</strong><p style={{fontSize:18,marginTop:10}}>films vus</p></div><div><strong style={{fontSize:48,display:'block',whiteSpace:'nowrap'}}>{time?.known?(time.estimated?'≈ ':'')+formatHours(time.minutes):'—'}</strong><p style={{fontSize:18,marginTop:10}}>passées en salle</p></div></div></div></Reveal>
       <Reveal delay={.28} className="cj-open-art">{!artPhoto&&<Reel films={recent} art={art} limit={4}/>}</Reveal>
     </>:kind==='time'?<>
-      <p style={{position:'absolute',left:38,top:266,fontSize:25,lineHeight:1.2,fontWeight:500,letterSpacing:'-.015em'}}>concrètement, c’est</p>
-      <div style={{position:'absolute',left:38,right:38,top:320,display:'flex',flexDirection:'column',gap:22}}>
+      <div style={{position:'absolute',left:38,right:38,top:142,display:'flex',flexDirection:'column',gap:13}}>
+        <p style={{fontSize:25,lineHeight:1.2,fontWeight:500,letterSpacing:'-.015em'}}>concrètement, c’est</p>
         <strong style={{fontSize:time?.minutes>=6000?86:104,fontWeight:700,lineHeight:.92,letterSpacing:'-.055em',whiteSpace:'nowrap',display:'block'}}>{time?.known?(time.estimated?'≈ ':'')+formatHours(time.minutes):'—'}</strong>
         <p style={{fontSize:44,fontWeight:650,lineHeight:1,letterSpacing:'-.035em'}}>au cinéma only…</p>
-        {time?.known&&<div style={{display:'grid',gap:12,marginTop:1}}>
-          <p style={{fontSize:19,lineHeight:1,fontWeight:500,color:'#bfc2c2',letterSpacing:'.015em'}}>soit l’équivalent de…</p>
+        {time?.known&&<div style={{display:'grid',gap:10,marginTop:8}}>
+          <p style={{fontSize:19,lineHeight:1,fontWeight:500,color:'#bfc2c2'}}>soit l’équivalent de…</p>
           <div style={{display:'grid',gridTemplateColumns:'1fr 30px 1fr',alignItems:'center',columnGap:12}}>
-            <div style={{display:'flex',flexDirection:'column',gap:6}}>
-              <strong style={{fontSize:42,lineHeight:.95,fontWeight:650,letterSpacing:'-.045em',color:'#f5f4f0'}}>{new Intl.NumberFormat('fr-FR',{maximumFractionDigits:1}).format(time.minutes/1440)} {time.minutes/1440>=2?'jours':'jour'}</strong>
-              <p style={{fontSize:17,lineHeight:1.1,color:'#bfc2c2',fontWeight:500}}>non-stop</p>
+            <div style={{display:'flex',flexDirection:'column',gap:5}}>
+              <strong style={{fontSize:38,lineHeight:.95,fontWeight:650,letterSpacing:'-.045em'}}>{new Intl.NumberFormat('fr-FR',{maximumFractionDigits:1}).format(time.minutes/1440)} {time.minutes/1440>=2?'jours':'jour'}</strong>
+              <p style={{fontSize:17,lineHeight:1.1,color:'#bfc2c2'}}>non-stop</p>
             </div>
             <span style={{fontSize:19,color:'#bfc2c2',textAlign:'center'}}>ou</span>
-            <div style={{display:'flex',flexDirection:'column',gap:6}}>
-              <strong style={{fontSize:42,lineHeight:.95,fontWeight:650,letterSpacing:'-.045em',color:'#f5f4f0'}}>{new Intl.NumberFormat('fr-FR',{maximumFractionDigits:1}).format(time.minutes/2100)} {time.minutes/2100>=2?'semaines':'semaine'}</strong>
-              <p style={{fontSize:17,lineHeight:1.1,color:'#bfc2c2',fontWeight:500}}>de taf</p>
+            <div style={{display:'flex',flexDirection:'column',gap:5}}>
+              <strong style={{fontSize:38,lineHeight:.95,fontWeight:650,letterSpacing:'-.045em'}}>{new Intl.NumberFormat('fr-FR',{maximumFractionDigits:1}).format(time.minutes/2100)} {time.minutes/2100>=2?'semaines':'semaine'}</strong>
+              <p style={{fontSize:17,lineHeight:1.1,color:'#bfc2c2'}}>de taf</p>
             </div>
           </div>
         </div>}
+        <div style={{display:'grid',gap:13,marginTop:15,paddingTop:17,borderTop:'1px solid #485057'}}>
+          <p style={{fontSize:27,lineHeight:1,fontWeight:550}}>tout ça, en <strong style={{fontWeight:750}}>{films.length} séances</strong></p>
+          <div style={{display:'grid',gridTemplateColumns:'repeat(3,minmax(0,1fr))',gap:12}}>
+            {[[films.filter(f=>['accompagnée','accompagnee','en date','ensemble'].includes(String(f.company).trim().toLowerCase())).length,'accompagnées'],[films.filter(f=>['seule','seul','solo'].includes(String(f.company).trim().toLowerCase())).length,'en solo'],[films.filter(f=>f.premium===true||['oui','true','premium','yes'].includes(String(f.premium).trim().toLowerCase())).length,'en salle premium']].map(([value,label])=><div key={label} style={{display:'flex',flexDirection:'column',gap:5}}><strong style={{fontSize:46,lineHeight:.9,fontWeight:700,letterSpacing:'-.045em'}}>{value}</strong><span style={{fontSize:16,lineHeight:1.05,color:'#bfc2c2',fontWeight:500}}>{label}</span></div>)}
+          </div>
+        </div>
       </div>
-      {!artPhoto&&<div style={{position:'absolute',left:38,right:38,top:650}}><Reel films={['Good Vibes Only','Michael','Other Mommy','Infirmary'].map(title=>films.find(f=>f.title.toLowerCase()===title.toLowerCase())).filter(Boolean)} art={art} limit={4}/></div>}
+      {!artPhoto&&<div style={{position:'absolute',left:38,right:38,top:700}}><Reel films={['Good Vibes Only','Michael','Other Mommy','Infirmary'].map(title=>films.find(f=>f.title.toLowerCase()===title.toLowerCase())).filter(Boolean)} art={art} limit={4}/></div>}
     </>:kind==='company'?<>
       <Reveal className="cj-company-copy"><h2>le cinéma<br/>se partage</h2><strong>{accompanied}</strong><p>séances accompagnée</p></Reveal>
       <Reveal delay={.2} className="cj-company-solo"><strong>{alone}</strong><p>séances en solo</p></Reveal>
