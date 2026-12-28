@@ -77,7 +77,7 @@ function JournalSlide({slide,film,films,all,stats,allStats,edition,photo,art,pla
         <div style={{display:'grid',gridTemplateColumns:'repeat(3,minmax(0,1fr))',gap:7}}>{portraits.map((item,i)=><div key={i} style={{aspectRatio:'2 / 3',overflow:'hidden',borderRadius:4,background:'#252e34'}}><img src={item.src} alt={item.alt} style={{display:'block',width:'100%',height:'100%',objectFit:'cover',objectPosition:i===0?'center 60%':'center'}}/></div>)}</div>
         {perforations()}
       </div>
-      {caption&&<p style={{fontSize:17,textAlign:'center',lineHeight:1.15}}>{caption}</p>}{footer}
+      {caption&&<p style={{fontSize:17,textAlign:'center',lineHeight:1.15}}>{caption}</p>}
     </article>
   }
   const editorial=['profile','cinemaIntro','awards','award','pathe'].includes(kind)
