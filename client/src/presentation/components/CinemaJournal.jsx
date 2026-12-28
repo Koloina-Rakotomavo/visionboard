@@ -145,7 +145,7 @@ function JournalSlide({slide,film,films,all,stats,allStats,edition,photo,art,pla
       <svg aria-hidden="true" viewBox="0 0 145 315" width="145" height="315" style={{position:'absolute',top:0,right:0,pointerEvents:'none',opacity:.42}}>
         {Array.from({length:12},(_,i)=><path key={i} d={`M ${12+i*9} -8 Q ${70+i*5} ${75+i*8} ${150-i*1.1} ${180+i*12}`} fill="none" stroke="#a7631c" strokeWidth="1"/>)}
       </svg>
-      <p style={{position:'absolute',left:38,top:102,fontSize:25,lineHeight:1.2,fontWeight:500,letterSpacing:'-.015em'}}>concrètement, c’est</p>
+      <p style={{position:'absolute',left:38,top:266,fontSize:25,lineHeight:1.2,fontWeight:500,letterSpacing:'-.015em'}}>concrètement, c’est</p>
       <div style={{position:'absolute',left:38,right:38,top:320,display:'flex',flexDirection:'column',gap:22}}>
         <strong style={{fontSize:time?.minutes>=6000?86:104,fontWeight:700,lineHeight:.92,letterSpacing:'-.055em',whiteSpace:'nowrap',display:'block'}}>{time?.known?(time.estimated?'≈ ':'')+formatHours(time.minutes):'—'}</strong>
         <p style={{fontSize:44,fontWeight:650,lineHeight:1,letterSpacing:'-.035em'}}>au cinéma only…</p>
