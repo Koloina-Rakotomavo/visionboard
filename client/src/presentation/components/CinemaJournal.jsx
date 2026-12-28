@@ -156,9 +156,9 @@ function JournalSlide({slide,film,films,all,stats,allStats,edition,photo,art,pla
             <strong style={{fontSize:time?.minutes>=6000?82:104,fontWeight:750,lineHeight:.86,letterSpacing:'-.065em'}}>{time?.known?formatHours(time.minutes):'—'}</strong>
           </div>
           <p style={{fontSize:46,fontWeight:650,lineHeight:.95,letterSpacing:'-.045em'}}>au cinéma only…</p>
-          {time?.known&&<p style={{fontSize:23,lineHeight:1.18,fontWeight:500,color:'#bfc2c2',marginTop:8,letterSpacing:'-.015em'}}>soit <b style={{color:'#f5f4f0',fontWeight:650}}>{new Intl.NumberFormat('fr-FR',{maximumFractionDigits:1}).format(time.minutes/1440)} {time.minutes/1440>=2?'jours':'jour'}</b> non-stop<br/>ou <b style={{color:'#f5f4f0',fontWeight:650}}>{new Intl.NumberFormat('fr-FR',{maximumFractionDigits:1}).format(time.minutes/2100)} {time.minutes/2100>=2?'semaines':'semaine'} de taf</b>.</p>}
+          <p style={{fontSize:27,lineHeight:1.15,fontWeight:500,marginTop:16,letterSpacing:'-.025em'}}>soit un jour de taf 😤</p>
         </div>
-        {!artPhoto&&<div style={{width:'100%',flexShrink:0}}><Reel films={['Good Vibes Only','Michael','Other Mommy','Infirmary'].map(title=>films.find(f=>f.title.toLowerCase()===title.toLowerCase())).filter(Boolean)} art={art} limit={4}/></div>}
+        {!artPhoto&&<div style={{width:'84%',alignSelf:'center',flexShrink:0}}><Reel films={['Good Vibes Only','Michael','Other Mommy','Infirmary'].map(title=>films.find(f=>f.title.toLowerCase()===title.toLowerCase())).filter(Boolean)} art={art} limit={4}/></div>}
       </div>
     </>:kind==='sessions'?<>
       <div style={{position:'absolute',inset:'85px 38px 90px',display:'flex',flexDirection:'column',alignItems:'center',justifyContent:'center',gap:0}}>
