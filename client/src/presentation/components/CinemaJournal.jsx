@@ -76,6 +76,7 @@ function JournalSlide({slide,film,films,all,stats,allStats,edition,photo,art,pla
     const euro=n=>new Intl.NumberFormat('fr-FR',{style:'currency',currency:'EUR'}).format(n)
     return <article id={exportId} className={'cj-slide cj-editorial-special cj-'+kind} style={{display:'flex',flexDirection:'column',justifyContent:'center',gap:32,background:'#14181c',fontFamily:'League Spartan, Arial, sans-serif',color:'#f5f4f0'}}>
       {kind==='profile'?<>
+        <h1 style={{...title,fontSize:72,marginBottom:0}}>hello !</h1>
         <p style={{...note,alignSelf:'flex-end',maxWidth:350}}>{config.introText??'comme le dit ma bio, j’avais besoin de vivre un peu pour avoir des histoires à raconter'}</p>
         <img src={art[photo]??babakoulProfileCapture} alt="Capture originale du profil Instagram babakoul.png" style={{...panel,display:'block',height:'auto',aspectRatio:'1290 / 584',objectFit:'contain',background:'#fff'}}/>
         <p style={{...note,maxWidth:350}}>{config.caption??'et comme je veux les raconter joliment, ça prend du temps (je fais que procrastiner omg)'}</p>
