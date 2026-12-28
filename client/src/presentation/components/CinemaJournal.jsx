@@ -74,7 +74,7 @@ function JournalSlide({slide,film,films,all,stats,allStats,edition,photo,art,pla
     const perforations=()=> <div aria-hidden="true" style={{display:'flex',justifyContent:'space-between',padding:'0 4px'}}>{Array.from({length:15},(_,i)=><span key={i} style={{display:'block',width:10,height:9,background:'#535d64'}}/>)}</div>
     return <article id={exportId} className="cj-slide cj-photo-posters" style={{display:'flex',flexDirection:'column',justifyContent:'flex-start',padding:'88px 38px 80px',gap:20,background:'#14181c'}}>
       <StoryBrand/>
-      <span style={{position:'absolute',top:32,right:38,zIndex:20,fontSize:21,lineHeight:1,fontWeight:500,color:'#bfc2c2'}}>{edition}</span><div style={{flexShrink:0}}><h1 style={{fontSize:59,lineHeight:.92,letterSpacing:'-.055em'}}>j’ai passé mon<br/>année au cinéma</h1></div>
+      <span style={{position:'absolute',top:34,right:38,zIndex:20,fontSize:15,lineHeight:1,fontWeight:500,color:'#bfc2c2'}}>{edition}</span><div style={{flexShrink:0}}><h1 style={{fontSize:59,lineHeight:.92,letterSpacing:'-.055em'}}>j’ai passé mon<br/>année au cinéma</h1></div>
       <div style={{width:464,maxWidth:'100%',alignSelf:'center',aspectRatio:'4 / 3',borderRadius:10,overflow:'hidden',flexShrink:0,background:'#0a0c0e'}}><img src={landscape.src} alt={landscape.alt} style={{display:'block',width:'100%',height:'100%',objectFit:'contain'}}/></div>
       <div style={{width:464,maxWidth:'100%',alignSelf:'center',background:'#080a0c',padding:'9px 10px',display:'flex',flexDirection:'column',gap:8,flexShrink:0,borderRadius:6,overflow:'hidden'}}>
         {perforations()}
@@ -107,7 +107,7 @@ function JournalSlide({slide,film,films,all,stats,allStats,edition,photo,art,pla
         {art[photo]?<img src={art[photo]} alt="Mon journal Letterboxd" style={{...panel,maxHeight:500,objectFit:'contain'}}/>:<div style={{...panel,background:'#1d252c',padding:16,display:'grid',gap:14}}><span style={{fontSize:16,color:'#a6afb6'}}>mon journal Letterboxd</span><Reel films={recent} art={art} limit={4}/></div>}
         <p style={{...note,textAlign:'right'}}>{config.caption??'donc je voulais vous faire un p’tit récap ;)'}</p>
       </>:kind==='awards'?<>
-        <span style={{position:'absolute',top:32,right:38,zIndex:20,fontSize:21,lineHeight:1,fontWeight:500,color:'#bfc2c2'}}>{edition}</span><div><h1 style={title}>the baba<br/>awards</h1><p style={{fontSize:25,marginTop:12}}>mon année au cinéma</p></div>
+        <span style={{position:'absolute',top:34,right:38,zIndex:20,fontSize:15,lineHeight:1,fontWeight:500,color:'#bfc2c2'}}>{edition}</span><div><h1 style={title}>the baba<br/>awards</h1><p style={{fontSize:25,marginTop:12}}>mon année au cinéma</p></div>
         <div style={{...panel,height:400,background:'#1c2024',display:'flex',alignItems:'center',justifyContent:'center'}}>
           <svg width="250" height="340" viewBox="0 0 250 340" aria-hidden="true"><defs><linearGradient id={exportId+'-gold'} x1="0" x2="1" y1="0" y2="0"><stop stopColor="#95621c"/><stop offset=".38" stopColor="#ffe5a0"/><stop offset=".72" stopColor="#cf983b"/><stop offset="1" stopColor="#986622"/></linearGradient></defs><g fill={'url(#'+exportId+'-gold)'}><path d="M66 35h118v46c0 52-22 81-49 90v68h38v17H77v-17h38v-68c-27-9-49-38-49-90z"/><path d="M66 51H35v33c0 39 22 59 51 59v-16c-20-4-34-18-34-43V67h14zm118 0h31v33c0 39-22 59-51 59v-16c20-4 34-18 34-43V67h-14z"/><rect x="57" y="256" width="136" height="22" rx="8"/><rect x="43" y="280" width="164" height="28" rx="8"/></g><path fill="#fff0c1" d="m125 72 8 19 21 2-16 14 5 21-18-11-18 11 5-21-16-14 21-2z"/></svg>
         </div>
@@ -144,7 +144,7 @@ function JournalSlide({slide,film,films,all,stats,allStats,edition,photo,art,pla
       <StoryBrand/>
     {artPhoto&&<img className="cj-stat-photo" src={artPhoto} alt="Mon souvenir"/>}
     {kind==='open'?<>
-      <span style={{position:'absolute',top:32,right:38,zIndex:20,fontSize:21,lineHeight:1,fontWeight:500,color:'#bfc2c2'}}>{edition}</span><Reveal className="cj-open-title"><h1>mon année<br/>au cinéma</h1></Reveal>
+      <span style={{position:'absolute',top:34,right:38,zIndex:20,fontSize:15,lineHeight:1,fontWeight:500,color:'#bfc2c2'}}>{edition}</span><Reveal className="cj-open-title"><h1>mon année<br/>au cinéma</h1></Reveal>
       <Reveal delay={.15} className="cj-open-number"><div style={{display:'grid',gap:12,width:'100%'}}><strong style={{fontSize:155}}>{films.length}</strong><span style={{fontSize:24}}>séances en salle</span><div style={{display:'grid',gridTemplateColumns:'1fr 1.3fr',gap:16,marginTop:30}}><div><strong style={{fontSize:62,display:'block'}}>{allStats?.filmCount??all.length}</strong><p style={{fontSize:18,marginTop:10}}>films vus</p></div><div><strong style={{fontSize:48,display:'block',whiteSpace:'nowrap'}}>{time?.known?(time.estimated?'≈ ':'')+formatHours(time.minutes):'—'}</strong><p style={{fontSize:18,marginTop:10}}>passées en salle</p></div></div></div></Reveal>
       <Reveal delay={.28} className="cj-open-art">{!artPhoto&&<Reel films={recent} art={art} limit={4}/>}</Reveal>
     </>:kind==='time'?<>
