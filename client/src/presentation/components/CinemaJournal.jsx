@@ -46,7 +46,10 @@ function Reel({films,art,limit=4}){
   return <div className="cj-reel" style={{gridTemplateColumns:'repeat('+shown.length+', minmax(0,1fr))',borderRadius:10,overflow:'hidden'}}>{shown.map(f=><Poster key={f.id} film={f} art={art}/>)}</div>
 }
 function Brand(){return <div className="cj-brand"><span className="cj-brand-mark"><i/><i/><i/></span><b>Letterboxd</b></div>}
-function StoryBrand(){return <div style={{position:'absolute',top:30,left:38,zIndex:20,pointerEvents:'none',transform:'scale(.82)',transformOrigin:'top left'}}><Brand/></div>}
+function StoryBrand({art}){return <div style={{position:'absolute',top:25,left:38,zIndex:20,pointerEvents:'none',display:'flex',flexDirection:'column',alignItems:'flex-start',gap:6}}>
+  <span className="cj-brand-mark" aria-label="Letterboxd"><i/><i/><i/></span>
+  <div style={{display:'flex',alignItems:'center',gap:6}}><img src={art[avatar]??avatar} alt="" style={{display:'block',width:23,height:23,objectFit:'cover',borderRadius:'50%'}}/><span style={{fontSize:15,lineHeight:1,fontWeight:500,color:'#f5f4f0'}}>@babakoul</span></div>
+</div>}
 function Reveal({children,delay=0,className=''}) {
   const reduced=useReducedMotion()
   return <motion.div data-cj-reveal className={className} initial={reduced?false:{opacity:0,y:18}} animate={{opacity:1,y:0}} transition={{duration:.48,delay:reduced?0:delay,ease:[.22,.7,.25,1]}}>{children}</motion.div>
@@ -67,13 +70,13 @@ function JournalSlide({slide,film,films,all,stats,allStats,edition,photo,art,pla
   const review=config.showReview?(config.reviewText??reviewExcerpt(details.review)):''
   const cardStyle={width:Math.round((review?(layout==='duo'?175:220):(layout==='duo'?240:274))*(config.posterSize??100)/100)+'px',left:(config.x??0)+'px',top:(config.y??0)+'px'}
   const header=<div className="cj-kicker">{STAT_TITLES[kind]}</div>
-  const footer=<footer className="cj-footer"><span>@babakoul</span><span>{edition}</span></footer>
+  const footer=<footer className="cj-footer" style={{justifyContent:'flex-end'}}><span>{edition}</span></footer>
   if(kind==='photoPosters'){
     const portraits=[...cinemaMemories.slice(0,2),cinemaMemoriesExtra[0]]
     const landscape=cinemaMemoriesExtra[1]
     const perforations=()=> <div aria-hidden="true" style={{display:'flex',justifyContent:'space-between',padding:'0 4px'}}>{Array.from({length:15},(_,i)=><span key={i} style={{display:'block',width:10,height:9,background:'#535d64'}}/>)}</div>
     return <article id={exportId} className="cj-slide cj-photo-posters" style={{display:'flex',flexDirection:'column',justifyContent:'flex-start',padding:'88px 38px 80px',gap:20,background:'#14181c'}}>
-      <StoryBrand/>
+      <StoryBrand art={art}/>
       <span style={{position:'absolute',top:34,right:38,zIndex:20,fontSize:15,lineHeight:1,fontWeight:500,color:'#bfc2c2'}}>{edition}</span><div style={{flexShrink:0}}><h1 style={{fontSize:59,lineHeight:.92,letterSpacing:'-.055em'}}>j’ai passé mon<br/>année au cinéma</h1></div>
       <div style={{width:464,maxWidth:'100%',alignSelf:'center',aspectRatio:'4 / 3',borderRadius:10,overflow:'hidden',flexShrink:0,background:'#0a0c0e'}}><img src={landscape.src} alt={landscape.alt} style={{display:'block',width:'100%',height:'100%',objectFit:'contain'}}/></div>
       <div style={{width:464,maxWidth:'100%',alignSelf:'center',background:'#080a0c',padding:'9px 10px',display:'flex',flexDirection:'column',gap:8,flexShrink:0,borderRadius:6,overflow:'hidden'}}>
@@ -96,7 +99,7 @@ function JournalSlide({slide,film,films,all,stats,allStats,edition,photo,art,pla
     const saved=valid?parse(tickets)-parse(money):null
     const euro=n=>new Intl.NumberFormat('fr-FR',{style:'currency',currency:'EUR'}).format(n)
     return <article id={exportId} className={'cj-slide cj-editorial-special cj-'+kind} style={{display:'flex',flexDirection:'column',justifyContent:'center',gap:32,background:'#14181c',fontFamily:'League Spartan, Arial, sans-serif',color:'#f5f4f0'}}>
-      {kind!=='profile'&&<StoryBrand/>}
+      {kind!=='profile'&&<StoryBrand art={art}/>}
       {kind==='profile'?<>
         <h1 style={{...title,fontSize:72,marginBottom:0}}>hello !</h1>
         <p style={{...note,alignSelf:'flex-end',maxWidth:350}}>{config.introText??'comme le dit ma bio, j’avais besoin de vivre un peu pour avoir des histoires à raconter'}</p>
@@ -126,7 +129,7 @@ function JournalSlide({slide,film,films,all,stats,allStats,edition,photo,art,pla
   if(kind==='memory'){
     const poster=art[film?.metadata?.poster_url]
     return <article id={exportId} className={'cj-slide cj-memory cj-'+layout+' cj-'+placement+(review?' cj-with-review':'')}>
-      <StoryBrand/>
+      <StoryBrand art={art}/>
       {artPhoto&&layout==='photo'&&<img className="cj-photo" src={artPhoto} alt="Mon souvenir"/>}
       <Reveal className="cj-memory-card"><div className="cj-memory-transform" style={cardStyle}>
         <div className="cj-memory-poster">{shadowArt&&config.shadow!==false&&<img className="cj-poster-shadow" src={shadowArt} alt=""/>}{poster?<img src={poster} alt={titleOf(film)}/>:<p>{titleOf(film)}</p>}{art[avatar]&&<img className="cj-avatar" src={art[avatar]} alt=""/>}</div>
@@ -141,7 +144,7 @@ function JournalSlide({slide,film,films,all,stats,allStats,edition,photo,art,pla
     </article>
   }
   return <article id={exportId} className={'cj-slide cj-'+kind+(artPhoto?' cj-with-photo':'')} style={{"--cj-reel-width":(config.posterSize??100)+"%"}}>
-      <StoryBrand/>
+      <StoryBrand art={art}/>
     {artPhoto&&<img className="cj-stat-photo" src={artPhoto} alt="Mon souvenir"/>}
     {kind==='open'?<>
       <span style={{position:'absolute',top:34,right:38,zIndex:20,fontSize:15,lineHeight:1,fontWeight:500,color:'#bfc2c2'}}>{edition}</span><Reveal className="cj-open-title"><h1>mon année<br/>au cinéma</h1></Reveal>
