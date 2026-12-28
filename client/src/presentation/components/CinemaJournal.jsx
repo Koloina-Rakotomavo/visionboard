@@ -149,6 +149,7 @@ function JournalSlide({slide,film,films,all,stats,allStats,edition,photo,art,pla
       <div style={{position:'absolute',left:38,right:38,top:320,display:'flex',flexDirection:'column',gap:22}}>
         <strong style={{fontSize:time?.minutes>=6000?86:104,fontWeight:700,lineHeight:.92,letterSpacing:'-.055em',whiteSpace:'nowrap',display:'block'}}>{time?.known?(time.estimated?'≈ ':'')+formatHours(time.minutes):'—'}</strong>
         <p style={{fontSize:44,fontWeight:650,lineHeight:1,letterSpacing:'-.035em'}}>au cinéma only…</p>
+        {time?.known&&<p style={{fontSize:24,lineHeight:1.15,fontWeight:500,color:'#bfc2c2',letterSpacing:'-.015em'}}>{Math.abs(time.minutes-2129)<60?<>soit l’équivalent d’un jour et demi<br/>ou d’une semaine de taf</>:<>soit environ {new Intl.NumberFormat('fr-FR',{maximumFractionDigits:1}).format(time.minutes/1440)} jour(s)<br/>ou {new Intl.NumberFormat('fr-FR',{maximumFractionDigits:1}).format(time.minutes/2100)} semaine(s) de taf</>}</p>}
       </div>
       {!artPhoto&&<div style={{position:'absolute',left:38,right:38,top:585}}><Reel films={recent} art={art} limit={4}/></div>}
     </>:kind==='company'?<>
