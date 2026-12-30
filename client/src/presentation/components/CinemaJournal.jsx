@@ -79,10 +79,10 @@ function JournalSlide({slide,film,films,all,stats,allStats,edition,photo,art,pla
     return <article id={exportId} className="cj-slide cj-photo-posters" style={{display:'flex',flexDirection:'column',justifyContent:'flex-start',padding:'88px 38px 80px',gap:20,background:'#14181c'}}>
       <StoryBrand art={art}/>
       <span style={{position:'absolute',top:34,right:38,zIndex:20,fontSize:15,lineHeight:1,fontWeight:500,color:'#bfc2c2'}}>{edition}</span><div style={{flexShrink:0}}><h1 style={{fontSize:59,lineHeight:.92,letterSpacing:'-.055em'}}>j’ai passé mon<br/>année au cinéma</h1></div>
-      <div style={{width:464,maxWidth:'100%',alignSelf:'center',aspectRatio:'4 / 3',borderRadius:10,overflow:'hidden',flexShrink:0,background:'#0a0c0e'}}><img src={landscape.src} alt={landscape.alt} style={{display:'block',width:'100%',height:'100%',objectFit:'contain'}}/></div>
+      <div style={{width:464,height:348,alignSelf:'center',borderRadius:10,overflow:'hidden',flexShrink:0,background:'#0a0c0e'}}><img src={landscape.src} alt={landscape.alt} style={{display:'block',width:464,height:348}}/></div>
       <div style={{width:464,maxWidth:'100%',alignSelf:'center',background:'#080a0c',padding:'9px 10px',display:'flex',flexDirection:'column',gap:8,flexShrink:0,borderRadius:6,overflow:'hidden'}}>
         {perforations()}
-        <div style={{display:'grid',gridTemplateColumns:'repeat(3,minmax(0,1fr))',gap:7}}>{portraits.map((item,i)=><div key={i} style={{aspectRatio:'2 / 3',overflow:'hidden',borderRadius:4,background:'#252e34'}}><img src={item.src} alt={item.alt} style={{display:'block',width:'100%',height:'100%',objectFit:'contain',objectPosition:'center'}}/></div>)}</div>
+        <div style={{display:'flex',justifyContent:'center',gap:7}}>{portraits.map((item,i)=><img key={i} src={item.src} alt={item.alt} style={{display:'block',width:142,height:142*4/3,borderRadius:4,flexShrink:0}}/>)}</div>
         {perforations()}
       </div>
       {caption&&<p style={{fontSize:17,textAlign:'center',lineHeight:1.15}}>{caption}</p>}
@@ -175,20 +175,20 @@ function JournalSlide({slide,film,films,all,stats,allStats,edition,photo,art,pla
         </div>
         <div style={{width:'100%',display:'flex',flexDirection:'column',gap:18,flexShrink:0}}>
           {[
-            {value:films.filter(f=>['accompagnée','accompagnee','en date','ensemble'].includes(String(f.company).trim().toLowerCase())).length,label:'accompagnée',photos:[cinemaMemoriesExtra[0],cinemaMemoriesExtra[1]]},
-            {value:films.filter(f=>['seule','seul','solo'].includes(String(f.company).trim().toLowerCase())).length,label:'en solo',photos:[...cinemaSoloMemories,cinemaMemories[3]]},
-            {value:films.filter(f=>f.premium===true||['oui','true','premium','yes'].includes(String(f.premium).trim().toLowerCase())).length,label:'en premium',photos:cinemaPremiumMemories}
-          ].map(section=><div key={section.label} style={{display:'grid',gridTemplateColumns:'115px minmax(0,1fr)',gap:10,alignItems:'center',minWidth:0}}>
+            {value:films.filter(f=>['accompagnée','accompagnee','en date','ensemble'].includes(String(f.company).trim().toLowerCase())).length,label:'accompagnée',photos:[cinemaMemoriesExtra[0],cinemaMemoriesExtra[1]],ratios:[3/4,4/3]},
+            {value:films.filter(f=>['seule','seul','solo'].includes(String(f.company).trim().toLowerCase())).length,label:'en solo',photos:[...cinemaSoloMemories,cinemaMemories[3]],ratios:[4/3,3/4,3/4]},
+            {value:films.filter(f=>f.premium===true||['oui','true','premium','yes'].includes(String(f.premium).trim().toLowerCase())).length,label:'en premium',photos:cinemaPremiumMemories,ratios:[4/3,4/3]}
+          ].map(section=>{const frameHeight=Math.min(122,Math.floor((325-(section.photos.length-1)*5)/section.ratios.reduce((sum,r)=>sum+r,0)));return <div key={section.label} style={{display:'grid',gridTemplateColumns:'115px minmax(0,1fr)',gap:10,alignItems:'center',minWidth:0}}>
             <div style={{display:'flex',flexDirection:'column',alignItems:'flex-start',gap:8}}>
               <strong style={{fontSize:48,lineHeight:1,fontWeight:700,letterSpacing:'-.04em',fontVariantNumeric:'tabular-nums'}}>{String(section.value).padStart(2,'0')}</strong>
               <span style={{fontSize:18,fontWeight:500,lineHeight:1.12,color:'#bfc2c2'}}>{section.label}</span>
             </div>
             <div style={{width:'100%',background:'#080a0c',padding:'8px 7px',borderRadius:5,display:'flex',flexDirection:'column',gap:6}}>
-              {[0,1,2].map(row=>row===1?<div key={row} style={{display:'grid',gridTemplateColumns:'repeat('+section.photos.length+',minmax(0,1fr))',gap:5,height:108,alignItems:'stretch'}}>
-                {section.photos.map((item,j)=><div key={j} style={{overflow:'hidden',borderRadius:3,background:'#13171a',display:'flex',alignItems:'center',justifyContent:'center'}}><img src={item.src} alt={item.alt} style={{display:'block',width:'100%',height:'100%',objectFit:'contain',objectPosition:'center'}}/></div>)}
+              {[0,1,2].map(row=>row===1?<div key={row} style={{display:'flex',justifyContent:'center',gap:5,height:frameHeight,alignItems:'center'}}>
+                {section.photos.map((item,j)=><img key={j} src={item.src} alt={item.alt} style={{display:'block',width:frameHeight*section.ratios[j],height:frameHeight,borderRadius:3,flexShrink:0}}/>)}
               </div>:<div key={row} aria-hidden="true" style={{display:'flex',justifyContent:'space-between',gap:5}}>{Array.from({length:12},(_,j)=><i key={j} style={{width:8,height:5,background:'#535d64',borderRadius:1}}/>)}</div>)}
             </div>
-          </div>)}
+          </div>})}
         </div>
       </div>
     </>:kind==='company'?<>
