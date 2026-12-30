@@ -230,7 +230,7 @@ function JournalSlide({slide,film,films,all,stats,allStats,edition,photo,art,pla
         </div>)}
       </div>
     </>:kind==='visuals'?<>
-      <div aria-label="motif étoilé" style={{position:'absolute',top:108,left:38,right:38,textAlign:'center',fontSize:42,lineHeight:1,color:'#f5f4f0',fontFamily:'DejaVu Sans, Arial, sans-serif'}}>⋆｡°✩</div>
+      <div aria-label="motif étoilé" style={{position:'absolute',top:108,left:38,right:38,textAlign:'center',fontSize:42,lineHeight:1,color:'#f5f4f0',fontFamily:'Apple Color Emoji, Segoe UI Emoji, Noto Color Emoji, sans-serif'}}>⭐️</div>
       <div style={{position:'absolute',top:166,left:38,right:38,textAlign:'center'}}><Reveal><h2 style={{fontSize:58,lineHeight:.94}}>les plus beaux<br/>visuellement</h2></Reveal></div>
       <div style={{position:'absolute',top:374,left:38,right:38,bottom:57,display:'flex',flexDirection:'column',alignItems:'center',justifyContent:'flex-start'}}>
         <div className="cj-best-grid" style={{display:'flex',flexWrap:'wrap',justifyContent:'center',alignItems:'flex-start',gap:'18px 10px',maxWidth:464,margin:'0 auto'}}>
@@ -238,7 +238,7 @@ function JournalSlide({slide,film,films,all,stats,allStats,edition,photo,art,pla
         </div>
       </div>
     </>:kind==='women'?<>
-      <div aria-label="motif cœur" style={{position:'absolute',top:108,left:38,right:38,textAlign:'center',fontSize:42,lineHeight:1,color:'#f5f4f0',fontFamily:'DejaVu Sans, Arial, sans-serif'}}>₊˚⊹♡</div>
+      <div aria-label="motif tulipe" style={{position:'absolute',top:108,left:38,right:38,textAlign:'center',fontSize:42,lineHeight:1,color:'#f5f4f0',fontFamily:'Apple Color Emoji, Segoe UI Emoji, Noto Color Emoji, sans-serif'}}>🌷</div>
       <div style={{position:'absolute',top:166,left:38,right:38,textAlign:'center'}}><Reveal><h2 style={{fontSize:58,lineHeight:.94}}>la condition<br/>des femmes</h2></Reveal></div>
       <div style={{position:'absolute',top:374,left:38,right:38,display:'flex',justifyContent:'center',alignItems:'flex-start',gap:10}}>
         {womenPicks.map((f,i)=><div key={f.title} style={{width:148,flexShrink:0}}><Reveal delay={.15+i*.08}><div style={{height:222,display:'flex',alignItems:'flex-start',justifyContent:'center',overflow:'hidden',background:'transparent'}}><img src={f.poster} alt={f.title} style={{display:'block',width:148,height:'auto',borderRadius:8}}/></div><div style={{textAlign:'center',fontSize:17,fontWeight:500,marginTop:8,lineHeight:1.04}}>{f.title}</div><div style={{textAlign:'center',fontSize:15,color:'#c4c7c7',marginTop:7,lineHeight:1.15}}>{f.detail}</div></Reveal></div>)}
