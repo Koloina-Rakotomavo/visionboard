@@ -225,7 +225,7 @@ function JournalSlide({slide,film,films,all,stats,allStats,edition,photo,art,pla
         </div>)}
       </div>
     </>:kind==='visuals'?<>
-      <div style={{position:'absolute',top:94,left:38,right:38,textAlign:'center'}}><Reveal><h2 style={{fontSize:58,lineHeight:.94}}>les plus beaux<br/>visuels</h2><p style={{fontSize:20,color:'#c4c7c7',marginTop:10}}>{visualPicks.length} films qui m’ont marquée visuellement</p></Reveal></div>
+      <div style={{position:'absolute',top:94,left:38,right:38,textAlign:'center'}}><Reveal><h2 style={{fontSize:58,lineHeight:.94}}>les plus beaux<br/>visuels</h2></Reveal></div>
       <div style={{position:'absolute',top:244,left:38,right:38,bottom:88,display:'flex',flexDirection:'column',alignItems:'center',justifyContent:'center'}}>
         <div className="cj-best-grid" style={{display:'flex',flexWrap:'wrap',justifyContent:'center',alignItems:'flex-start',gap:13,maxWidth:420,margin:'0 auto'}}>
           {visualPicks.map((f,i)=><div key={f.id} style={{width:'calc((100% - 13px) / 2)',flexShrink:0}}><Reveal delay={.15+i*.08}><div style={{overflow:'hidden',borderRadius:8,background:'#20262b',boxShadow:'0 4px 14px rgba(0,0,0,.26)'}}>{art[f.metadata?.poster_url]?<img src={art[f.metadata.poster_url]} alt={titleOf(f)} style={{display:'block',width:'100%',height:'auto',borderRadius:8}}/>:<div style={{aspectRatio:'2 / 3',display:'flex',alignItems:'center',justifyContent:'center',padding:12,textAlign:'center',fontSize:19}}>{titleOf(f)}</div>}</div></Reveal></div>)}
