@@ -167,22 +167,22 @@ function JournalSlide({slide,film,films,all,stats,allStats,edition,photo,art,pla
         </div>}
       </div>
     </>:kind==='sessions'?<>
-      <div style={{position:'absolute',inset:'92px 38px 80px',display:'flex',flexDirection:'column',alignItems:'center',justifyContent:'center',gap:29}}>
-        <div style={{display:'flex',flexDirection:'column',alignItems:'center',gap:8,flexShrink:0}}>
+      <div style={{position:'absolute',inset:'92px 38px 80px',display:'flex',flexDirection:'column',alignItems:'center',justifyContent:'center',gap:60}}>
+        <div style={{display:'flex',flexDirection:'column',alignItems:'center',gap:12,flexShrink:0}}>
           <p style={{fontSize:24,lineHeight:1.15,fontWeight:500,letterSpacing:'-.02em'}}>tout ça, en</p>
           <strong style={{fontSize:144,fontWeight:750,lineHeight:1,letterSpacing:'-.075em'}}>{String(films.length).padStart(2,'0')}</strong>
           <p style={{fontSize:44,fontWeight:650,lineHeight:1.08,letterSpacing:'-.035em'}}>séances !</p>
         </div>
-        <div style={{width:'100%',display:'grid',gridTemplateColumns:'repeat(3,minmax(0,1fr))',gap:10,alignItems:'start',flexShrink:0}}>
+        <div style={{width:'100%',display:'flex',justifyContent:'center',gap:9,alignItems:'flex-start',flexShrink:0}}>
           {[
             {value:films.filter(f=>['accompagnée','accompagnee','en date','ensemble'].includes(String(f.company).trim().toLowerCase())).length,label:'accompagnée',photos:[cinemaMemoriesExtra[0],cinemaMemoriesExtra[1]],ratios:[3/4,4/3]},
             {value:films.filter(f=>['seule','seul','solo'].includes(String(f.company).trim().toLowerCase())).length,label:'en solo',photos:[...cinemaSoloMemories,cinemaMemories[3]],ratios:[4/3,3/4,3/4]},
             {value:films.filter(f=>f.premium===true||['oui','true','premium','yes'].includes(String(f.premium).trim().toLowerCase())).length,label:'en premium',photos:cinemaPremiumMemories,ratios:[4/3,4/3]}
-          ].map(section=>{const frameWidth=Math.min(116,(294-(section.photos.length-1)*6)/section.ratios.reduce((sum,r)=>sum+1/r,0));const perforations=()=> <div aria-hidden="true" style={{display:'flex',flexDirection:'column',justifyContent:'space-between',alignItems:'center',height:'100%'}}>{Array.from({length:14},(_,j)=><i key={j} style={{width:5,height:7,background:'#535d64',borderRadius:1}}/>)}</div>;return <div key={section.label} style={{display:'flex',flexDirection:'column',alignItems:'center',gap:20,minWidth:0}}>
-            <div style={{height:310,width:'100%',background:'#080a0c',padding:'8px 6px',borderRadius:5,display:'grid',gridTemplateColumns:'7px minmax(0,1fr) 7px',gap:3}}>
+          ].map(section=>{const frameHeight=53.5;const stripWidth=section.ratios.reduce((sum,r)=>sum+frameHeight*r,0)+(section.photos.length-1)*3+8;const perforations=()=> <div aria-hidden="true" style={{display:'flex',justifyContent:'space-between',gap:3}}>{Array.from({length:section.photos.length*3},(_,j)=><i key={j} style={{width:7,height:5,background:'#535d64',borderRadius:1}}/>)}</div>;return <div key={section.label} style={{width:stripWidth,flexShrink:0,display:'flex',flexDirection:'column',alignItems:'center',gap:24}}>
+            <div style={{width:stripWidth,background:'#080a0c',padding:'6px 4px',borderRadius:4,display:'flex',flexDirection:'column',gap:5}}>
               {perforations()}
-              <div style={{display:'flex',flexDirection:'column',justifyContent:'center',alignItems:'center',gap:6,minWidth:0}}>
-                {section.photos.map((item,j)=><img key={j} src={item.src} alt={item.alt} style={{display:'block',width:frameWidth,height:frameWidth/section.ratios[j],borderRadius:3,flexShrink:0,maxWidth:'none'}}/>)}
+              <div style={{display:'flex',alignItems:'center',justifyContent:'center',gap:3,height:frameHeight}}>
+                {section.photos.map((item,j)=><img key={j} src={item.src} alt={item.alt} style={{display:'block',width:frameHeight*section.ratios[j],height:frameHeight,borderRadius:2,flexShrink:0,maxWidth:'none'}}/>)}
               </div>
               {perforations()}
             </div>
