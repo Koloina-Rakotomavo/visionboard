@@ -228,7 +228,7 @@ function JournalSlide({slide,film,films,all,stats,allStats,edition,photo,art,pla
         </div>)}
       </div>
     </>:kind==='visuals'?<>
-      <div aria-label="étoile" style={{position:'absolute',top:108,left:38,right:38,textAlign:'center',fontSize:42,lineHeight:1,fontFamily:'Apple Color Emoji, Noto Color Emoji, Segoe UI Emoji, sans-serif'}}>⭐️</div>
+      <div aria-label="motif étoilé" style={{position:'absolute',top:108,left:38,right:38,textAlign:'center',fontSize:42,lineHeight:1,color:'#f5f4f0',fontFamily:'DejaVu Sans, Arial, sans-serif'}}>⋆｡°✩</div>
       <div style={{position:'absolute',top:166,left:38,right:38,textAlign:'center'}}><Reveal><h2 style={{fontSize:58,lineHeight:.94}}>les plus beaux<br/>visuellement</h2></Reveal></div>
       <div style={{position:'absolute',top:374,left:38,right:38,bottom:57,display:'flex',flexDirection:'column',alignItems:'center',justifyContent:'flex-start'}}>
         <div className="cj-best-grid" style={{display:'flex',flexWrap:'wrap',justifyContent:'center',alignItems:'flex-start',gap:'18px 10px',maxWidth:464,margin:'0 auto'}}>
