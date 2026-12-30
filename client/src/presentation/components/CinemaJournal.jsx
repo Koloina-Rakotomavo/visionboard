@@ -66,7 +66,7 @@ function JournalSlide({slide,film,films,all,stats,allStats,edition,photo,art,pla
   const best=films.filter(f=>f.letterboxd_rating===5)
   const lawrence=all.find(f=>/lawrence (of arabia|d[’']arabie)/i.test(titleOf(f)))??{id:'visual-lawrence',title:'Lawrence of Arabia',metadata:{poster_url:lawrencePoster}}
   const visualPicks=[...['colony','dune','la gradiva','hunger games'].map(needle=>films.find(f=>titleOf(f).toLowerCase().includes(needle))).filter(Boolean),...(String(edition)==='2026'?[lawrence]:[])]
-  const girlhoodPicks=[...womenPicks.map((f,i)=>({...f,detail:i===0?'devenir mère':'être à l’aise avec son corps'})),...[
+  const girlhoodPicks=[...womenPicks.map((f,i)=>({...f,detail:i===0?'devenir mère':'le titre en dit long'})),...[
     {title:'Practical Magic 2',needle:'practical magic',detail:'les amitiés'},
     {title:'Colony',needle:'colony',detail:'big girl energy'},
     {title:'The Drama',needle:'the drama',detail:'redemption arc'}
