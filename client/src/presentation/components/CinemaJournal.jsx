@@ -275,7 +275,7 @@ function JournalSlide({slide,film,films,all,stats,allStats,edition,photo,art,pla
       <Reveal className="cj-all-title">{header}<strong style={{fontSize:122,lineHeight:1,margin:'14px 0 12px'}}>{allStats?.filmCount??all.length}</strong><h2>films cette année.</h2></Reveal>
       <Reveal delay={.18} className="cj-all-split"><div><strong>{films.length}</strong><p>au cinéma</p></div><div><strong>{all.filter(f=>f.viewing_mode!=='Cinéma'&&f.viewing_mode!=='Non renseigné').length}</strong><p>hors cinéma</p></div></Reveal>
       <Reveal delay={.25} className="cj-all-art"><Reel films={all.filter(f=>f.viewing_mode!=='Cinéma')} art={art} limit={3}/></Reveal>
-    </>:<Reveal className="cj-end-copy"><h2 style={{fontSize:108,lineHeight:.92}}>dat’s a<br/>wrapped</h2><p>à bientôt au cinéma</p></Reveal>}
+    </>:<Reveal className="cj-end-copy"><h2 style={{fontSize:108,lineHeight:.92,marginBottom:36}}>dat’s a<br/>wrapped</h2><p>à bientôt au cinéma</p></Reveal>}
     {caption&&kind!=='women'&&<p className="cj-custom-caption">{caption}</p>}{!['time','sessions'].includes(kind)&&footer}
   </article>
 }
