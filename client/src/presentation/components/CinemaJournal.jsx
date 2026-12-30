@@ -58,7 +58,7 @@ function Reveal({children,delay=0,className=''}) {
 function JournalSlide({slide,film,films,all,stats,allStats,edition,photo,art,placement,layout,caption,config={},photoArt,shadowArt,exportId='cj-export'}){
   const kind=slide.kind,time=stats.analytics?.cinemaTime
   const best=films.filter(f=>f.letterboxd_rating===5)
-  const visualPicks=['colony','dune','la gradiva'].map(needle=>films.find(f=>titleOf(f).toLowerCase().includes(needle))).filter(Boolean)
+  const visualPicks=['colony','dune','la gradiva','hunger games'].map(needle=>films.find(f=>titleOf(f).toLowerCase().includes(needle))).filter(Boolean)
   const actor=stats.analytics?.actors?.ranking?.[0]
   const counts=Array(12).fill(0)
   films.forEach(f=>{const m=dateMonth(f);if(m>=1&&m<=12)counts[m-1]++})
