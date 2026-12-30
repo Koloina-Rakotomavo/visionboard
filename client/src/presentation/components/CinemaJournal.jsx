@@ -82,7 +82,7 @@ function JournalSlide({slide,film,films,all,stats,allStats,edition,photo,art,pla
       <div style={{width:464,maxWidth:'100%',alignSelf:'center',aspectRatio:'4 / 3',borderRadius:10,overflow:'hidden',flexShrink:0,background:'#0a0c0e'}}><img src={landscape.src} alt={landscape.alt} style={{display:'block',width:'100%',height:'100%',objectFit:'contain'}}/></div>
       <div style={{width:464,maxWidth:'100%',alignSelf:'center',background:'#080a0c',padding:'9px 10px',display:'flex',flexDirection:'column',gap:8,flexShrink:0,borderRadius:6,overflow:'hidden'}}>
         {perforations()}
-        <div style={{display:'grid',gridTemplateColumns:'repeat(3,minmax(0,1fr))',gap:7}}>{portraits.map((item,i)=><div key={i} style={{aspectRatio:'2 / 3',overflow:'hidden',borderRadius:4,background:'#252e34'}}><img src={item.src} alt={item.alt} style={{display:'block',width:'100%',height:'100%',objectFit:'cover',objectPosition:i===0?'center 60%':'center'}}/></div>)}</div>
+        <div style={{display:'grid',gridTemplateColumns:'repeat(3,minmax(0,1fr))',gap:7}}>{portraits.map((item,i)=><div key={i} style={{aspectRatio:'2 / 3',overflow:'hidden',borderRadius:4,background:'#252e34'}}><img src={item.src} alt={item.alt} style={{display:'block',width:'100%',height:'100%',objectFit:'contain',objectPosition:'center'}}/></div>)}</div>
         {perforations()}
       </div>
       {caption&&<p style={{fontSize:17,textAlign:'center',lineHeight:1.15}}>{caption}</p>}
@@ -149,7 +149,7 @@ function JournalSlide({slide,film,films,all,stats,allStats,edition,photo,art,pla
     {artPhoto&&<img className="cj-stat-photo" src={artPhoto} alt="Mon souvenir"/>}
     {kind==='open'?<>
       <span style={{position:'absolute',top:34,right:38,zIndex:20,fontSize:15,lineHeight:1,fontWeight:500,color:'#bfc2c2'}}>{edition}</span><Reveal className="cj-open-title"><h1>mon année<br/>au cinéma</h1></Reveal>
-      <Reveal delay={.15} className="cj-open-number"><div style={{display:'grid',gap:12,width:'100%'}}><strong style={{fontSize:155}}>{films.length}</strong><span style={{fontSize:24}}>séances en salle</span><div style={{display:'grid',gridTemplateColumns:'1fr 1.3fr',gap:16,marginTop:30}}><div><strong style={{fontSize:62,display:'block'}}>{allStats?.filmCount??all.length}</strong><p style={{fontSize:18,marginTop:10}}>films vus</p></div><div><strong style={{fontSize:48,display:'block',whiteSpace:'nowrap'}}>{time?.known?(time.estimated?'≈ ':'')+formatHours(time.minutes):'—'}</strong><p style={{fontSize:18,marginTop:10}}>passées en salle</p></div></div></div></Reveal>
+      <Reveal delay={.15} className="cj-open-number"><div style={{display:'grid',gap:12,width:'100%'}}><strong style={{fontSize:116,lineHeight:1,display:'block'}}>{films.length}</strong><span style={{fontSize:24}}>séances en salle</span><div style={{display:'grid',gridTemplateColumns:'1fr 1.3fr',gap:16,marginTop:30}}><div><strong style={{fontSize:62,display:'block'}}>{allStats?.filmCount??all.length}</strong><p style={{fontSize:18,marginTop:10}}>films vus</p></div><div><strong style={{fontSize:48,display:'block',whiteSpace:'nowrap'}}>{time?.known?(time.estimated?'≈ ':'')+formatHours(time.minutes):'—'}</strong><p style={{fontSize:18,marginTop:10}}>passées en salle</p></div></div></div></Reveal>
       <Reveal delay={.28} className="cj-open-art">{!artPhoto&&<Reel films={recent} art={art} limit={4}/>}</Reveal>
     </>:kind==='time'?<>
       <div style={{position:'absolute',inset:'120px 38px 76px',display:'flex',flexDirection:'column',justifyContent:'center',gap:37}}>
@@ -167,33 +167,33 @@ function JournalSlide({slide,film,films,all,stats,allStats,edition,photo,art,pla
         </div>}
       </div>
     </>:kind==='sessions'?<>
-      <div style={{position:'absolute',inset:'85px 38px 90px',display:'flex',flexDirection:'column',alignItems:'center',justifyContent:'center',gap:0}}>
-        <div style={{display:'flex',flexDirection:'column',alignItems:'center',gap:14,marginBottom:64}}>
-          <p style={{fontSize:25,lineHeight:1,fontWeight:500,letterSpacing:'-.02em'}}>tout ça, en</p>
-          <strong style={{fontSize:240,fontWeight:750,lineHeight:.77,letterSpacing:'-.085em',paddingRight:12}}>{String(films.length).padStart(2,'0')}</strong>
-          <p style={{fontSize:67,fontWeight:700,lineHeight:.9,letterSpacing:'-.055em'}}>séances !</p>
+      <div style={{position:'absolute',inset:'92px 38px 80px',display:'flex',flexDirection:'column',alignItems:'center',justifyContent:'center',gap:29}}>
+        <div style={{display:'flex',flexDirection:'column',alignItems:'center',gap:8,flexShrink:0}}>
+          <p style={{fontSize:24,lineHeight:1.15,fontWeight:500,letterSpacing:'-.02em'}}>tout ça, en</p>
+          <strong style={{fontSize:144,fontWeight:750,lineHeight:1,letterSpacing:'-.075em'}}>{String(films.length).padStart(2,'0')}</strong>
+          <p style={{fontSize:44,fontWeight:650,lineHeight:1.08,letterSpacing:'-.035em'}}>séances !</p>
         </div>
-        <div style={{width:'100%',display:'grid',gridTemplateColumns:'2fr 3fr 2fr',columnGap:9,alignItems:'start'}}>
+        <div style={{width:'100%',display:'flex',flexDirection:'column',gap:18,flexShrink:0}}>
           {[
             {value:films.filter(f=>['accompagnée','accompagnee','en date','ensemble'].includes(String(f.company).trim().toLowerCase())).length,label:'accompagnée',photos:[cinemaMemoriesExtra[0],cinemaMemoriesExtra[1]]},
             {value:films.filter(f=>['seule','seul','solo'].includes(String(f.company).trim().toLowerCase())).length,label:'en solo',photos:[...cinemaSoloMemories,cinemaMemories[3]]},
             {value:films.filter(f=>f.premium===true||['oui','true','premium','yes'].includes(String(f.premium).trim().toLowerCase())).length,label:'en premium',photos:cinemaPremiumMemories}
-          ].map(section=><div key={section.label} style={{display:'flex',flexDirection:'column',alignItems:'center',gap:18,minWidth:0}}>
-            <div style={{width:'100%',background:'#080a0c',padding:'6px 4px',borderRadius:3,display:'flex',flexDirection:'column',gap:5}}>
-              {[0,1,2].map(row=>row===1?<div key={row} style={{display:'grid',gridTemplateColumns:'repeat('+section.photos.length+',minmax(0,1fr))',gap:3,height:82}}>
-                {section.photos.map((item,j)=><div key={j} style={{overflow:'hidden',borderRadius:2,background:'#252e34'}}><img src={item.src} alt={item.alt} style={{display:'block',width:'100%',height:'100%',objectFit:'cover',objectPosition:'center'}}/></div>)}
-              </div>:<div key={row} aria-hidden="true" style={{display:'flex',justifyContent:'space-between',gap:3}}>{Array.from({length:section.photos.length*3},(_,j)=><i key={j} style={{width:7,height:5,background:'#535d64',borderRadius:1}}/>)}</div>)}
+          ].map(section=><div key={section.label} style={{display:'grid',gridTemplateColumns:'115px minmax(0,1fr)',gap:10,alignItems:'center',minWidth:0}}>
+            <div style={{display:'flex',flexDirection:'column',alignItems:'flex-start',gap:8}}>
+              <strong style={{fontSize:48,lineHeight:1,fontWeight:700,letterSpacing:'-.04em',fontVariantNumeric:'tabular-nums'}}>{String(section.value).padStart(2,'0')}</strong>
+              <span style={{fontSize:18,fontWeight:500,lineHeight:1.12,color:'#bfc2c2'}}>{section.label}</span>
             </div>
-            <div style={{display:'flex',flexDirection:'column',alignItems:'center',gap:7}}>
-              <strong style={{fontSize:56,lineHeight:.85,fontWeight:700,letterSpacing:'-.05em',fontVariantNumeric:'tabular-nums'}}>{String(section.value).padStart(2,'0')}</strong>
-              <span style={{fontSize:17,fontWeight:500,lineHeight:1.05,color:'#bfc2c2',whiteSpace:'nowrap'}}>{section.label}</span>
+            <div style={{width:'100%',background:'#080a0c',padding:'8px 7px',borderRadius:5,display:'flex',flexDirection:'column',gap:6}}>
+              {[0,1,2].map(row=>row===1?<div key={row} style={{display:'grid',gridTemplateColumns:'repeat('+section.photos.length+',minmax(0,1fr))',gap:5,height:108,alignItems:'stretch'}}>
+                {section.photos.map((item,j)=><div key={j} style={{overflow:'hidden',borderRadius:3,background:'#13171a',display:'flex',alignItems:'center',justifyContent:'center'}}><img src={item.src} alt={item.alt} style={{display:'block',width:'100%',height:'100%',objectFit:'contain',objectPosition:'center'}}/></div>)}
+              </div>:<div key={row} aria-hidden="true" style={{display:'flex',justifyContent:'space-between',gap:5}}>{Array.from({length:12},(_,j)=><i key={j} style={{width:8,height:5,background:'#535d64',borderRadius:1}}/>)}</div>)}
             </div>
           </div>)}
         </div>
       </div>
     </>:kind==='company'?<>
-      <Reveal className="cj-company-copy"><h2>le cinéma<br/>se partage</h2><strong>{accompanied}</strong><p>séances accompagnée</p></Reveal>
-      <Reveal delay={.2} className="cj-company-solo"><strong>{alone}</strong><p>séances en solo</p></Reveal>
+      <Reveal className="cj-company-copy"><h2>le cinéma<br/>se partage</h2><strong style={{fontSize:116,lineHeight:1,display:'block'}}>{accompanied}</strong><p style={{marginTop:16}}>séances accompagnée</p></Reveal>
+      <Reveal delay={.2} className="cj-company-solo"><strong style={{fontSize:88,lineHeight:1,display:'block'}}>{alone}</strong><p style={{marginTop:14}}>séances en solo</p></Reveal>
     </>:kind==='genres'?<>
       <Reveal className="cj-list-title"><p>un faible pour</p><h2>{stats.genres[0]?.name??'—'}</h2></Reveal>
       <div className="cj-ranking">{stats.genres.slice(0,5).map((g,i)=><Reveal key={g.id??g.name} delay={.12+i*.09}><div className="cj-rank-row"><span>{i+1}</span><b>{g.name}</b><strong>{g.count}</strong></div></Reveal>)}</div>
@@ -212,7 +212,7 @@ function JournalSlide({slide,film,films,all,stats,allStats,edition,photo,art,pla
       <Reveal className="cj-best-title"><div className="cj-stars">★★★★★</div><h2>mes coups<br/>de cœur</h2><p>{best.length} films notés 5 étoiles</p></Reveal>
       <div className="cj-best-grid">{best.filter(f=>art[f.metadata?.poster_url]).slice(0,6).map((f,i)=><Reveal key={f.id} delay={.15+i*.08}><Poster film={f} art={art}/></Reveal>)}</div>
     </>:kind==='all'?<>
-      <Reveal className="cj-all-title">{header}<strong>{allStats?.filmCount??all.length}</strong><h2>films cette année.</h2></Reveal>
+      <Reveal className="cj-all-title">{header}<strong style={{fontSize:122,lineHeight:1,margin:'14px 0 12px'}}>{allStats?.filmCount??all.length}</strong><h2>films cette année.</h2></Reveal>
       <Reveal delay={.18} className="cj-all-split"><div><strong>{films.length}</strong><p>au cinéma</p></div><div><strong>{all.filter(f=>f.viewing_mode!=='Cinéma'&&f.viewing_mode!=='Non renseigné').length}</strong><p>hors cinéma</p></div></Reveal>
       <Reveal delay={.25} className="cj-all-art"><Reel films={all.filter(f=>f.viewing_mode!=='Cinéma')} art={art} limit={3}/></Reveal>
     </>:<Reveal className="cj-end-copy"><h2>that’s<br/>a wrap</h2><p>à bientôt au cinéma</p></Reveal>}
