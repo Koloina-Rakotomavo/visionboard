@@ -211,8 +211,18 @@ function JournalSlide({slide,film,films,all,stats,allStats,edition,photo,art,pla
       <Reveal className="cj-mood-title"><h2>{kind==='love'?<>in the mood<br/>for love</>:<>place<br/>à l’action</>}</h2><p>{mood.length} films au cinéma</p></Reveal>
       <Reveal delay={.2} className="cj-mood-art"><Reel films={mood} art={art} limit={3}/></Reveal>
     </>:kind==='best'?<>
-      <Reveal className="cj-best-title"><div className="cj-stars">★★★★★</div><h2>mes coups<br/>de cœur</h2><p>{best.length} films notés 5 étoiles</p></Reveal>
-      <div className="cj-best-grid">{best.filter(f=>art[f.metadata?.poster_url]).slice(0,6).map((f,i)=><Reveal key={f.id} delay={.15+i*.08}><Poster film={f} art={art}/></Reveal>)}</div>
+      <Reveal className="cj-best-title"><div style={{textAlign:'center',paddingTop:8}}>
+        <div className="cj-stars" style={{fontSize:34,letterSpacing:5,lineHeight:1}}>★★★★★</div>
+        <h2 style={{fontSize:64,lineHeight:.94,margin:'18px 0 12px'}}>mes coups<br/>de cœur</h2>
+        <p style={{fontSize:21,color:'#c4c7c7'}}>{best.length} films notés 5 étoiles</p>
+      </div></Reveal>
+      <div className="cj-best-grid" style={{display:'flex',flexWrap:'wrap',justifyContent:'center',alignContent:'center',alignItems:'flex-start',gap:'18px 10px',margin:'0 auto'}}>
+        {best.slice(0,6).map((f,i)=><div key={f.id} style={{width:'calc((100% - 20px) / 3)',flexShrink:0}}>
+          <Reveal delay={.15+i*.08}><div style={{borderRadius:8,background:'#20262b',overflow:'hidden',boxShadow:'0 4px 14px rgba(0,0,0,.26)'}}>
+            {art[f.metadata?.poster_url]?<img src={art[f.metadata.poster_url]} alt={titleOf(f)} style={{display:'block',width:'100%',height:'auto',borderRadius:8}}/>:<div style={{aspectRatio:'2 / 3',display:'flex',alignItems:'center',justifyContent:'center',padding:12,textAlign:'center',fontSize:17}}>{titleOf(f)}</div>}
+          </div></Reveal>
+        </div>)}
+      </div>
     </>:kind==='all'?<>
       <Reveal className="cj-all-title">{header}<strong style={{fontSize:122,lineHeight:1,margin:'14px 0 12px'}}>{allStats?.filmCount??all.length}</strong><h2>films cette année.</h2></Reveal>
       <Reveal delay={.18} className="cj-all-split"><div><strong>{films.length}</strong><p>au cinéma</p></div><div><strong>{all.filter(f=>f.viewing_mode!=='Cinéma'&&f.viewing_mode!=='Non renseigné').length}</strong><p>hors cinéma</p></div></Reveal>
