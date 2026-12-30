@@ -173,20 +173,22 @@ function JournalSlide({slide,film,films,all,stats,allStats,edition,photo,art,pla
           <strong style={{fontSize:144,fontWeight:750,lineHeight:1,letterSpacing:'-.075em'}}>{String(films.length).padStart(2,'0')}</strong>
           <p style={{fontSize:44,fontWeight:650,lineHeight:1.08,letterSpacing:'-.035em'}}>séances !</p>
         </div>
-        <div style={{width:'100%',display:'flex',flexDirection:'column',gap:18,flexShrink:0}}>
+        <div style={{width:'100%',display:'grid',gridTemplateColumns:'repeat(3,minmax(0,1fr))',gap:10,alignItems:'start',flexShrink:0}}>
           {[
             {value:films.filter(f=>['accompagnée','accompagnee','en date','ensemble'].includes(String(f.company).trim().toLowerCase())).length,label:'accompagnée',photos:[cinemaMemoriesExtra[0],cinemaMemoriesExtra[1]],ratios:[3/4,4/3]},
             {value:films.filter(f=>['seule','seul','solo'].includes(String(f.company).trim().toLowerCase())).length,label:'en solo',photos:[...cinemaSoloMemories,cinemaMemories[3]],ratios:[4/3,3/4,3/4]},
             {value:films.filter(f=>f.premium===true||['oui','true','premium','yes'].includes(String(f.premium).trim().toLowerCase())).length,label:'en premium',photos:cinemaPremiumMemories,ratios:[4/3,4/3]}
-          ].map(section=>{const frameHeight=Math.min(122,Math.floor((325-(section.photos.length-1)*5)/section.ratios.reduce((sum,r)=>sum+r,0)));return <div key={section.label} style={{display:'grid',gridTemplateColumns:'115px minmax(0,1fr)',gap:10,alignItems:'center',minWidth:0}}>
-            <div style={{display:'flex',flexDirection:'column',alignItems:'flex-start',gap:8}}>
-              <strong style={{fontSize:48,lineHeight:1,fontWeight:700,letterSpacing:'-.04em',fontVariantNumeric:'tabular-nums'}}>{String(section.value).padStart(2,'0')}</strong>
-              <span style={{fontSize:18,fontWeight:500,lineHeight:1.12,color:'#bfc2c2'}}>{section.label}</span>
+          ].map(section=>{const frameWidth=Math.min(116,(294-(section.photos.length-1)*6)/section.ratios.reduce((sum,r)=>sum+1/r,0));const perforations=()=> <div aria-hidden="true" style={{display:'flex',flexDirection:'column',justifyContent:'space-between',alignItems:'center',height:'100%'}}>{Array.from({length:14},(_,j)=><i key={j} style={{width:5,height:7,background:'#535d64',borderRadius:1}}/>)}</div>;return <div key={section.label} style={{display:'flex',flexDirection:'column',alignItems:'center',gap:20,minWidth:0}}>
+            <div style={{height:310,width:'100%',background:'#080a0c',padding:'8px 6px',borderRadius:5,display:'grid',gridTemplateColumns:'7px minmax(0,1fr) 7px',gap:3}}>
+              {perforations()}
+              <div style={{display:'flex',flexDirection:'column',justifyContent:'center',alignItems:'center',gap:6,minWidth:0}}>
+                {section.photos.map((item,j)=><img key={j} src={item.src} alt={item.alt} style={{display:'block',width:frameWidth,height:frameWidth/section.ratios[j],borderRadius:3,flexShrink:0,maxWidth:'none'}}/>)}
+              </div>
+              {perforations()}
             </div>
-            <div style={{width:'100%',background:'#080a0c',padding:'8px 7px',borderRadius:5,display:'flex',flexDirection:'column',gap:6}}>
-              {[0,1,2].map(row=>row===1?<div key={row} style={{display:'flex',justifyContent:'center',gap:5,height:frameHeight,alignItems:'center'}}>
-                {section.photos.map((item,j)=><img key={j} src={item.src} alt={item.alt} style={{display:'block',width:frameHeight*section.ratios[j],height:frameHeight,borderRadius:3,flexShrink:0}}/>)}
-              </div>:<div key={row} aria-hidden="true" style={{display:'flex',justifyContent:'space-between',gap:5}}>{Array.from({length:12},(_,j)=><i key={j} style={{width:8,height:5,background:'#535d64',borderRadius:1}}/>)}</div>)}
+            <div style={{display:'flex',flexDirection:'column',alignItems:'center',gap:8}}>
+              <strong style={{fontSize:48,lineHeight:1,fontWeight:700,letterSpacing:'-.04em',fontVariantNumeric:'tabular-nums'}}>{String(section.value).padStart(2,'0')}</strong>
+              <span style={{fontSize:17,fontWeight:500,lineHeight:1.12,color:'#bfc2c2',whiteSpace:'nowrap'}}>{section.label}</span>
             </div>
           </div>})}
         </div>
